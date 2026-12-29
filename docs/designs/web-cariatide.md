@@ -1,7 +1,7 @@
 # Web de cariatide.tattoo
 
 *   **Autor:** Aitor
-*   **Estado:** Borrador
+*   **Estado:** Propuesto, pendiente de revisión
 *   **Fecha:** 2026-12-29
 
 --------------------------------------------------------------------------------
@@ -534,7 +534,7 @@ Se valoró como vía añadida al panel y también como sustituto suyo.
 
 Este plan se ejecuta por fases. Cada una termina con la web funcionando y todas las
 pruebas en verde. Las rutas son relativas a la raíz del repositorio, que hoy solo
-contiene [`README.md`](./README.md) y `.claude/settings.json`.
+contiene este documento, [`README.md`](../../README.md) y `.claude/settings.json`.
 
 ### Fase 0: elegir el diseño (bloquea todo lo demás)
 
@@ -739,7 +739,7 @@ Los archivos aplican `docs/diseno/elegido.md`.
 | :--- | :--- | :--- |
 | `.github/workflows/comprobaciones.yml` | Crear | Ejecuta todas las comprobaciones en cada cambio |
 | `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto en `/api/sesion`. Incluye cambiar la contraseña y la revisión mensual |
-| [`README.md`](./README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
+| [`README.md`](../../README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
 
 La web se abre cuando están resueltos los dos puntos de
 [Antes de abrirla](#antes-de-abrirla).
