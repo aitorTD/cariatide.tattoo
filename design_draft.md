@@ -201,10 +201,6 @@ el panel de ella.
     transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan.
 *   **Móvil de ella.** iPhone o Android: cambia cómo se instala el panel en la
     pantalla de inicio.
-*   **Herramienta para construir la web.** Falta elegir el framework, es decir, la
-    base de programación sobre la que se monta. Debe poder generar páginas por
-    adelantado y rehacer una sola cuando cambia. Se decide antes del plan de
-    implementación.
 *   **Permisos de las fotos.** Falta saber si los clientes de los trabajos ya
     publicados en Instagram aceptan aparecer también en una web.
 *   **Textos legales.** Qué aviso legal y qué información de privacidad necesita la
@@ -254,7 +250,7 @@ el panel de ella.
 
 ### Vista general
 
-Todo vive en un solo proyecto de Vercel. Los visitantes reciben páginas ya
+Todo vive en un solo proyecto de Vercel, hecho con Next.js. Los visitantes reciben páginas ya
 preparadas. Solo el panel y el agente ejecutan código en el servidor.
 
 ```text
@@ -349,8 +345,9 @@ el agente.
     [4,5 MB por envío](https://vercel.com/docs/functions/limitations) de Vercel.
 2.  Cada foto se envía por separado a `/api/fotos`. La API comprueba que es
     una imagen, vuelve a eliminar los datos ocultos, crea copias de 400, 800 y
-    1600 px en un formato ligero y las guarda. Este paso protege también las fotos
-    que envía el agente, que no pasan por el móvil.
+    1600 px en un formato ligero, otra de 1200 px para cuando se comparte el enlace,
+    y las guarda. Este paso protege también las fotos que envía el agente, que no
+    pasan por el móvil.
 3.  Con todas las fotos guardadas, se envía el texto a `/api/publicaciones`. El
     tatuaje no existe hasta este paso, así que nunca aparece a medias. Las fotos
     que quedaron sueltas por un envío fallido se borran en una publicación
@@ -412,6 +409,9 @@ Cada archivo de texto contiene:
 *   **Cierre por uso comercial.** Si Vercel cierra la web, las fotos y los textos
     podrían quedar fuera de alcance. Por eso Aitor descarga el ZIP completo una vez
     al mes, y la web se puede montar en otro sitio cambiando el almacén.
+*   **Subida inicial de trabajos antiguos.** El plan gratuito incluye 2.000
+    escrituras al mes y cada foto gasta cinco. Se suben como máximo 300 fotos al mes
+    para no provocar el corte de 30 días.
 *   **Adivinar la contraseña.** La contraseña larga y el cálculo lento de Argon2id
     lo hacen inviable en la práctica. Además se limitan los intentos de entrada con
     la única
@@ -513,9 +513,270 @@ Se valoró como vía añadida al panel y también como sustituto suyo.
 *   **Motivo del descarte**: Descartado por el autor: la web es la definitiva y está
     abierta desde el principio. Solo el alojamiento es provisional.
 
+### Framework: SvelteKit o Astro
+
+*   **A favor**: envían menos código al móvil que Next.js, lo que ayuda a llegar a 95
+    en Lighthouse.
+*   **En contra**: SvelteKit tiene menos ejemplos y componentes hechos. Astro
+    necesita otra librería para el panel y los gestos.
+*   **Motivo del descarte**: Descartados por el autor al elegir Next.js, que lleva
+    integrado rehacer una sola página en Vercel y tiene más documentación. El peso
+    se controla con un límite automático (ver [Comprobaciones](#comprobaciones)).
+
 ## Mejoras futuras
 
 *   **Instagram.** Un programa podría recoger sus publicaciones y enviarlas por la
     misma API, sin cambiar la web. Exige que su cuenta sea profesional.
 *   **Ayuda con los textos.** Que el panel proponga una descripción a partir de la
     foto.
+
+## Detailed Implementation Plan
+
+Este plan se ejecuta por fases. Cada una termina con la web funcionando y todas las
+pruebas en verde. Las rutas son relativas a la raíz del repositorio, que hoy solo
+contiene [`README.md`](./README.md) y `.claude/settings.json`.
+
+### Fase 0: elegir el diseño (bloquea todo lo demás)
+
+No se crea ningún archivo de las fases siguientes hasta que exista
+`docs/diseno/elegido.md` con la elección expresa de Aitor.
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `docs/diseno/marca.md` | Crear | Resumen de la marca personal, confirmado por ella. Es la base de las tres propuestas. |
+| `docs/diseno/elegido.md` | Crear | Propuesta elegida, fecha y las palabras con las que Aitor la elige. Fija colores, letras, espacios, animaciones y composición de cada página, para que quien programe no tenga que decidirlos. |
+
+Mientras el repositorio sea público, estos dos archivos también lo son.
+
+### Decisiones comunes
+
+*   **Versiones**: Node 22, Next.js 16.5, React 19.3 y TypeScript 6.0. TypeScript 7
+    no es compatible todavía con `eslint-config-next`.
+*   **Dependencias de la web**: `@vercel/blob`, `sharp` (procesar fotos),
+    `@node-rs/argon2` (contraseña), `zod` (comprobar datos) y `client-zip`
+    (descarga). No se añaden otras sin cambiar este documento.
+*   **Dependencias de desarrollo**: `eslint`, `eslint-config-next`, `vitest`,
+    `@playwright/test` y `@lhci/cli`.
+*   **Idioma**: textos, rutas y nombres propios del proyecto en español.
+*   **Orden**: portada y galería muestran primero lo más reciente. No hay filtros ni
+    categorías.
+
+Configuración, siempre fuera del repositorio:
+
+| Variable | Para qué sirve |
+| :--- | :--- |
+| `SITIO_URL` | Dirección pública, para enlaces y buscadores |
+| `ALMACEN` | `blob` en Vercel, `disco` en local y en las pruebas |
+| `FOTOS_READ_WRITE_TOKEN`, `TEXTOS_READ_WRITE_TOKEN` | Acceso a cada espacio de Vercel Blob |
+| `PANEL_USUARIO` | Usuario de ella |
+| `PANEL_CONTRASENA_HASH` | Contraseña transformada con Argon2id, codificada en base64 porque el símbolo `$` se altera en los archivos de configuración |
+| `SESION_SECRETO` | 32 bytes al azar para firmar la sesión |
+| `AGENTE_CLAVE_HASH` | SHA-256 de la clave del agente |
+
+### Fase 1: base, almacén y API
+
+#### Archivos de base
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `package.json`, `package-lock.json` | Crear | Dependencias anteriores y los comandos `dev`, `build`, `start`, `lint`, `tipos`, `pruebas`, `e2e` y `rendimiento` |
+| `tsconfig.json`, `next.config.ts`, `eslint.config.mjs` | Crear | Configuración estricta. Cabeceras de seguridad. Orden de no indexar en `/panel` y `/api` |
+| `.gitignore`, `.env.example` | Crear | Excluir secretos y fotos locales. Lista de variables sin valores |
+| `src/app/layout.tsx`, `src/app/page.tsx` | Crear | Mínimo necesario para arrancar. Se completan en la fase 3 |
+
+#### Almacén
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `src/almacen/tipos.ts` | Crear | Contrato que cumplen las dos versiones |
+| `src/almacen/blob.ts` | Crear | Versión para Vercel. Único archivo que usa `@vercel/blob` |
+| `src/almacen/disco.ts` | Crear | Versión que guarda en `.datos/`, para trabajar y probar sin internet ni gasto |
+| `src/almacen/index.ts` | Crear | Elige una según `ALMACEN` |
+| `src/app/fotos-locales/[...ruta]/route.ts` | Crear | Sirve las fotos de `.datos/`. Responde 404 si `ALMACEN` no es `disco` |
+
+El contrato es este:
+
+```text
+guardarFoto(nombre, tamaño, contenido)
+urlFoto(nombre, tamaño)              -> dirección pública
+borrarFoto(nombre)                   -> borra sus cinco archivos
+listarFotos()                        -> nombre y fecha de cada una
+leerTexto(id)                        -> publicación y versión, o nada
+buscarTexto(inicioDelId)             -> publicación y versión, o nada
+listarTextos()                       -> todas las publicaciones
+crearTexto(publicación)              -> error si el id ya existe
+cambiarTexto(publicación, versión)   -> error si la versión ya no es la última
+borrarTexto(id)
+```
+
+*   Las fotos se guardan en `fotos/<nombre>/`, con un nombre al azar de 32
+    caracteres. Los archivos son `original.jpg`, `400.webp`, `800.webp`, `1600.webp`
+    y `compartir.jpg`.
+*   Los textos se guardan en `textos/<id>.json` y se leen siempre sin caché.
+*   La versión es la marca (ETag) que Vercel Blob da a cada archivo. En `disco.ts` es
+    un resumen del contenido.
+
+#### Reglas y seguridad
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `src/publicaciones/esquema.ts` | Crear | Formato y límites de una publicación |
+| `src/publicaciones/servicio.ts` | Crear | Crear, corregir, ocultar, borrar y limpiar fotos sueltas. Lo usan todas las rutas |
+| `src/publicaciones/fotos.ts` | Crear | Comprobar, girar, quitar datos ocultos y crear las copias |
+| `src/acceso/sesion.ts` | Crear | Crear, comprobar y renovar la sesión |
+| `src/acceso/quien.ts` | Crear | Decide si una petición es de ella, del agente o de nadie |
+| `src/errores.ts` | Crear | Tabla única de errores |
+
+Reglas que deben cumplir:
+
+*   **Límites**: descripción de 1 a 2.000 caracteres, de 1 a 10 fotos y texto
+    alternativo de hasta 300. Si falta, se usan los primeros 120 caracteres de la
+    descripción.
+*   **`id`**: UUID versión 4 creado por quien publica.
+*   **`nombre_corto`**: las cinco primeras palabras de la descripción, sin tildes y
+    unidas con guiones, más los ocho primeros caracteres del `id`. Con ellos,
+    `buscarTexto` encuentra la publicación sin leerlas todas.
+*   **Fotos admitidas**: JPEG, PNG, WebP y AVIF. HEIC se rechaza con
+    `formato_no_admitido`, porque el servidor no puede abrirlo. El panel ya convierte
+    las fotos a JPEG.
+*   **Copias**: `original.jpg` con calidad 85 y 3000 px como máximo; WebP con calidad
+    80; `compartir.jpg` con calidad 80.
+*   **Borrar**: primero el texto y después las fotos. Si falla lo segundo, el tatuaje
+    ya no se ve y las fotos caen en la limpieza.
+*   **Limpieza**: tras crear una publicación, y sin hacer esperar a quien publica, se
+    borran las fotos sin publicación de más de 24 horas.
+*   **Sesión**: cookie firmada, inaccesible para el código de la página, con
+    `Secure` y `SameSite=Lax`. Caduca a los 180 días y se renueva si tiene más de
+    uno. La firma incluye el hash de la contraseña, así que cambiarla cierra todas
+    las sesiones.
+*   **Agente**: cabecera `Authorization: Bearer <clave>`, comparada en tiempo
+    constante.
+*   **Peticiones con cookie que modifican datos**: se rechazan si la cabecera
+    `Origin` no coincide con la web.
+
+#### Rutas de la API
+
+| Archivo | Acción | Operaciones |
+| :--- | :--- | :--- |
+| `src/app/api/sesion/route.ts` | Crear | `POST` entra, `DELETE` sale |
+| `src/app/api/fotos/route.ts` | Crear | `POST` sube una foto |
+| `src/app/api/publicaciones/route.ts` | Crear | `GET` lista, `POST` crea |
+| `src/app/api/publicaciones/[id]/route.ts` | Crear | `PATCH` corrige, `DELETE` borra |
+| `src/app/api/publicaciones/[id]/visible/route.ts` | Crear | `PUT` oculta o muestra |
+| `src/app/api/descarga/route.ts` | Crear | `GET` envía el ZIP con los textos y `original.jpg` de cada foto |
+
+*   `POST /api/publicaciones` responde 201 al crear y 200 con la publicación existente
+    si el `id` se repite.
+*   `PATCH` recibe `version` junto a los cambios. Solo admite `descripcion` y
+    `texto_alternativo`.
+*   Todo cambio rehace la portada, la galería, la página del tatuaje y la lista para
+    buscadores.
+
+Errores, con el formato `{ "codigo": "...", "mensaje": "..." }`:
+
+| Código | HTTP | Mensaje para ella |
+| :--- | :--- | :--- |
+| `no_autorizado` | 401 | Tienes que volver a entrar. |
+| `credenciales_incorrectas` | 401 | El usuario o la contraseña no son correctos. |
+| `no_permitido` | 403 | No puedes hacer esto. |
+| `no_encontrado` | 404 | Este tatuaje ya no existe. |
+| `version_antigua` | 409 | Alguien lo ha cambiado hace un momento. Míralo otra vez. |
+| `foto_demasiado_grande` | 413 | La foto pesa demasiado. |
+| `formato_no_admitido` | 415 | Esta foto no se puede usar. Prueba con otra. |
+| `datos_no_validos` | 422 | Falta algo por rellenar. |
+| `falta_permiso_cliente` | 422 | Confirma que el cliente está de acuerdo. |
+| `error_interno` | 500 | Algo ha fallado. Prueba otra vez en un momento. |
+
+#### Herramientas y documentación
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `scripts/crear-contrasena.ts` | Crear | Genera cuatro palabras al azar y muestra la contraseña y su hash, sin guardarlos |
+| `scripts/crear-clave-agente.ts` | Crear | Genera una clave de 32 bytes y su hash |
+| `docs/api-agente.md` | Crear | Cómo publicar con la API, con ejemplos y errores |
+
+### Fase 2: panel
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `src/app/panel/entrar/page.tsx` | Crear | Usuario y contraseña, preparados para que el móvil los guarde |
+| `src/app/panel/(dentro)/layout.tsx` | Crear | Exige sesión y muestra la navegación entre las dos pantallas |
+| `src/app/panel/(dentro)/page.tsx` | Crear | Pantalla "Publicar" |
+| `src/app/panel/(dentro)/tatuajes/page.tsx` | Crear | Pantalla "Mis tatuajes" y enlace "Descargar todo" |
+| `src/app/panel/manifest.webmanifest/route.ts` | Crear | Instalar el panel con su icono y abrirlo en "Publicar" |
+| `src/panel/formulario-publicar.tsx` | Crear | Fotos, frase, casilla, botón y estados de subida |
+| `src/panel/publicado.tsx` | Crear | Confirmación con "Ver" y "Deshacer" |
+| `src/panel/ficha-editar.tsx` | Crear | Corregir, ocultar, mostrar y borrar para siempre |
+| `src/panel/reducir-foto.ts` | Crear | Reducir a 3000 px y convertir a JPEG en el móvil. Si supera 4 MB, repite con calidad 75 |
+
+*   El botón "Publicar" se activa cuando hay foto, texto y casilla marcada.
+*   Las fotos se suben de una en una, con el avance a la vista. Al reintentar solo se
+    suben las que faltan y se mantiene el mismo `id`.
+*   Si la sesión caduca, vuelve a la pantalla que estaba usando después de entrar.
+*   "Borrar para siempre" pide una segunda confirmación.
+
+### Fase 3: web pública
+
+Los archivos aplican `docs/diseno/elegido.md`.
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `src/estilos/base.css` | Crear | Colores, letras y espacios del diseño elegido |
+| `src/app/layout.tsx` | Modificar | Estilos, letras alojadas en la propia web y colores de la barra del móvil |
+| `src/app/page.tsx` | Modificar | Portada con los tatuajes más recientes |
+| `src/app/tatuajes/page.tsx` | Crear | Galería completa |
+| `src/app/tatuajes/[nombre]/page.tsx` | Crear | Un tatuaje. Responde 404 si está oculto o borrado |
+| `src/app/legal/page.tsx` | Crear | Aviso legal y privacidad, enlazado en todas las páginas |
+| `src/app/not-found.tsx` | Crear | Página de error con vuelta a la galería |
+| `src/app/manifest.ts`, `src/app/robots.ts`, `src/app/sitemap.ts` | Crear | Instalación, reglas y lista de páginas para buscadores |
+| `src/web/foto.tsx` | Crear | Elige la copia adecuada a cada pantalla y reserva su hueco para que la página no salte |
+| `src/web/galeria.tsx` | Crear | Cuadrícula que recuerda su posición al volver |
+| `src/web/visor.tsx` | Crear | Deslizar entre fotos con el dedo, el ratón o el teclado |
+
+### Fase 4: puesta en marcha
+
+| Archivo | Acción | Contenido y motivo |
+| :--- | :--- | :--- |
+| `.github/workflows/comprobaciones.yml` | Crear | Ejecuta todas las comprobaciones en cada cambio |
+| `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto en `/api/sesion`. Incluye cambiar la contraseña y la revisión mensual |
+| [`README.md`](./README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
+
+La web se abre cuando están resueltos los dos puntos de
+[Antes de abrirla](#antes-de-abrirla).
+
+### Comprobaciones
+
+| Archivo | Qué comprueba |
+| :--- | :--- |
+| `vitest.config.ts`, `playwright.config.ts`, `lighthouserc.json` | Configuración de las pruebas |
+| `pruebas/unidad/fotos.test.ts` | La ubicación desaparece, los tamaños son los previstos, la foto queda derecha y HEIC se rechaza |
+| `pruebas/unidad/servicio.test.ts` | Un `id` repetido no duplica, dos correcciones a la vez dan `version_antigua`, borrar elimina los cinco archivos y la limpieza respeta las fotos recientes |
+| `pruebas/unidad/acceso.test.ts` | Sesión caducada, alterada o con contraseña cambiada. Origen ajeno. Clave del agente anulada |
+| `pruebas/unidad/almacen.test.ts` | Las mismas pruebas para `disco.ts` y, si hay acceso, para `blob.ts` en los espacios de prueba |
+| `pruebas/e2e/publicar.spec.ts` | Recorridos 1 y 2, con corte de conexión incluido |
+| `pruebas/e2e/agente.spec.ts` | Recorrido 3. El agente no puede ocultar, borrar ni descargar |
+| `pruebas/e2e/visitante.spec.ts` | Recorrido 4 a 320, 390, 768, 1280 y 1920 px, y en horizontal a 844 × 390. Sin desplazamiento lateral y con botones de 44 px |
+| `pruebas/e2e/retirar.spec.ts` | Recorrido 5. Tras borrar, el almacén no conserva ninguna copia |
+
+Las pruebas de `unidad` y `agente.spec.ts` se escriben en la fase 1; `publicar` y
+`retirar`, en la fase 2; `visitante` y las de Lighthouse, en la fase 3.
+
+Criterios para dar el trabajo por terminado:
+
+*   **Rendimiento**: Lighthouse en móvil, mediana de cinco pasadas en cada tipo de
+    página, con 60 tatuajes de ejemplo. Nota de 95 o más, LCP hasta 2,5 s y CLS hasta
+    0,1.
+*   **Respuesta al toque**: Lighthouse no mide INP. Playwright mide el retraso al
+    abrir un tatuaje y al pasar de foto con el procesador ralentizado cuatro veces.
+    El límite es 200 ms.
+*   **Peso**: hasta 180 KB de código comprimido por página pública. Una web Next.js
+    vacía envía unos 140 KB, medidos el 2026-12-29 con la versión 16.5.3, así que
+    quedan 40 KB para el diseño.
+*   **Móvil real**: probar los cinco recorridos en un iPhone y en un Android,
+    instalado y en el navegador.
+*   **Prueba con ella**: publica un tatuaje en menos de un minuto, sin ayuda, la
+    primera vez que ve el panel. Si no lo consigue, se cambia el panel.
+
+--------------------------------------------------------------------------------
+
+*Drafted with EGM*
