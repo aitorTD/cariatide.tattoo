@@ -74,8 +74,8 @@ basta.
 
 *   **Dónde está.** En una dirección gratuita que termina en `.vercel.app`, sin
     comprar dominio.
-*   **Quién la ve.** Quien reciba el enlace. Se pide a los buscadores que no la
-    muestren, porque lleva fotos de clientes y aún no está decidido abrirla.
+*   **Quién la ve.** Cualquiera, desde el primer día. También puede aparecer en
+    buscadores.
 *   **Cuándo se da por superada.** Cuando ella publica tres tatuajes sin ayuda y
     quiere seguir usándola.
 *   **Cuándo se revisa.** Un mes después de que ella empiece a usarla. Sin una
@@ -86,10 +86,19 @@ alojamiento o cerrarla. La única preparación para un cambio es que la web lee 
 guarda las fotos y los textos a través de una sola pieza, el
 [almacén](#el-almacén).
 
-Hay un límite que condiciona la decisión: el plan gratuito de Vercel es solo para
-[uso personal o no comercial](https://vercel.com/legal/terms). Antes de usar la web
-como escaparate abierto para conseguir clientes hay que revisar si hace falta el
-plan de pago.
+**Riesgo aceptado.** El plan gratuito de Vercel es solo para
+[uso personal o no comercial](https://vercel.com/legal/terms). El autor considera
+que un escaparate que no vende nada no es comercial. Vercel puede verlo de otra
+forma, porque mira si alguien del proyecto gana dinero gracias a la web. Si la
+cierra, las salidas son su plan de pago o Netlify, cuyo plan gratuito
+[admite uso comercial](https://www.netlify.com/pricing/).
+
+### Antes de abrirla
+
+La web no se publica hasta tener resueltas estas dos cosas:
+
+*   Permiso de los clientes para cada foto, incluidas las de trabajos antiguos.
+*   Textos legales revisados con un gestor.
 
 ## Objetivos
 
@@ -143,7 +152,8 @@ criterio de aceptación son las pruebas propias, con una conexión móvil simula
 *   Las fotos se pasan deslizando el dedo.
 *   Se puede instalar en la pantalla de inicio y se abre sin la barra del
     navegador.
-*   Cada tatuaje conserva su propia dirección, para poder compartirlo.
+*   Cada tatuaje conserva su propia dirección, para compartirlo y para que lo
+    encuentren los buscadores.
 
 Casi ningún visitante instalará un portfolio. La sensación de aplicación tiene
 que notarse en el navegador normal; instalarla es un extra, útil sobre todo para
@@ -169,10 +179,10 @@ el panel de ella.
 *   **Decidir la apariencia.** Colores, letras, composición y animaciones salen de
     la propuesta elegida.
 *   **Citas, precios, pagos y botón de WhatsApp.** No entran en la primera versión.
-    El único contacto es un enlace a Instagram.
+    La web es un escaparate: enseña trabajos y no invita a contratar. El único
+    contacto es un enlace a Instagram.
 *   **Dominio propio, servidor propio y plan de mudanza.** Se valoran en la
     revisión, si llega el caso.
-*   **Aparecer en buscadores.** No mientras el alojamiento sea provisional.
 *   **Construir el agente.** La web ofrece la API y su documentación. Quién le da
     las fotos al agente y cómo redacta los textos queda fuera.
 *   **Tienda, comentarios y cuentas de visitantes.**
@@ -196,9 +206,9 @@ el panel de ella.
     adelantado y rehacer una sola cuando cambia. Se decide antes del plan de
     implementación.
 *   **Permisos de las fotos.** Falta saber si los clientes de los trabajos ya
-    publicados aceptaron que aparezcan también en una web.
+    publicados en Instagram aceptan aparecer también en una web.
 *   **Textos legales.** Qué aviso legal y qué información de privacidad necesita la
-    web, a consultar con un gestor antes de abrirla al público.
+    web.
 *   **Idiomas.** Se da por hecho que la web solo está en español.
 
 ## Recorridos principales
@@ -272,8 +282,9 @@ textos. Al publicar, corregir u ocultar, se rehacen solo las páginas afectadas.
     ya compartidos.
 *   **Sin conexión.** La web no funciona sin internet. No es un objetivo y añadirlo
     complica las actualizaciones.
-*   **Buscadores.** Todas las respuestas incluyen la instrucción de no mostrarse en
-    buscadores. Se quita en un único ajuste cuando se decida abrir la web.
+*   **Buscadores.** Cada tatuaje tiene su propio título, descripción e imagen, y la
+    web ofrece una lista de sus páginas para que los buscadores las encuentren. El
+    panel y la API quedan fuera de los buscadores.
 
 ### El panel
 
@@ -395,9 +406,12 @@ Cada archivo de texto contiene:
     foto y sus copias, caben unas 500 fotos. Aitor comprueba el espacio usado en la
     revisión del primer mes.
 *   **Tráfico.** Incluye 10 GB de descargas al mes. A 1,5 MB por visita, son unas
-    6.500 visitas. Al superar un límite, Vercel corta el acceso a las fotos durante
-    30 días. Es poco probable con la web compartida solo por enlace; al abrirla hay
-    que revisarlo.
+    6.500 visitas, y los programas que recorren internet también gastan. Al superar
+    un límite, Vercel corta el acceso a las fotos durante 30 días. Aitor revisa el
+    consumo cada mes.
+*   **Cierre por uso comercial.** Si Vercel cierra la web, las fotos y los textos
+    podrían quedar fuera de alcance. Por eso Aitor descarga el ZIP completo una vez
+    al mes, y la web se puede montar en otro sitio cambiando el almacén.
 *   **Adivinar la contraseña.** La contraseña larga y el cálculo lento de Argon2id
     lo hacen inviable en la práctica. Además se limitan los intentos de entrada con
     la única
