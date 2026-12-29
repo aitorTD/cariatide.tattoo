@@ -425,7 +425,95 @@ Cada archivo de texto contiene:
 *   **Rendimiento y diseño.** Una propuesta con muchas animaciones puede no llegar a
     95. Se mide cada propuesta antes de presentarla.
 
-### Mejoras futuras
+## Alternativas consideradas
+
+Los motivos recogen las desventajas que se expusieron al tomar cada decisión.
+Cuando el autor eligió sin dar un motivo propio, se dice.
+
+### No construir nada: un creador de webs ya hecho
+
+Servicios como Squarespace o WordPress.com, con plantillas y panel incluidos.
+
+*   **A favor**: no hay que programar ni mantener nada, y el panel ya está probado.
+*   **En contra**: suele tener cuota mensual, la apariencia depende de plantillas y
+    el panel trae muchas más opciones de las que ella necesita.
+*   **Motivo del descarte**: no cumple varios objetivos aprobados a la vez: coste
+    de 0 €, publicar en una sola pantalla, sensación de aplicación y API propia
+    para el agente. Se deduce de los objetivos; no se debatió con el autor.
+
+### Alojamiento: servidor propio
+
+Un ordenador alquilado, con la web y las fotos dentro. Se valoró también separar
+las páginas públicas en una red de distribución y dejar en él solo el panel.
+
+*   **A favor**: sin límites de uso comercial, y mudarse es copiar un paquete.
+*   **En contra**: unos 120-130 € al año con dominio, y alguien tiene que
+    actualizarlo y vigilarlo.
+*   **Motivo del descarte**: Descartado por el autor: prefiere empezar en Vercel y
+    no pagar antes de saber si a ella le gusta la web.
+
+### Alojamiento: Cloudflare
+
+*   **A favor**: muy barato y sin servidor que mantener.
+*   **En contra**: base de datos y fotos quedan ligadas a sus servicios, y mudarse
+    obliga a rehacer partes.
+*   **Motivo del descarte**: Descartado por el autor al elegir Vercel, sin otro
+    motivo.
+
+### Alojamiento: Netlify gratis o Vercel de pago
+
+*   **A favor**: los dos admiten uso comercial. Netlify además cuesta 0 €.
+*   **En contra**: Vercel de pago ronda los 20 $ al mes, cifra sin confirmar.
+    Netlify pausa la web si se agota el cupo mensual y obliga a adaptar el almacén.
+*   **Motivo del descarte**: Descartados por el autor: considera que un escaparate
+    no es un uso comercial. Quedan como salida si Vercel cierra la web.
+
+### Almacén: Supabase
+
+*   **A favor**: base de datos, fotos y acceso de usuarios en un solo servicio.
+*   **En contra**: el plan gratuito
+    [se pausa tras una semana sin actividad](https://supabase.com/pricing).
+*   **Motivo del descarte**: Descartado por el autor: una pausa dejaría la web sin
+    funcionar justo cuando ella vuelve a entrar. Volvería a tener sentido si se
+    añaden citas o fichas de clientes.
+
+### Almacén: archivos en el repositorio de GitHub
+
+*   **A favor**: historial completo y deshacer sencillo.
+*   **En contra**: lo publicado no se ve hasta que la web se vuelve a generar, y el
+    repositorio tendría que ser privado.
+*   **Motivo del descarte**: Descartado por el autor: ella publicaría y no vería el
+    resultado, y podría pensar que lo ha hecho mal.
+
+### Publicación: recoger Instagram de forma automática
+
+Se valoró como vía añadida al panel y también como sustituto suyo.
+
+*   **A favor**: ella publica una sola vez y no aprende nada nuevo.
+*   **En contra**: exige cuenta profesional, una app registrada en Meta y un permiso
+    que [caduca a los 60 días](https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token/)
+    si no se renueva. Puede duplicar tatuajes o traer fotos que no lo son.
+*   **Motivo del descarte**: Descartada por el autor para la primera versión. Se
+    puede añadir después usando la misma API.
+
+### Acceso: enlace personal, cara o huella, o cuenta de Google
+
+*   **A favor**: ninguno obliga a recordar una contraseña nueva.
+*   **En contra**: el enlace depende de que Aitor esté disponible; la cara o la
+    huella necesitan un registro previo; Google exige configurar un proyecto en su
+    plataforma.
+*   **Motivo del descarte**: Descartados por el autor, que eligió usuario y
+    contraseña sin dar un motivo. El inconveniente se reduce con una sesión de 180
+    días.
+
+### Lanzamiento: versión recortada o compartida solo por enlace
+
+*   **A favor**: menos trabajo inicial y menos exposición mientras se prueba.
+*   **En contra**: no sirve como escaparate, que es el problema a resolver.
+*   **Motivo del descarte**: Descartado por el autor: la web es la definitiva y está
+    abierta desde el principio. Solo el alojamiento es provisional.
+
+## Mejoras futuras
 
 *   **Instagram.** Un programa podría recoger sus publicaciones y enviarlas por la
     misma API, sin cambiar la web. Exige que su cuenta sea profesional.
