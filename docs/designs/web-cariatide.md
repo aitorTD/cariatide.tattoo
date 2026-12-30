@@ -692,7 +692,7 @@ El servidor rellena `codigo`, `origen`, `fecha`, `subido` y `borrando`.
 | `numero_de_fotos` | 422 | Elige entre 1 y 10 fotos. |
 | `datos_no_validos` | 422 | Algo no está bien. Prueba otra vez. |
 | `limite_diario` | 429 | Hoy no se pueden subir más tatuajes. |
-| `limite_mensual` | 429 | Este mes no caben más fotos. Avisa a Aitor. |
+| `limite_mensual` | 429 | Este mes no caben más fotos. El día 1 podrás seguir. |
 | `borrado_incompleto` | 500 | No se ha terminado de borrar. Toca "Reintentar". |
 | `error_interno` | 500 | Algo ha fallado. Prueba otra vez en un momento. |
 

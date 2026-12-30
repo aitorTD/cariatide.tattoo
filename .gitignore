@@ -1,0 +1,18 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Secretos
+.env*
+!.env.example
+
+# Fotos y fichas: nunca van al repositorio, que es público
+.datos/
+copias/
+
+# Resultados de las pruebas
+test-results/
+playwright-report/
+.lighthouseci/
+.vercel/

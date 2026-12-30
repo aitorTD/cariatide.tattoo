@@ -1,0 +1,38 @@
+{
+  "name": "cariatide-tattoo",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "tipos": "next typegen && tsc --noEmit",
+    "pruebas": "vitest run",
+    "e2e": "playwright test --trace off",
+    "peso": "node scripts/medir-peso.ts",
+    "rendimiento": "lhci autorun"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "6.0",
+    "vitest": "^5.1.2"
+  }
+}

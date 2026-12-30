@@ -1,0 +1,25 @@
+/* Lo común a la web y al panel: colores, restos del navegador y dibujos de la marca */
+:root{--magenta:#7A2E50;--ciruela:#54223C;--rosa:#C08391;--rosaclaro:#DDBBC0;--lila:#E3D8DF;--crema:#F1EBDD;--coral:#CE8F7F;--arcilla:#DDB3A4;--oscuro:#35162A;--noche:#21101B;--hueso:#FAF7F5;--suave:cubic-bezier(.16,1,.3,1);--abajo:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin}
+body{margin:0;min-width:320px;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus{outline:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mascara{display:block;background:currentColor;-webkit-mask-position:center;-webkit-mask-size:contain;-webkit-mask-repeat:no-repeat;mask-position:center;mask-size:contain;mask-repeat:no-repeat}
+.m-cariatide{-webkit-mask-image:url(./marca/cariatide.svg);mask-image:url(./marca/cariatide.svg);aspect-ratio:703.2/128.2}
+.m-tattoo{-webkit-mask-image:url(./marca/tattoo.svg);mask-image:url(./marca/tattoo.svg);aspect-ratio:318.2/67.6}
+.m-figura{-webkit-mask-image:url(./marca/figura.svg);mask-image:url(./marca/figura.svg);aspect-ratio:272/857}
+.greca{display:block;height:var(--gh,18px);background:currentColor;-webkit-mask:url(./marca/greca.svg) 0 0/auto 100% repeat-x;mask:url(./marca/greca.svg) 0 0/auto 100% repeat-x}
+@keyframes talla{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% 0 -5% 0)}}
+.icono{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+::view-transition-group(foto){animation-duration:.42s;animation-timing-function:var(--suave)}
+::view-transition-old(foto),::view-transition-new(foto){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
