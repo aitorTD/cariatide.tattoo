@@ -1,0 +1,272 @@
+/* El mirador: el cielo y los papeles recortados de El atardecer, con las fotos grandes de La sala. */
+@font-face{font-family:Viaoda;src:url(/comun/fuentes/viaoda-libre.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ysabeau;src:url(/comun/fuentes/ysabeau-office.woff2) format("woff2");font-display:swap}
+:root{--mx:20px;--linea:4px;--barra:calc(64px + var(--abajo));--tira:calc(98px + var(--abajo));--suelo:var(--barra);--hz:calc(var(--suelo) + 13svh);--s:min(50vw,38svh);--gh:9px}
+html{background:var(--crema);scrollbar-color:var(--magenta) var(--crema)}
+body{color:var(--oscuro);font:400 19px/1.45 Ysabeau,sans-serif}
+body[data-v=cerca]{--suelo:var(--tira);--hz:calc(var(--suelo) + 4.5svh)}
+h1,h2{font-weight:400}h2{font-family:Viaoda,serif;line-height:1.02;text-wrap:balance}
+::selection{background:var(--magenta);color:var(--crema)}
+.ej{position:absolute;left:10px;bottom:10px;padding:4px 8px 5px;font-size:15px;line-height:1.2;color:#fff;background:rgba(24,12,20,.62);pointer-events:none}
+
+/* ---------- El cielo: seis horas, una encima de otra. Solo cambia la transparencia, así no se repinta nada ---------- */
+.cielo{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;contain:strict}
+.horas i{position:absolute;inset:0}.horas i+i{opacity:0;visibility:hidden}
+.cielo>.horas{position:absolute;inset:0 0 auto;height:calc(100svh - var(--hz) + 2px)}
+.cielo>.horas i{background:linear-gradient(var(--a),var(--b))}
+.horas i:nth-child(1){--a:#F1EBDD;--b:#F8F2E8;--m:#CFC7CC;--n:#B0A5AE}
+.horas i:nth-child(2){--a:#E3D8DF;--b:#F3E9DC;--m:#C1B3BE;--n:#A4949F}
+.horas i:nth-child(3){--a:#D9BDC2;--b:#EFD5C2;--m:#AC90A0;--n:#927685}
+.horas i:nth-child(4){--a:#B98694;--b:#E3BBA9;--m:#85596F;--n:#734B5F}
+.horas i:nth-child(5){--a:#6B3B56;--b:#B9788A;--m:#4C2540;--n:#40203A}
+.horas i:nth-child(6){--a:#3A1C31;--b:#8A4F69;--m:#2A1322;--n:#25101E}
+.mar{position:absolute;left:0;right:0;top:calc(100svh - var(--hz));bottom:0}.mar i{background:linear-gradient(var(--m),var(--n) 40%)}
+.sol{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;background:#CE8F7F;border:var(--linea) solid var(--hueso);transform:translate3d(calc(.08*(100vw - var(--s))),calc(.17*(100svh - var(--hz))),0);will-change:transform}
+/* El reflejo: vetas que respiran, más vivas cuanto más bajo está el sol */
+.mar .brillo{position:absolute;inset:0 auto auto 0;width:var(--s);height:min(20svh,100%);background:none;color:#CE8F7F;opacity:.42;will-change:transform}
+.brillo::before,.brillo::after{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(/comun/marca/reflejo.svg) 0 0/100% 100%;mask:url(/comun/marca/reflejo.svg) 0 0/100% 100%;animation:ola 5.5s ease-in-out infinite alternate}
+.brillo::after{animation:ola2 7.3s ease-in-out infinite alternate}
+@keyframes ola{from{transform:scaleX(.9) translateX(-3%)}to{transform:scaleX(1.08) translateX(3%)}}
+@keyframes ola2{from{transform:translateY(6%) scaleX(.62) translateX(6%)}to{transform:translateY(6%) scaleX(.86) translateX(-6%)}}
+.cabo{position:absolute;right:-16vw;top:calc(100svh - var(--hz) - 7vw);width:88vw;height:26vw;color:#B79AA8}
+.cabo::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(0 27%,9% 23%,16% 14%,27% 10%,33% 2%,78% 0,100% 8%,100% 100%,60% 80%,34% 46%,14% 31%)}
+.templo{position:absolute;left:36.5%;bottom:97%;width:37vw;aspect-ratio:300/190;background:currentColor;-webkit-mask:url(/comun/marca/templo.svg) center/100% 100%;mask:url(/comun/marca/templo.svg) center/100% 100%}
+.estrellas{position:absolute;inset:-60px;opacity:0;background:url(/comun/marca/estrellas.svg)}
+/* La Corona Boreal, la corona de Ariadna: se traza al caer la noche, en el hueco de cielo que hay antes del índice */
+.corona{position:absolute;left:11vw;top:7vh;width:42vw;height:auto;overflow:visible;fill:#F1EBDD}
+.corona path{fill:none;stroke:#DDBBC0;stroke-width:1;stroke-dasharray:1}
+
+/* ---------- El suelo: las hojas de la marca, la greca y la barra ---------- */
+.tierra{position:fixed;z-index:5;inset:auto 0 0;height:var(--suelo);pointer-events:none}
+.tierra::after{content:"";position:absolute;inset:0;background:var(--ciruela)}
+.hojas{position:fixed;z-index:-1;inset:auto 0 0;height:var(--suelo)}
+.frondas img{position:absolute;max-width:none;height:auto;width:58vw;left:0;bottom:calc(100% - 40vw)}
+.frondas img:nth-of-type(2){left:auto;right:0;width:44vw;bottom:calc(100% - 34vw);transform:scaleX(-1)}
+.frondas{position:absolute;inset:0}.de-noche{opacity:0}
+.tierra .greca{position:absolute;z-index:1;left:0;right:0;top:5px;color:#8E5A73}
+.hojas img{transition:translate .6s var(--suave)}
+/* Las hojas van detrás de las fotos y del texto, y se agachan cuando hay algo que mirar */
+.baja .hojas img{translate:0 15vw}
+[data-v=cerca] .hojas img{translate:0 24vw}[data-v=lejos] .hojas img{translate:0 21vw}
+#barra{position:fixed;z-index:7;inset:auto 0 0;height:var(--barra);padding:12px max(6px,env(safe-area-inset-left)) var(--abajo);display:flex;color:var(--crema)}
+#barra a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:16px;line-height:1.2}
+#barra .icono{width:21px;height:21px}#barra a[aria-current] .icono{fill:var(--coral)}#barra a[aria-current] span{box-shadow:0 2px var(--coral)}
+[data-v=cerca] #barra{display:none}
+
+/* ---------- Papeles: la foto con su borde blanco y el rótulo que la pisa ---------- */
+.marco{position:relative;display:block;border:var(--linea) solid var(--hueso);background:var(--tono,var(--lila))}
+.marco img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.primera,.camino li,#escena .pieza,.fotos a{position:relative}
+/* La sombra cae hacia el lado contrario al sol y se alarga al atardecer */
+.primera::before,.camino li::before,#escena .pieza::before,.fotos a::before{content:"";position:absolute;inset:0 0 auto;aspect-ratio:3/4;background:#35162A;opacity:.17;transform:translate3d(var(--shx,14px),var(--shy,18px),0)}
+.papel{position:relative;z-index:1;display:block;width:fit-content;padding:10px 16px 13px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid var(--hueso);font:400 25px/1.1 Viaoda,serif;transition:transform .25s var(--suave)}
+.papel.vino{background:var(--magenta);color:var(--crema)}
+a.papel:active{transform:scale(.97)}
+
+/* ---------- Portada ---------- */
+#inicio section{position:relative}
+#inicio h2{font-size:clamp(40px,11.4vw,54px);color:var(--ciruela)}#inicio .hoja h2{color:var(--magenta)}
+.portada{min-height:calc(100svh - var(--barra));padding:calc(24px + env(safe-area-inset-top,0px)) var(--mx) 0}
+.portada .m-cariatide{width:100%;color:var(--magenta)}.portada .m-tattoo{width:34%;margin:8px 0 0 auto;color:var(--ciruela)}
+.primera{width:min(66vw,max(51vw,(100svh - var(--barra) - 322px)*.75));margin:12px 0 0 auto}
+.primera .ej{left:auto;right:10px;bottom:22px}.primera .papel{position:absolute;right:calc(100% - 107px);bottom:-46px;white-space:nowrap;font-size:27px;padding:12px 20px 16px}
+
+/* ---------- Lo último ---------- */
+.ultimo{padding:9vh 0 0}.ultimo h2{padding:0 var(--mx)}
+.camino li{width:var(--a);margin:var(--y) 0 0 var(--x)}
+.camino a{display:block;position:relative}
+.camino .marco{overflow:hidden}.camino img{transition:transform .7s var(--suave)}
+.camino .papel{max-width:88%;margin:-22px 0 0 var(--p)}
+.camino li:is(:nth-child(2),:nth-child(3),:nth-child(4)) .ej{left:auto;right:10px}
+.camino .fin-c{width:auto;margin:14vw var(--mx) 0}.camino .fin-c::before{display:none}.camino .fin-c a{width:fit-content;margin:0}
+
+/* ---------- Del hombro al tobillo: un templo con una foto en cada columna ---------- */
+.zonas{padding:17vh 0 0}.zonas h2{padding:0 var(--mx)}
+.porche{margin-top:28px;overflow:auto hidden;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 var(--mx)}
+.porche::-webkit-scrollbar{display:none}.porche.arrastra{cursor:grabbing;user-select:none}
+.porche>div{position:relative;width:max(100%,820px);padding-right:var(--mx);color:var(--ciruela)}
+.techo{display:block;width:100%;height:auto;fill:currentColor;overflow:visible;margin-bottom:-1px}.techo .hueco{fill:var(--magenta)}
+.porche .greca{position:absolute;left:2%;right:calc(2% + var(--mx));color:var(--rosaclaro);--gh:clamp(12px,1.5vw,20px);transform:translateY(calc(-100% - 7px));width:auto}
+#columnas{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:clamp(12px,1.5vw,24px);padding:0 4%;position:relative}
+#columnas::before,#columnas::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:78px;background:currentColor}
+#columnas::after{left:-1.4%;right:-1.4%;bottom:-32px;height:20px;border-top:3px solid var(--rosaclaro)}
+#columnas a{display:block;position:relative;z-index:1;text-align:center;color:var(--crema);padding-bottom:4px}
+/* El capitel dórico: una losa y su apoyo */
+#columnas a::before{content:"";display:block;height:clamp(20px,2.2vw,30px);margin:0 -9%;background:var(--ciruela);clip-path:polygon(0 0,100% 0,100% 42%,97% 42%,90% 100%,10% 100%,3% 42%,0 42%)}
+#columnas .marco{overflow:hidden;height:clamp(250px,42svh,430px);border-width:3px;margin-top:-1px}
+#columnas img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);transition:transform .7s var(--suave)}
+#columnas b{display:block;font-weight:400;font-size:20px;line-height:1.15;margin-top:7px}#columnas small{display:block;font-size:17px;line-height:1.2;color:var(--rosaclaro)}
+
+/* ---------- Un tatuaje con su texto ---------- */
+.historia{padding:20vh 0 0}
+.fotos{display:grid;grid-template-columns:62vw 1fr;align-items:end;gap:14px;padding:0 var(--mx) 0 0}
+.fotos a:first-child .marco{border-left:0}
+.hoja{position:relative;z-index:2;background:var(--crema);color:var(--oscuro);border:var(--linea) solid var(--hueso)}
+.historia .hoja{margin:-12px 0 0 var(--mx);padding:18px 22px 26px}
+.historia .hoja>.greca,.fin .greca{--gh:12px;color:#9C5C50;margin-bottom:16px}
+.historia .hoja p{margin-top:10px}.enlace{display:inline-flex;align-items:center;min-height:48px;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1.5px;color:var(--magenta)}
+
+/* ---------- Índice, ya de noche ---------- */
+.indice{padding:24vh var(--mx) 10vh;color:var(--crema)}
+#inicio .indice h2,#inicio .ella h2,#inicio .fin h2{color:inherit}
+.indice form{display:flex;gap:10px;margin-top:16px;max-width:460px}
+.indice input,#busca input{flex:1;min-width:0;height:50px;padding:0 2px;font:inherit;font-size:20px;color:inherit;background:none;border:0;border-radius:0;-webkit-appearance:none;appearance:none}
+.indice input{border-bottom:2px solid}.indice input::placeholder{color:inherit;opacity:.95}
+.indice form button{min-height:50px;padding:0 6px 0 12px;font-size:20px;text-decoration:underline;text-underline-offset:.22em}
+#nombres{font:400 clamp(29px,8vw,38px)/1.42 Viaoda,serif;margin-top:22px}#nombres a{padding:3px 5px;margin-inline:-5px;transition:opacity .2s}
+
+/* ---------- Ella ---------- */
+.ella{height:100svh;min-height:560px;overflow:hidden;color:var(--crema)}
+.ella .m-figura{position:absolute;right:1vw;bottom:calc(var(--barra) - 6px);height:min(100svh - var(--barra) - 5vh,150vw);max-width:54vw;-webkit-mask-position:bottom right;mask-position:bottom right;color:var(--noche)}
+.ella>div{position:relative;width:47vw;padding:19svh 0 0 var(--mx)}
+#inicio .ella h2{font-size:clamp(29px,8.3vw,40px);line-height:1.06}.ella p{margin-top:14px;font-size:18px;line-height:1.35}.ella .accion{margin-top:20px}.ella .papel{font-size:24px}
+.fin{position:relative;color:var(--crema);background:var(--ciruela);padding:56px var(--mx) calc(var(--barra) + 56px);border-top:var(--linea) solid var(--hueso)}
+.brotes{inset:0 0 auto;z-index:-1}.brotes img{width:50vw;bottom:-18vw}.brotes img:nth-of-type(2){width:38vw;bottom:-12vw}
+/* En vertical la cariátide se queda sola: el templo se retira para que no se confundan las dos siluetas */
+.templo{transition:opacity .5s}@media (max-aspect-ratio:5/4){.sola .templo{opacity:0}}
+.fin h2{font-size:clamp(38px,11.4vw,54px)}.fin h2 a{display:inline-block;padding-block:6px}.fin .accion{margin-top:14px}
+
+/* ---------- La sala: una foto grande cada vez ---------- */
+#sala{position:fixed;z-index:6;inset:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:var(--oscuro)}
+.alto,#zonas,#busca{transition:color .25s}
+.noche :is(.alto,#zonas,#busca,#nada){color:var(--crema)}
+#sala>*,#escena,#dice{position:relative;flex:none}
+.alto{display:flex;align-items:center;gap:2px;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 8px 0 4px}
+.alto .marca,#zonas{display:none}
+#volver{width:48px;height:48px;display:flex;align-items:center;justify-content:center}
+.elige{position:relative;display:flex;align-items:center;min-width:0}
+.elige select{font:400 20px/1.2 Ysabeau,sans-serif;color:inherit;background:none;border:0;-webkit-appearance:none;appearance:none;height:48px;padding:0 28px 0 2px;max-width:100%;field-sizing:content;text-overflow:ellipsis;cursor:pointer;border-radius:0}
+.elige option{color:#35162A;background:#fff}
+.elige .icono{position:absolute;right:2px;width:20px;height:20px;pointer-events:none}
+.cambia{margin-left:auto;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 10px;font-size:19px;white-space:nowrap}
+.cambia .icono{width:22px;height:22px;stroke-width:1.5}
+#cerca{flex:1 1 0!important;min-height:0;overflow:hidden auto;overscroll-behavior-y:contain;scrollbar-width:none}
+#cerca::-webkit-scrollbar,#escena::-webkit-scrollbar,.cinta::-webkit-scrollbar{display:none}
+#escena{height:var(--he,calc(100% - 92px));display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y}
+#escena.arrastra{scroll-snap-type:none;cursor:grabbing}
+#escena section{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:flex-start;justify-content:center;min-width:0;padding-top:2px}
+.pieza{width:var(--wf,300px)}#escena .marco{width:100%;cursor:zoom-in;overflow:hidden}
+#escena .ej{bottom:22px}
+#dice{z-index:2;display:flex;align-items:flex-end;gap:12px;margin:-15px var(--mx) 0;padding-bottom:20px;pointer-events:none}#dice>*{pointer-events:auto}
+#dice .hoja{min-width:min(230px,62%);max-width:84%;padding:9px 16px 13px;margin-left:-8px}
+#dice .titulo{flex-wrap:wrap;display:flex;align-items:baseline;justify-content:space-between;gap:0 12px}#dice h2{font-size:31px;color:var(--magenta)}
+#dice .cuenta{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dice .texto{margin-top:5px;line-height:1.38;font-size:18px}#dice .texto p+p{margin-top:.7em}#dice .enlace{margin-bottom:-10px;font-size:18px}
+.otras{display:flex;gap:4px;flex:none;margin-left:auto}.otras:empty{display:none}
+.otras button{width:48px;height:64px;border:3px solid var(--hueso);overflow:hidden}.otras button[aria-current]{outline:2.5px solid var(--magenta);outline-offset:0}
+.otras img{width:100%;height:100%;object-fit:cover}
+.pasa{display:none}
+.cinta{overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;user-select:none}
+.cinta>div{position:relative;height:100%}
+.mini{position:absolute;display:block;overflow:hidden;background:var(--tono)}
+.mini img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+[data-modo=cerca] .cinta{height:var(--tira);padding:23px 0 calc(9px + var(--abajo))}
+[data-modo=cerca] .mini{box-shadow:0 0 0 2px #C9AFB9;transition:transform .22s var(--suave)}
+[data-modo=cerca] .mini[aria-current]{box-shadow:0 0 0 3px var(--hueso),0 0 0 6px var(--coral);transform:translateY(-3px) scale(1.06);z-index:1}
+[data-modo=lejos] #cerca,[data-modo=lejos] #cambia,[data-modo=cerca] #busca,#nada:empty{display:none}
+#sala[data-modo=lejos] .cinta{flex:1 1 0;min-height:0;margin:10px 0 calc(var(--barra) + 16px);padding-top:4px}
+[data-modo=lejos] .mini{box-shadow:0 0 0 4px var(--hueso)}
+[data-modo=lejos] .elige select{font:400 32px/1.1 Viaoda,serif;padding-right:32px}[data-modo=lejos] .elige .icono{width:24px;height:24px}
+#busca{display:flex;align-items:center;gap:10px;margin:0 var(--mx);border-bottom:2px solid}
+#busca input::placeholder{color:inherit;opacity:.86}#busca input:focus,.indice input:focus{outline:none}#busca:focus-within,.indice input:focus{box-shadow:0 2px}
+#nada{padding:22px var(--mx) 0;font:400 30px/1.2 Viaoda,serif;max-width:18ch}
+
+#lupa{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ciruela);overflow:hidden}
+#lupa::backdrop{background:none}
+#lupa .mesa{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:zoom-out;touch-action:pan-x pan-y pinch-zoom}#lupa .mesa::-webkit-scrollbar{display:none}
+#lupa .mesa img{max-width:none;margin:auto}
+#lupa button{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:52px;height:52px;border-radius:50%;background:var(--crema);color:var(--oscuro);border:3px solid var(--hueso);display:flex;align-items:center;justify-content:center}
+.sin{position:fixed;inset:auto 0 0;padding:20px;background:var(--crema);z-index:9}.sin a{text-decoration:underline}
+
+@media (max-width:359px){.cambia span{display:none}#barra a{font-size:15px}.ella>div{width:51vw}}
+@media (max-aspect-ratio:5/4) and (min-width:700px){
+  :root{--mx:40px;--linea:5px;--hz:calc(var(--suelo) + 9svh)}body{font-size:21px}
+  .templo{width:29vw;left:45%}
+  .primera{width:min(58vw,(100svh - var(--barra) - 490px)*.75)}.primera .papel{font-size:36px;right:calc(100% - 170px)}.papel{font-size:32px}
+  #inicio h2{font-size:68px}#inicio .ella h2{font-size:54px}.ella p{font-size:22px}
+  .frondas img{width:36vw;bottom:calc(100% - 23vw)}.frondas img:nth-of-type(2){width:28vw;bottom:calc(100% - 20vw)}.brotes img{width:36vw;bottom:-14vw}.brotes img:nth-of-type(2){width:28vw;bottom:-10vw}.baja .hojas img{translate:0 9vw}[data-v=cerca] .hojas img{translate:0 11vw}[data-v=lejos] .hojas img{translate:0 9vw}
+  #dice{width:calc(var(--wf) + 16px);margin-inline:auto}#dice .hoja{padding:14px 24px 20px}#dice h2{font-size:44px}#dice .texto{font-size:20px}.otras button{width:66px;height:88px}
+}
+
+/* ---------- Pantallas apaisadas ---------- */
+@media (min-aspect-ratio:5/4){
+  :root{--mx:clamp(20px,4vw,72px);--linea:clamp(4px,.42vw,7px);--barra:64px;--tira:clamp(70px,12svh,112px);--hz:calc(var(--suelo) + 20svh);--gh:11px;--s:min(24vw,44svh)}
+  body[data-v=cerca]{--hz:calc(var(--suelo) + 17svh)}
+  body{font-size:clamp(17px,1.4vw,21px)}
+  .cabo{right:-6vw;top:calc(100svh - var(--hz) - 3vw);width:52vw;height:13vw}.templo{width:17vw;left:53%}
+  .corona{width:20vw;left:auto;right:22vw;top:9vh}
+  .frondas img{width:25vw;bottom:calc(100% - 15vw)}.frondas img:nth-of-type(2){width:19vw;bottom:calc(100% - 13vw)}.brotes img{width:25vw;bottom:-10vw}.brotes img:nth-of-type(2){width:19vw;bottom:-7vw}
+  .baja .hojas img{translate:0 5vw}[data-v=cerca] .hojas img{translate:0 6.5vw}[data-v=lejos] .hojas img{translate:0 8vw}
+  #barra{justify-content:center;gap:clamp(10px,2vw,30px);padding-top:10px}#barra a{flex:none;flex-direction:row;gap:9px;padding:0 16px;min-height:48px;font-size:19px}
+  .papel{font-size:clamp(24px,2.3vw,38px);padding:.45em .8em .6em}
+  #inicio h2{font-size:clamp(40px,5.6vw,92px)}
+  .portada{height:calc(100svh - var(--barra));min-height:300px;padding:clamp(16px,4.4svh,44px) var(--mx) 0}
+  .portada .m-cariatide{width:min(52vw,(100vw - 2*var(--mx) - (100svh - var(--barra) - 13svh)*.75 - 11.5vw))}.portada .m-tattoo{width:15vw;margin:1vw 0 0}
+  .primera{position:absolute;right:calc(var(--mx) + 9vw);top:clamp(16px,5svh,50px);width:calc((100svh - var(--barra) - 13svh)*.75);margin:0}
+  .primera .papel{font-size:clamp(26px,3vw,50px);right:calc(100% - 1.1em);bottom:9%}
+  .ultimo{padding-top:16vh}.camino li{width:var(--A);margin:var(--Y) 0 0 var(--X)}.camino .papel{margin:-1.5em 0 0 var(--P,-2.4vw)}
+  .primera .ej,.camino li:nth-child(4) .ej{left:10px;right:auto;bottom:10px}
+  .camino .fin-c{width:auto;margin:-4vw 0 0 60vw}
+  .zonas{padding-top:20vh}.porche{margin-top:clamp(20px,3vw,48px);overflow:hidden}.porche>div{width:100%;max-width:1280px;margin:auto;padding:0}.porche .greca{right:2%}
+  #columnas .marco{height:clamp(200px,50svh,560px)}#columnas b{font-size:clamp(18px,1.7vw,27px)}#columnas::before{height:92px}
+  .historia{padding:26vh var(--mx) 0 0;display:grid;grid-template-columns:minmax(0,56vw) minmax(0,1fr);align-items:center}
+  .fotos{grid-template-columns:36vw 1fr;gap:1.6vw;padding:0}.historia .hoja{margin:0 0 0 2vw;padding:clamp(20px,2.4vw,42px)}.historia .hoja p{max-width:44ch}
+  .indice{padding:34vh var(--mx) 16vh}#nombres{font-size:clamp(28px,3.7vw,62px);line-height:1.32;max-width:22em;margin-top:clamp(18px,2.4vw,38px)}
+  .ella{min-height:360px}.ella .m-figura{right:23vw;height:calc(100svh - var(--barra) - 6vh);max-width:none}.ella>div{width:auto;max-width:min(44vw,680px);padding-top:max(30svh,8svh + 14vw)}
+  #inicio .ella h2{font-size:clamp(28px,4.2vw,70px)}.ella p{font-size:1em;max-width:34ch}.ella .accion{max-width:none}.ella .papel{font-size:clamp(24px,2.5vw,42px)}
+  .fin{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:clamp(40px,7vw,110px) var(--mx) calc(var(--barra) + clamp(40px,6vw,100px))}#inicio .fin h2{font-size:clamp(36px,6.4vw,110px)}.fin .accion{margin:0}
+
+  #escena .ej{bottom:10px}
+  /* La foto a la izquierda, entera; a la derecha, el mar, el templo y el papel con su texto */
+  #sala{display:grid;grid-template:auto auto minmax(0,1fr) var(--tira)/var(--ancho,50vw) minmax(0,1fr)}
+  #cerca{display:contents}
+  #escena{grid-area:1/1/4/3;height:100%;min-height:0}#escena section{justify-content:flex-start;align-items:center;padding:0 0 0 calc(var(--ancho) - var(--wf) - 14px)}
+  .alto,#zonas,#dice,#busca{z-index:3}
+  .alto{grid-area:1/2;height:auto;padding:clamp(6px,2.6svh,28px) calc(var(--mx) - 10px) 0 clamp(16px,2.4vw,44px);gap:4px}
+  .alto .marca{display:flex;align-items:center;min-height:48px}.alto .m-cariatide{width:clamp(110px,11vw,190px)}
+  #volver{margin-left:-14px}.elige select{font-size:19px}.elige{margin-left:12px}
+  #zonas{grid-area:2/2;padding:clamp(2px,1svh,12px) var(--mx) 0 clamp(16px,2.4vw,44px)}
+  #dice{grid-area:3/2;align-self:center;align-items:flex-start;flex-direction:column;margin:0 var(--mx) 0 clamp(-36px,-1.9vw,-22px);padding:0;max-height:100%;max-width:min(100%,620px)}
+  #dice .hoja{margin:0;padding:clamp(12px,1.9vw,34px) clamp(18px,2.2vw,40px) clamp(10px,1.5vw,26px);min-width:min(100%,24vw);overflow-y:auto;scrollbar-width:thin;min-height:0;flex:0 1 auto}
+  #dice h2{font-size:clamp(30px,4vw,68px)}#dice .titulo .cuenta{display:none}#dice .texto{font-size:1em;margin-top:.5em;max-width:42ch}#dice .enlace{font-size:1em;margin-bottom:0}
+  .pasa{display:flex;align-items:center;gap:2px;margin:.3em 0 0 -14px;font-variant-numeric:tabular-nums}.pasa button{width:48px;height:48px;display:flex;align-items:center;justify-content:center}.pasa button:disabled{opacity:.32;cursor:default}
+  .otras{margin:0 0 0 clamp(18px,2.2vw,40px)}.otras button{width:clamp(48px,4.6vw,76px);height:clamp(64px,6.13vw,101px)}
+  [data-modo=cerca] .cinta{grid-area:4/1/5/3;padding:24px 0 9px}
+  [data-modo=lejos]{grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr) auto!important}
+  [data-modo=lejos] .alto{grid-area:1/1;padding-left:var(--mx)}[data-modo=lejos] #zonas{grid-area:2/1/3/3;padding-left:var(--mx)}
+  [data-modo=lejos] #busca{grid-area:1/2;margin:clamp(6px,2.6svh,28px) var(--mx) 0 24px;width:min(30vw,380px);align-self:end}
+  #sala[data-modo=lejos] .cinta{grid-area:4/1/5/3;margin:clamp(8px,2svh,22px) 0 calc(var(--barra) + clamp(12px,3svh,30px))}
+  [data-modo=lejos] .elige select{font-size:clamp(28px,3vw,44px)}[data-modo=lejos] #nada{grid-area:3/1/4/3}
+}
+@media (min-aspect-ratio:5/4) and (min-height:600px){
+  .elige{display:none}
+  #zonas{display:flex;flex-wrap:wrap;gap:0 clamp(16px,1.6vw,30px)}
+  #zonas a{min-height:44px;display:flex;align-items:center;gap:6px}#zonas a span{font-size:.88em;font-variant-numeric:tabular-nums}
+  #zonas a[aria-current]{background:linear-gradient(currentColor,currentColor) 0 calc(50% + 15px)/100% 2.5px no-repeat}
+}
+@media (min-aspect-ratio:5/4) and (max-height:599px){.primera .ej{left:auto;right:10px}.alto .marca{display:none}.portada .m-cariatide{width:46vw}.ella>div{padding-top:7svh}#dice .enlace{display:none}#dice h2{font-size:28px}#dice .hoja{padding-block:8px}.otras button{width:42px;height:56px}#dice{flex-direction:row;align-items:flex-end;gap:8px}.otras{margin:0}#barra{padding-top:12px}}
+@media (max-aspect-ratio:5/4) and (max-height:640px){.ella>div{padding-top:8svh}}
+
+@media (hover:hover){
+  .camino a:hover img,#columnas a:hover img{scale:1.045}
+  a.papel:hover{transform:rotate(-1.4deg) translateY(-2px)}
+  #nombres:hover a:not(:hover){opacity:.5}
+  #columnas a:hover b,.fin h2 a:hover,#zonas a:hover,.cambia:hover{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1.5px}
+}
+#columnas img,.camino img{transition:scale .7s var(--suave)}
+
+/* ---------- Entrada: sale el sol, se levanta la foto y se talla el nombre ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .entra .sol{animation:amanece 1.6s cubic-bezier(.16,.7,.2,1) backwards}
+  .entra .hojas img{animation:brota 1.2s .15s var(--suave) backwards}
+  .entra .portada .m-cariatide{animation:talla .95s .3s cubic-bezier(.3,0,.12,1) backwards}
+  .entra .portada .m-tattoo{animation:talla .5s .95s cubic-bezier(.3,0,.12,1) backwards}
+  .entra .primera{animation:llega 1.05s .12s var(--suave) backwards}
+  .entra .primera .papel{animation:despliega .55s .95s var(--suave) backwards}
+}
+@keyframes amanece{from{translate:0 74svh}}
+@keyframes brota{from{translate:0 46vw}}
+@keyframes llega{from{transform:translateY(34svh)}}
+@keyframes despliega{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+::view-transition-group(foto){animation-duration:.5s}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.34s}

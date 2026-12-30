@@ -1,6 +1,6 @@
 import { $, $$, calma, iconos, partes, arrastrar, alEntrar } from '/comun/app.js';
-import { tatuajes, zonas } from './datos.js';
-import { cinta, reparte } from './cinta.js';
+import { tatuajes, zonas } from '/comun/zonas.js';
+import { cinta, reparte } from '/comun/cinta.js';
 
 const raiz = document.documentElement, cuerpo = document.body, inicio = $('#inicio'), sala = $('#sala'), escena = $('#escena'), dice = $('#dice'), caja = $('#cinta'), q = $('#q'), elige = $('#zona');
 const ancha = matchMedia('(min-aspect-ratio:5/4)'), alta = matchMedia('(min-height:640px)');

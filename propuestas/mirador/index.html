@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es" class="entra">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F1EBDD">
+<title>El mirador · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/viaoda-libre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/comun/fuentes/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/mirador/mirador.css">
+<link rel="modulepreload" href="/comun/app.js">
+<link rel="modulepreload" href="/comun/muchos.js">
+<link rel="modulepreload" href="/comun/zonas.js">
+<link rel="modulepreload" href="/comun/cinta.js">
+<link rel="modulepreload" href="/mirador/hora.js">
+<script type="module" src="/mirador/mirador.js"></script>
+</head>
+<body data-v="inicio">
+<div class="cielo" aria-hidden="true">
+  <div class="horas"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <i class="estrellas"></i>
+  <i class="sol"></i>
+  <div class="mar"><div class="horas"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="brillo"></i></div>
+  <i class="cabo"><i class="templo"></i></i>
+</div>
+<div class="hojas" aria-hidden="true"><div class="frondas"><img src="/comun/marca/fronda.svg" alt="" width="470" height="513"><img src="/comun/marca/fronda.svg" alt="" width="470" height="513"></div><div class="frondas de-noche"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"></div></div>
+<main>
+  <div id="inicio">
+    <section class="portada">
+      <h1 aria-label="Cariatide Tattoo"><i class="mascara m-cariatide" aria-hidden="true"></i><i class="mascara m-tattoo" aria-hidden="true"></i></h1>
+      <div class="primera">
+        <a class="marco" id="primera" href="#/ver"><img src="/comun/piel/g/17.webp" srcset="/comun/piel/p/17.webp 480w, /comun/piel/g/17.webp 900w" sizes="(min-aspect-ratio:5/4) 58vh, 64vw" width="900" height="1200" alt="Polilla. Foto de ejemplo." fetchpriority="high" draggable="false"><span class="ej">Foto de ejemplo</span></a>
+        <a class="papel vino" href="#/ver" data-de="primera">Ver los tatuajes</a>
+      </div>
+    </section>
+
+    <section class="ultimo"><h2>Lo último</h2><ol class="camino" id="camino"></ol></section>
+
+    <section class="zonas">
+      <h2>Del hombro al tobillo</h2>
+      <div class="porche" id="porche" tabindex="-1"><div>
+        <svg class="techo" viewBox="0 0 1000 148" aria-hidden="true"><path d="M20 84L468 6L486 20L512 17L530 38L522 50L556 66L640 62L700 78L742 74L760 92L812 90L830 100H980V138H20Z"/><g class="hueco"><path d="M96 82L452 21L468 36L480 58L510 71L532 82Z"/></g></svg>
+        <i class="greca" aria-hidden="true"></i>
+        <ul id="columnas"></ul>
+      </div></div>
+    </section>
+
+    <section class="historia" id="historia"></section>
+
+    <section class="indice">
+      <svg class="corona" aria-hidden="true" viewBox="0 0 200 120"><path pathLength="1" d="M12 40L30 78L62 100L98 104L136 92L166 62L176 22"/><g><circle cx="12" cy="40" r="2.2"/><circle cx="30" cy="78" r="2.8"/><circle cx="62" cy="100" r="4.4"/><circle cx="98" cy="104" r="2.8"/><circle cx="136" cy="92" r="2.4"/><circle cx="166" cy="62" r="2.4"/><circle cx="176" cy="22" r="2"/></g></svg>
+      <h2>Busca un dibujo</h2>
+      <form role="search"><label class="oculto" for="q0">Buscar por palabra</label><input id="q0" type="search" placeholder="Otra palabra" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="submit">Buscar</button></form>
+      <p id="nombres"></p>
+    </section>
+
+    <section class="ella">
+      <i class="mascara m-figura" aria-hidden="true"></i>
+      <div><h2>Una cariátide es una columna con forma de mujer.</h2><p>Las originales de la Acrópolis se guardan hoy en museos: cinco en Atenas y una en Londres.</p><p class="accion"><a class="papel" id="todos" href="#/todos">Verlos todos juntos</a></p></div>
+    </section>
+
+    <footer class="fin"><div class="frondas brotes" aria-hidden="true"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"></div><h2><a href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener">@cariatide.tattoo</a></h2><p class="accion"><a class="papel" href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener">Abrir Instagram</a></p></footer>
+  </div>
+
+  <div id="sala" data-modo="cerca" hidden>
+    <div class="alto">
+      <button type="button" id="volver" aria-label="Volver"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <a class="marca" href="#/" aria-label="Cariatide Tattoo, inicio"><i class="mascara m-cariatide"></i></a>
+      <span class="elige"><label class="oculto" for="zona">Zona del cuerpo</label><select id="zona"></select><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+      <a class="cambia" id="cambia" href="#/todos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg><span>Ver todos</span></a>
+    </div>
+    <nav id="zonas" aria-label="Zonas del cuerpo"></nav>
+    <form id="busca" role="search"><label class="oculto" for="q">Buscar por palabra</label><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><input id="q" type="search" placeholder="Luna, rosa, pez..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
+    <div id="cerca">
+      <div id="escena" tabindex="-1" aria-label="Tatuajes"></div>
+      <div id="dice"><div class="hoja" id="hoja"></div><div class="otras" id="otras"></div></div>
+    </div>
+    <p id="nada" role="status"></p>
+    <div id="cinta" class="cinta"></div>
+  </div>
+</main>
+<div class="tierra" aria-hidden="true"><i class="greca"></i></div>
+<nav id="barra" aria-label="Principal">
+  <a href="#/" aria-current="page"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11a7 7 0 0 1 14 0v9z"/></svg><span>Inicio</span></a>
+  <a href="#/ver"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v13H7zM3.5 7v7M20.5 7v7M9 20.5h6"/></svg><span>Tatuajes</span></a>
+  <a href="#/todos?b=1"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><span>Buscar</span></a>
+  <a href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg><span>Instagram</span></a>
+</nav>
+<dialog id="lupa" aria-label="Foto a pantalla completa"><div class="mesa"></div><button type="button" aria-label="Cerrar la foto"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<noscript><p class="sin">Para ver los tatuajes hace falta activar JavaScript. También están en <a href="https://www.instagram.com/cariatide.tattoo/">Instagram</a>.</p></noscript>
+</body>
+</html>

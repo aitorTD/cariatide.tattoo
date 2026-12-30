@@ -9,7 +9,7 @@ export function cinta(caja, { enlace, alMover }) {
     for (const [i, e] of hay) if (!quiero.has(i)) { e.remove(); hay.delete(i); }
     for (const i of quiero) if (!hay.has(i)) {
       const t = T[i], e = document.createElement('a'); e.className = 'mini'; e.href = enlace(t); e.dataset.id = t.id; e.dataset.i = i; e.style.cssText = `left:${P.mg + Math.floor(i / P.filas) * paso()}px;top:${(i % P.filas) * (P.h + P.g)}px;width:${P.w}px;height:${P.h}px;--tono:rgb(${t.tono})`;
-      const m = new Image(168, 224); m.decoding = 'async'; m.draggable = false; m.alt = t.nombre; m.src = P.w > 170 ? `/comun/piel/p/${t.fotos[0]}.webp` : `/sala/mini/${t.fotos[0]}.webp`; e.append(m);
+      const m = new Image(168, 224); m.decoding = 'async'; m.draggable = false; m.alt = t.nombre; m.src = P.w > 170 ? `/comun/piel/p/${t.fotos[0]}.webp` : `/comun/piel/m/${t.fotos[0]}.webp`; e.append(m);
       if (P.filas === 1 && P.tira) e.tabIndex = -1; if (i === activo) e.setAttribute('aria-current', 'true'); hay.set(i, e); dentro.append(e);
     }
   }
