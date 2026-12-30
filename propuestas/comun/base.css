@@ -1,7 +1,8 @@
-:root{--magenta:#A42466;--ciruela:#8C2055;--rosa:#D86088;--rosaclaro:#E89CB6;--lila:#F4D4E8;--crema:#FCF8D4;--coral:#E47C80;--oscuro:#4A0F2E;--noche:#2F081D;--suave:cubic-bezier(.2,.8,.2,1);--abajo:env(safe-area-inset-bottom,0px)}
+:root{--magenta:#7A2E50;--ciruela:#54223C;--rosa:#C08391;--rosaclaro:#DDBBC0;--lila:#E3D8DF;--crema:#F1EBDD;--coral:#CE8F7F;--arcilla:#DDB3A4;--oscuro:#35162A;--noche:#21101B;--marmol:#F2EEEC;--sombra:#DDD3D3;--junta:#B09FA4;--hueso:#FAF7F5;--suave:cubic-bezier(.16,1,.3,1);--abajo:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scrollbar-width:thin}
 body{margin:0;min-width:320px;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+main{overflow-x:clip}
 h1,h2,p,ol,ul,figure{margin:0;padding:0}
 ol,ul{list-style:none}
 img{display:block;max-width:100%}
@@ -15,6 +16,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .m-cariatide{--m:url(/comun/marca/cariatide.svg);aspect-ratio:703.2/128.2}
 .m-tattoo{--m:url(/comun/marca/tattoo.svg);aspect-ratio:318.2/67.6}
 .m-figura{--m:url(/comun/marca/figura.svg);aspect-ratio:272/857}
+.greca{display:block;height:var(--gh,18px);background:currentColor;-webkit-mask:url(/comun/marca/greca.svg) 0 0/auto 100% repeat-x;mask:url(/comun/marca/greca.svg) 0 0/auto 100% repeat-x}
+.piedra-m{background:var(--marmol) url(/comun/marca/marmol.webp) 0 0/520px}
+@keyframes talla{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% 0 -5% 0)}}
 .icono{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tira{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .tira::-webkit-scrollbar{display:none}

@@ -1,19 +1,34 @@
 @font-face{font-family:Viaoda;src:url(/comun/fuentes/viaoda-libre.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Ysabeau;src:url(/comun/fuentes/ysabeau-office.woff2) format("woff2");font-display:swap}
-:root{--nav:calc(62px + var(--abajo));--tinta:var(--oscuro);--linea:4px;--horizonte:calc(var(--nav) + 40px)}
+:root{--nav:calc(62px + var(--abajo));--tinta:var(--oscuro);--linea:4px;--hz:calc(var(--nav) + 23svh);--gh:9px}
 html{background:var(--crema);scrollbar-color:var(--magenta) var(--crema)}
 body{color:var(--tinta);font:400 19px/1.5 Ysabeau,sans-serif}
 ::selection{background:var(--magenta);color:var(--crema)}
-.cielo{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(var(--c1,#FCF8D4),var(--c2,#FCF8D4))}
-.sol{position:absolute;left:0;top:0;width:var(--s);height:var(--s);--s:min(62vw,52svh);border-radius:50%;background:var(--csol,#E47C80);border:var(--linea) solid #fff;transform:translate3d(calc(var(--sx,.12)*(100vw - var(--s))),calc(var(--sy,.2)*(100svh - var(--horizonte)) ),0)}
+.cielo{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(var(--c1,#F1EBDD),var(--c2,#F8F2E8) calc(100svh - var(--hz)))}
+.sol{position:absolute;left:0;top:0;width:var(--s);height:var(--s);--s:min(50vw,40svh);border-radius:50%;background:var(--csol,#CE8F7F);border:var(--linea) solid var(--hueso);transform:translate3d(calc(var(--sx,.12)*(100vw - var(--s))),calc(var(--sy,.2)*(100svh - var(--hz)) ),0)}
+.mar{position:absolute;left:0;right:0;top:calc(100svh - var(--hz));bottom:0;background:linear-gradient(var(--cmar,#CFC7CC),color-mix(in oklab,var(--cmar,#CFC7CC) 82%,#35162A) 60%)}
+/* Reflejo del sol: vetas que respiran, más vivas cuanto más bajo está. */
+.brillo{position:absolute;left:0;top:0;width:var(--s);--s:min(50vw,40svh);height:20svh;opacity:calc(.35 + var(--p,0)*.6 - var(--noc,0)*.75);transform:translate3d(calc(var(--sx,.08)*(100vw - var(--s))),0,0)}
+.brillo::before,.brillo::after{content:"";position:absolute;inset:0;background:var(--csol,#CE8F7F);-webkit-mask:url(/comun/marca/reflejo.svg) 0 0/100% 100%;mask:url(/comun/marca/reflejo.svg) 0 0/100% 100%;animation:ola 5.5s ease-in-out infinite alternate}
+.brillo::after{transform:translateY(5%) scaleX(.72);animation:ola2 7.3s ease-in-out infinite alternate}
+@keyframes ola{from{transform:scaleX(.9) translateX(-3%)}to{transform:scaleX(1.08) translateX(3%)}}
+@keyframes ola2{from{transform:translateY(6%) scaleX(.62) translateX(6%)}to{transform:translateY(6%) scaleX(.86) translateX(-6%)}}
+.cabo{position:absolute;left:-16vw;transform:scaleX(-1);top:calc(100svh - var(--hz) - 7vw);width:88vw;height:26vw}
+.cabo::before{content:"";position:absolute;inset:0;background:var(--ctem,#B79AA8);clip-path:polygon(0 27%,9% 23%,16% 14%,27% 10%,33% 2%,78% 0,100% 8%,100% 100%,60% 80%,34% 46%,14% 31%)}
+.templo{position:absolute;left:36%;bottom:97%;width:42vw;aspect-ratio:300/190;background:var(--ctem,#B79AA8);-webkit-mask:url(/comun/marca/templo.svg) center/100% 100%;mask:url(/comun/marca/templo.svg) center/100% 100%}
+.estrellas{position:absolute;inset:0;opacity:var(--noc,0);background:url(/comun/marca/estrellas.svg)}
+/* La Corona Boreal, la corona de Ariadna: se traza al caer la noche. */
+.corona{position:absolute;left:7vw;top:4svh;width:38vw;opacity:min(1,calc(var(--noc,0)*2));overflow:visible;fill:#F1EBDD}
+.corona path{fill:none;stroke:#DDBBC0;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--noc,0));vector-effect:none}
 .tierra{position:fixed;z-index:5;inset:auto 0 0;height:var(--nav);background:var(--ciruela);pointer-events:none}
 .tierra img{position:absolute;max-width:none;width:62vw;left:0;bottom:calc(100% - 40vw)}
 .tierra img:last-child{left:auto;right:0;width:46vw;bottom:calc(100% - 34vw);transform:scaleX(-1);z-index:-1}
 .tierra::after{content:"";position:absolute;inset:0;background:var(--ciruela)}
-.tierra img{transition:translate .5s var(--suave)}
+.tierra .greca{position:absolute;z-index:1;left:0;right:0;top:5px;color:#8E5A73}
+.tierra img{transition:translate .5s var(--suave);filter:brightness(calc(1 - var(--noc,0)*.5))}
 [data-pantalla=tatuaje] .tierra img{translate:0 13vw}
 .menu{position:fixed;z-index:6;inset:auto 0 0;height:var(--nav);padding:0 max(4vw,env(safe-area-inset-left)) var(--abajo);display:flex;color:var(--crema)}
-.menu a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;font-size:17px}
+.menu a{padding-top:12px;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;font-size:17px}
 .menu a[aria-current] .icono{fill:var(--coral)}
 .menu a[aria-current] span{border-bottom:2px solid var(--coral)}
 .menu .icono{width:21px;height:21px}
@@ -21,38 +36,56 @@ body{color:var(--tinta);font:400 19px/1.5 Ysabeau,sans-serif}
 .nombre .m-cariatide{width:100%}.nombre .m-tattoo{width:34%;margin:8px 0 0 auto;color:var(--ciruela)}
 .camino{padding:0 0 12vh}.camino:empty{min-height:300vh}
 .camino li{position:relative;width:var(--a);margin:var(--y,-3vw) 0 0 var(--x)}
-.camino a{display:block}
-.marco{display:block;overflow:hidden;border:var(--linea) solid #fff;background:var(--lila)}
+/* La sombra de cada recorte cae hacia el lado contrario al sol y se alarga al atardecer. */
+.camino li::before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:3/4;background:#35162A;opacity:.16;transform:translate3d(calc((.42 - var(--sx,.08))*-46px),calc(8px + (1 - var(--p,0))*10px),0)}
+.camino a{display:block;position:relative}
+.marco{display:block;overflow:hidden;border:var(--linea) solid var(--hueso);background:var(--lila)}
 .marco img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--suave)}
 /* El texto es otro recorte de papel, pisando la foto. */
-.papel{position:relative;z-index:1;display:block;width:fit-content;max-width:88%;margin:-26px 0 0 var(--p,-12px);padding:10px 16px 12px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid #fff;font:400 23px/1.14 Viaoda,serif;text-wrap:balance}
+.papel{position:relative;z-index:1;display:block;width:fit-content;max-width:88%;margin:-26px 0 0 var(--p,-12px);padding:10px 16px 12px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid var(--hueso);font:400 23px/1.14 Viaoda,serif;text-wrap:balance}
 @media (hover:hover){.camino a:hover img,.rejilla a:hover img{transform:scale(1.04)}}
 .ocaso{position:relative;height:100svh;overflow:hidden;color:var(--crema)}
-.ocaso .m-figura{position:absolute;right:5vw;bottom:calc(var(--nav) - 6px);height:calc(100svh - var(--nav) - 6vh);max-width:52vw;-webkit-mask-position:bottom;mask-position:bottom;color:var(--noche)}
-.ocaso p{position:absolute;left:6vw;top:16svh;width:42vw;display:grid;gap:18px;justify-items:start}
+.ocaso .m-figura{position:absolute;right:2vw;bottom:calc(var(--nav) - 6px);height:calc(100svh - var(--nav) - 6vh);max-width:52vw;-webkit-mask-position:bottom;mask-position:bottom;color:var(--noche)}
+.ocaso p{position:absolute;left:6vw;top:19svh;width:44vw;display:grid;gap:18px;justify-items:start}
 .enlace{font:400 clamp(34px,10vw,72px)/1.02 Viaoda,serif;padding:6px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
 .otras{display:inline-block;padding:11px 0;text-decoration:underline;text-underline-offset:4px}
+.titulo+.greca{--gh:15px;color:#9C5C50;margin:0 5vw 20px;width:calc(var(--gh)*8/7*16);max-width:90vw;animation:talla .9s var(--suave) backwards}
 .titulo{font:400 clamp(38px,11vw,88px)/1 Viaoda,serif;color:var(--magenta);padding:calc(28px + env(safe-area-inset-top,0px)) 5vw 18px}
 .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--linea);padding-block:var(--linea)}
-.rejilla li{box-shadow:0 0 0 var(--linea) #fff}
+.rejilla li{box-shadow:0 0 0 var(--linea) var(--hueso)}
 .rejilla a{display:block;overflow:hidden;aspect-ratio:3/4}
 .rejilla img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--suave)}
 .rejilla a:focus-visible{outline-offset:-6px;outline-color:var(--crema)}
 .fin{padding:26px 6vw calc(var(--nav) + 30vw);text-align:center;color:var(--tinta)}
+/* Entrada: el sol sale del mar, la luz llega al templo y se talla el nombre. */
+@keyframes amanece{from{translate:0 74svh}}
+@keyframes brota{from{translate:0 46vw}}
+@keyframes llega{from{transform:translateY(38svh)}}
+@keyframes despliega{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.entra .sol{animation:amanece 1.6s cubic-bezier(.16,.7,.2,1) backwards}
+.entra .tierra img{animation:brota 1.2s .15s var(--suave) backwards}
+.entra .nombre .m-cariatide{animation:talla .9s .3s cubic-bezier(.3,0,.12,1) backwards}
+.entra .nombre .m-tattoo{animation:talla .5s .9s cubic-bezier(.3,0,.12,1) backwards}
+.entra .camino li:first-child a,.entra .camino li:first-child::before{animation:llega 1s .2s var(--suave) backwards}
+.entra .camino li:first-child .papel{animation:despliega .6s .95s var(--suave) backwards}
 /* Tatuaje */
 .hoja{padding:calc(12px + env(safe-area-inset-top,0px)) 0 calc(var(--nav) + 34vw)}
-.volver{position:fixed;z-index:4;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:50px;height:50px;border-radius:50%;background:var(--crema);color:var(--oscuro);display:grid;place-items:center;border:3px solid #fff}
+.volver{position:fixed;z-index:4;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:50px;height:50px;border-radius:50%;background:var(--crema);color:var(--oscuro);display:grid;place-items:center;border:3px solid var(--hueso)}
 .fotos .tira{gap:10px;padding:0 6vw}
 .fotos li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;justify-items:center}
 .fotos li .marco{width:min(100%,calc(62svh*.75))}
-.lamina{position:relative;z-index:2;margin:-30px 6vw 0;padding:20px 22px 26px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid #fff}
+.lamina{position:relative;z-index:2;margin:-30px 6vw 0;padding:20px 22px 26px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid var(--hueso)}
 .lamina h1{font:400 clamp(32px,9vw,40px)/1.06 Viaoda,serif;color:var(--magenta);text-wrap:balance}
+.lamina .greca{--gh:12px;margin:-6px 0 16px;color:#9C5C50;animation:talla 1s .2s var(--suave) backwards}
 .lamina p{margin-top:12px}
 .lamina .mandos{margin:12px 0 -14px -14px}
 @media (min-width:760px){
   :root{--nav:64px;--linea:6px}
   body{font-size:20px}
-  .sol{--s:min(34vw,64svh)}
+  .sol,.brillo{--s:min(24vw,44svh)}
+  :root{--hz:calc(var(--nav) + 20svh);--gh:12px}
+  .cabo{left:auto;right:-6vw;transform:none;top:calc(100svh - var(--hz) - 3vw);width:52vw;height:13vw}.templo{width:23vw;left:38%}
+  .corona{width:20vw;left:9vw;top:8svh}
   .tierra img{width:25vw;bottom:calc(100% - 15vw)}.tierra img:last-child{width:19vw;bottom:calc(100% - 13vw)}
   .menu{justify-content:center;gap:26px}.menu a{flex:none;padding:0 18px;font-size:19px}
   .nombre{padding:34px 4vw 0;display:flex;align-items:flex-end;justify-content:space-between}
@@ -75,3 +108,4 @@ body{color:var(--tinta);font:400 19px/1.5 Ysabeau,sans-serif}
 }
 @media (min-width:760px) and (max-width:1050px){.camino li{width:calc(var(--a)*.72);margin:calc(var(--y)*.6) 0 0 calc(var(--x)*1.1)}.papel{margin-left:var(--p)}}
 @media (max-height:480px) and (orientation:landscape){.tierra img{width:24vw;bottom:calc(100% - 17vw)}.tierra img:last-child{width:18vw;bottom:calc(100% - 14vw)}.nombre .m-cariatide{width:44vw}}
+@media (max-width:759px) and (max-height:640px){.corona{display:none}.ocaso p{top:7svh;gap:6px}}

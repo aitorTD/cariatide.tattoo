@@ -22,7 +22,7 @@ export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const calma = matchMedia('(prefers-reduced-motion: reduce)');
 export const titulo = (t) => {
   const uno = t.texto.split('\n')[0];
-  return uno.length <= 60 ? uno : uno.slice(0, 60).replace(/\s\S*$/, '') + '…';
+  return uno.length <= 60 ? uno : uno.slice(0, 60).replace(/\s\S*$/, '') + '...';
 };
 /** La primera frase se lee grande; el resto, como texto normal. */
 export const partes = (t) => {
@@ -81,6 +81,13 @@ export function irA(el, i, luego) {
   el.scrollTo({ left: h.offsetLeft + h.offsetWidth / 2 - el.clientWidth / 2, behavior: calma.matches ? 'auto' : 'smooth' });
   if (luego) setTimeout(luego, 380);
 }
+/** Anima cada elemento la primera vez que entra en pantalla. Sin animación, ya está en su sitio. */
+export function alEntrar(els, animar) {
+  if (calma.matches || !('IntersectionObserver' in window)) return;
+  const o = new IntersectionObserver((v) => v.forEach((x) => { if (x.isIntersecting) { o.unobserve(x.target); animar(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((e) => o.observe(e));
+}
+export const suave = 'cubic-bezier(.16,1,.3,1)';
 /** Conecta una tira de fotos con sus botones y su cuenta. */
 export function visor(raiz) {
   const tira = $('.tira', raiz), caja = $('.mandos', raiz);
@@ -99,6 +106,9 @@ export function visor(raiz) {
 /** Cambia de pantalla sin recargar, conserva la posición y anima la foto tocada. */
 export function navegar({ pintar, alMostrar = () => {} }) {
   history.scrollRestoration = 'manual';
+  // La entrada de la portada se ve una sola vez, no cada vez que se vuelve a ella.
+  document.documentElement.classList.add('entra');
+  setTimeout(() => document.documentElement.classList.remove('entra'), 2800);
   const vistas = Object.fromEntries($$('[data-vista]').map((v) => [v.dataset.vista, v]));
   const pos = {}; let actual, idActual;
   const leer = () => {
