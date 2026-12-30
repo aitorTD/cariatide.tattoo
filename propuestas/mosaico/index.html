@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1C0D17">
+<title>El mosaico · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/commissioner.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/mosaico/mosaico.css">
+</head>
+<body>
+<canvas id="piso" aria-hidden="true"></canvas>
+<main>
+  <div data-vista="portada">
+    <div class="paradas" id="paradas"></div>
+  </div>
+  <div data-vista="galeria" hidden>
+    <h1 class="titulo" data-foco tabindex="-1">Todos los tatuajes</h1>
+    <ol class="pavimento" id="pavimento"></ol>
+    <p class="fin"><a href="/">Ver las otras propuestas</a></p>
+  </div>
+  <div data-vista="tatuaje" hidden></div>
+</main>
+<nav class="barra" aria-label="Principal">
+  <a href="#/" data-ir="portada">Mosaico</a><a href="#/galeria" data-ir="galeria">Todos</a><a href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<script type="module" src="/mosaico/mosaico.js"></script>
+</body>
+</html>

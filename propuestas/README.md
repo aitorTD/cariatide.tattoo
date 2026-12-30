@@ -1,9 +1,12 @@
 # Propuestas de diseño
 
-Tres propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
+Seis propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
 
 | Carpeta | Propuesta | De qué rasgo de la marca parte |
 | :--- | :--- | :--- |
+| `vasija/` | La vasija | La figura de la marca como dibujo de cerámica: una ánfora en 3D con palmetas, lengüetas y greca, y los tatuajes en los paneles |
+| `laberinto/` | El laberinto | La línea continua con la que está dibujada la cariátide, convertida en el hilo de Ariadna |
+| `mosaico/` | El mosaico | La escena del logotipo (cariátide, sol y fronda) hecha con teselas |
 | `friso/` | El friso | La cariátide y el entablamento que sostiene: triglifos, greca y dentículos de mármol |
 | `ventana/` | La ventana | El arco del logotipo dentro de un pórtico de columnas jónicas |
 | `atardecer/` | El atardecer | El sol, las frondas y un templo junto al mar, del día a la noche |
@@ -14,11 +17,11 @@ Tres propuestas para elegir la apariencia de la web, con portada, galería y pá
 python3 -m http.server 4600
 ```
 
-Las tipografías son Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
+Las tipografías son GFS Neohellenic, Poiret One, Tenor Sans, Commissioner, Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
 
 ## Paleta suavizada
 
-Aitor encontró estridentes los colores de la lámina de marca. Las propuestas usan los mismos tonos, más apagados, sobre mármol:
+Los colores de la lámina de marca resultaban estridentes en pantalla. Las propuestas usan los mismos tonos, más apagados, sobre mármol:
 
 | Marca | En la web |
 | --- | --- |
@@ -30,4 +33,6 @@ Aitor encontró estridentes los colores de la lámina de marca. Las propuestas u
 | Crema `#FCF8D4` | Crema `#F1EBDD` |
 | Coral `#E47C80` | Arcilla `#CE8F7F` |
 
-Cada propuesta tiene una animación de entrada, que se ve una sola vez por visita, y otra ligada al desplazamiento. Con «reducir movimiento» activado en el dispositivo, todo aparece ya en su sitio.
+Cada propuesta tiene una animación de entrada y otra ligada al gesto de pasar de un tatuaje a otro. Con «reducir movimiento» activado en el dispositivo, todo aparece ya en su sitio.
+
+La vasija y el mosaico se dibujan con WebGL2, y el laberinto, con un lienzo 2D, sin librerías. Si el dispositivo no llega a mover la imagen con fluidez, baja la resolución mientras se mueve y vuelve a dibujarla nítida al parar (`ritmo` en `comun/app.js`). Sin WebGL2, las dos primeras muestran las fotos como páginas normales.

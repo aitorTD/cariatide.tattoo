@@ -1,4 +1,4 @@
-// Datos y piezas comunes de las tres propuestas. Todo el contenido es de ejemplo.
+// Datos y piezas comunes de las propuestas. Todo el contenido es de ejemplo.
 export const INSTAGRAM = 'https://www.instagram.com/cariatide.tattoo/';
 export const tatuajes = [
   { fotos: [1, 2, 5], texto: 'Texto de ejemplo. Así queda una descripción corta.' },
@@ -104,7 +104,7 @@ export function visor(raiz) {
 }
 
 /** Cambia de pantalla sin recargar, conserva la posición y anima la foto tocada. */
-export function navegar({ pintar, alMostrar = () => {} }) {
+export function navegar({ pintar, alMostrar = () => {}, buscaEn = {}, sinFundido = () => false }) {
   history.scrollRestoration = 'manual';
   // La entrada de la portada se ve una sola vez, no cada vez que se vuelve a ella.
   document.documentElement.classList.add('entra');
@@ -119,7 +119,7 @@ export function navegar({ pintar, alMostrar = () => {} }) {
   const enPantalla = (el) => { const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
   const buscar = (vista, id) => vista === 'tatuaje'
     ? $$('[data-foto]', vistas.tatuaje).filter(enPantalla)[0]
-    : $$(`[data-id="${id}"] [data-foto]`, vistas[vista]).filter(enPantalla)[0];
+    : $$(`[data-id="${id}"] [data-foto]`, buscaEn[vista] || vistas[vista]).filter(enPantalla)[0];
   function mostrar() {
     const [nueva, id] = leer();
     if (nueva === actual && id === idActual) return;
@@ -135,7 +135,7 @@ export function navegar({ pintar, alMostrar = () => {} }) {
       alMostrar(nueva, id);
       if (!primera) $('[data-foco]', vistas[nueva])?.focus({ preventScroll: true });
     };
-    if (primera || calma.matches || !document.startViewTransition) return cambio();
+    if (primera || calma.matches || !document.startViewTransition || sinFundido(vieja, nueva)) return cambio();
     const a = clave !== undefined && buscar(vieja, clave);
     if (a) a.style.viewTransitionName = 'foto';
     let b;
@@ -162,4 +162,20 @@ export function navegar({ pintar, alMostrar = () => {} }) {
     if (p) $(`[data-paso="${p}"]`, vistas.tatuaje)?.click();
   });
   mostrar();
+}
+
+/** Si el dispositivo no llega, baja la resolución del lienzo mientras se mueve; al parar, vuelve a dibujarlo nítido. */
+export function ritmo(ajustar, pedir) {
+  let f = 1, puesto = 1, antes = 0, fijo = 0, d = [], u = 0, espera = 0;
+  const pon = (x) => { if (x !== puesto) ajustar(puesto = x); };
+  return (t) => {
+    const x = t - u; u = t; clearTimeout(espera);
+    if (f < 1) espera = setTimeout(() => { if (puesto < 1) { pon(1); pedir(); } }, 320);
+    if (x > 320) { d = []; return; }
+    pon(f); if (t < fijo || (d.push(x) < 16 && d.reduce((a, b) => a + b) < 500)) return;
+    const m = d.sort((a, b) => a - b)[d.length >> 1]; d = [];
+    // Si bajar no sirvió (por ejemplo, con el ahorro de batería a 30 imágenes por segundo), se deshace.
+    if (antes && m > antes * .87) { f = Math.min(1, f / .72); antes = 0; fijo = t + 20000; return pon(f); }
+    if (m > 21 && f > .5) { antes = m; pon(f *= .72); } else antes = 0;
+  };
 }

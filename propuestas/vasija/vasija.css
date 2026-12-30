@@ -1,0 +1,82 @@
+@font-face{font-family:Neo;src:url(/comun/fuentes/neohellenic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Neo;font-weight:700;src:url(/comun/fuentes/neohellenic-negrita.woff2) format("woff2");font-display:swap}
+:root{--barniz:#2C1525;--barro:#D9A08F;--pared:#E8D2C7;--nav:calc(58px + var(--abajo))}
+html{background:var(--pared);scrollbar-color:var(--magenta) var(--pared)}
+body{color:var(--oscuro);font:400 20px/1.45 Neo,sans-serif;word-spacing:-.14em}
+::selection{background:var(--magenta);color:var(--crema)}
+[data-vista=portada]{position:relative;height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;background:radial-gradient(90vw 70svh at 34% 34%,#F3E4DB,#E8D2C700 100%),linear-gradient(var(--pared),#DDBBAC)}
+[data-vista=portada].agarra{cursor:grabbing}
+.nombre{position:relative;z-index:1;padding:calc(16px + env(safe-area-inset-top,0px)) 5vw 0;color:var(--magenta);pointer-events:none}
+.nombre .m-cariatide{width:100%}.nombre .m-tattoo{display:none}
+@media (min-height:730px){.nombre .m-tattoo{display:block;width:24%;margin:8px auto 0;color:#8F4F45}}
+#torno{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--nav) - 5px)}
+.centro{position:absolute;z-index:2;border-radius:2px;-webkit-user-drag:none}
+.centro img{width:100%;height:100%;object-fit:cover;opacity:0}
+.pasa .centro img{opacity:1}
+.centro:focus-visible{outline-offset:5px;outline-color:var(--crema)}
+/* El texto va pintado en el barniz, bajo la greca. */
+.rotulo{position:absolute;z-index:2;left:50%;transform:translateX(-50%);width:min(96vw,430px);display:flex;align-items:center;justify-content:space-between;color:var(--crema);pointer-events:none}
+.rotulo>*{pointer-events:auto}
+.rotulo a{flex:0 1 52vw;max-width:300px;text-align:center;font-weight:700;font-size:clamp(18px,4.9vw,26px);line-height:1.14;text-wrap:balance;padding:4px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.gira{width:52px;height:52px;display:grid;place-items:center;color:var(--barro);transition:transform .3s var(--suave)}
+.gira .icono{width:28px;height:28px}
+@media (hover:hover){.gira:hover{transform:scale(1.18)}}
+[data-vista=portada] .rotulo{transition:opacity .5s}
+[data-vista=portada]:not(.escrita) .rotulo{opacity:0}
+.pie{position:fixed;z-index:9;inset:auto 0 0;height:var(--nav);padding:0 max(4vw,env(safe-area-inset-left)) var(--abajo);display:flex;background:var(--barro);color:var(--barniz);font-weight:700;font-size:18px}
+.pie::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:5px;background:var(--barniz);border-bottom:0}
+.pie a{position:relative;flex:1;display:grid;place-items:center;min-height:48px}
+.pie a::after{content:"";position:absolute;left:50%;top:calc(50% + 14px);width:34px;height:3px;margin-left:-17px;background:var(--magenta);transform:scaleX(0);transition:transform .45s var(--suave)}
+.pie a[aria-current]::after{transform:none}
+/* Galería de tiestos */
+.titulo{font:700 clamp(34px,9.6vw,68px)/1.02 Neo,sans-serif;word-spacing:-.1em;color:var(--magenta);padding:calc(26px + env(safe-area-inset-top,0px)) 5vw 20px}
+[data-vista=galeria]{background:linear-gradient(var(--pared),#DDBBAC)}
+.tiestos{--an:calc(92vw/var(--c));width:92vw;margin:0 auto;display:grid;grid-template-columns:repeat(var(--c),1fr)}
+.tiesto{position:relative;aspect-ratio:3/4}
+.tiesto>*{position:absolute;inset:var(--my,-3.6%) -3%;display:block;background:var(--barniz)}
+.tiesto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--suave)}
+@media (hover:hover){.tiesto a:hover img{transform:scale(1.05)}}
+.tiesto a:active img{transform:scale(.98);transition-duration:.12s}
+.tiesto a:focus-visible{outline-offset:-14px;outline-color:var(--crema)}
+.cenefa{aspect-ratio:3/1.15}
+.cenefa i{background:var(--barniz) url(/vasija/palmetas.svg) 0 0/auto 100%}
+.cenefa.lenguetas i{background-image:url(/vasija/lenguetas.svg)}.cenefa.greca i{background-image:url(/vasija/greca.svg)}
+.cenefa.greca{height:auto;background:none;-webkit-mask:none;mask:none}
+.cenefa i{background-size:auto 74%;background-repeat:repeat-x;background-position-y:center!important}
+.fin{padding:30px 6vw calc(var(--nav) + 34px);text-align:center}.fin a{display:inline-block;padding:10px;text-decoration:underline;text-underline-offset:4px}
+/* Un tatuaje: la vasija de cerca */
+.hoja{position:relative;min-height:100svh;background:var(--barniz);color:var(--crema);padding-bottom:var(--nav);display:flex;flex-direction:column}
+.faja{flex:none;background:0 0/auto 100% repeat-x;background-position-x:var(--x,0px)}
+.lengua{height:46px;background-image:url(/vasija/lenguetas.svg);margin-top:env(safe-area-inset-top,0px);border-bottom:0;box-shadow:0 7px 0 var(--barniz),0 10px 0 var(--barro)}
+.meandro{height:44px;margin:11px 0;background-image:url(/vasija/greca.svg)}
+.rayo{height:92px;margin-top:auto;background-image:url(/vasija/rayos.svg)}
+.hoja .tira{margin-top:18px;height:min(133.4vw,58svh);gap:16px;background:var(--barniz)}
+.hoja li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
+.hoja img{width:100%;height:100%;object-fit:cover}
+.volver{position:absolute;z-index:3;left:10px;top:calc(76px + env(safe-area-inset-top,0px));width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:var(--barro);color:var(--barniz)}
+.letra{padding:2px 6vw 40px}
+.letra .mandos{margin:0 0 4px -13px;color:var(--barro);font-weight:700}
+.letra h1{font:700 clamp(30px,8.4vw,38px)/1.08 Neo,sans-serif;word-spacing:-.1em;color:#E5B6A6;text-wrap:balance}
+.letra p{margin-top:14px;max-width:62ch}
+.plano{position:absolute;inset:34vw 0 var(--nav);background:var(--barniz);color:var(--crema);padding:26px 0;border-block:5px solid var(--barro)}
+.plano .tira{gap:14px;padding:0 15vw}.plano li{flex:0 0 70vw;max-width:400px;scroll-snap-align:center}.plano img{width:100%;height:auto}.plano span{display:block;padding:12px 0;font-weight:700}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+  :root{--nav:66px}
+  .nombre{position:absolute;left:5vw;top:14svh;width:38vw;padding:0}.nombre .m-tattoo{display:block;width:34%;margin:22px 0 0;color:#8F4F45}
+  .rotulo{left:5vw;transform:none;width:36vw;bottom:calc(var(--nav) + 9svh);color:var(--oscuro);display:grid;grid-template-columns:auto auto 1fr;gap:18px 6px}
+  .rotulo a{grid-row:1;grid-column:1/-1;max-width:none;text-align:left;font-size:clamp(34px,3.5vw,58px);line-height:1.06;color:var(--oscuro)}
+  .gira{border:2px solid var(--magenta);border-radius:50%;color:var(--magenta);width:58px;height:58px}
+  .pie{justify-content:center;gap:3vw;font-size:19px}.pie a{flex:none;padding:0 20px}
+  .tiestos{--an:calc(90vw/var(--c));width:90vw}
+  .titulo{padding:44px 5vw 28px}
+  .hoja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto;height:100svh}
+  .lengua,.rayo{grid-column:1/-1}.lengua{height:64px}.rayo{height:84px}
+  .hoja .tira{grid-column:1;grid-row:2/4;height:auto;min-height:0;margin:26px 0 16px 5vw;gap:16px;scroll-snap-type:x proximity}
+  .hoja li{flex:0 0 auto;aspect-ratio:3/4;height:100%;scroll-snap-align:start}
+  .meandro{grid-column:2;grid-row:2;height:52px;margin:26px 0 0}
+  .letra{grid-column:2;grid-row:3;padding:26px 6vw 20px 4vw;overflow-y:auto}
+  .letra h1{font-size:clamp(38px,4vw,66px)}
+  .volver{left:calc(5vw - 25px);top:calc(50% - 45px);width:54px;height:54px}
+}
+@media (max-height:480px) and (orientation:landscape){.lengua,.rayo{display:none!important}.nombre{top:8svh;width:32vw}.rotulo{bottom:calc(var(--nav) + 2svh)}.rotulo a{font-size:26px}:root{--nav:52px}.hoja .tira{margin-top:12px}.meandro{margin-top:12px;height:34px}}
+@media (min-width:760px) and (min-aspect-ratio:1/1){.plano{inset:0 0 var(--nav) 44vw}.plano .tira{padding:0 4vw}.plano li{flex-basis:min(30vw,50svh)}}

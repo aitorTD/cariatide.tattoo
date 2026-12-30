@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#EFE9E4">
+<title>El laberinto · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/tenor-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/laberinto/laberinto.css">
+</head>
+<body>
+<div class="escena" id="escena">
+  <canvas id="planta" aria-hidden="true"></canvas>
+  <ol class="mundo" id="mundo" aria-label="Tatuajes, siguiendo el hilo"></ol>
+</div>
+<main>
+  <div data-vista="portada"><div class="pasos" id="pasos" aria-hidden="true"></div></div>
+  <div data-vista="galeria" hidden><h1 class="titulo" data-foco tabindex="-1">Todos los tatuajes</h1></div>
+  <div data-vista="tatuaje" hidden></div>
+</main>
+<nav class="placas" aria-label="Principal">
+  <a class="placa casa" href="#/" aria-label="Volver al principio"><i class="mascara m-cariatide"></i></a>
+  <a class="placa plano" id="plano" href="#/galeria"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V4h17v13H8V9h7v4h-3"/></svg><span>Ver el plano</span></a>
+  <a class="placa insta" href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<script type="module" src="/laberinto/laberinto.js"></script>
+</body>
+</html>
