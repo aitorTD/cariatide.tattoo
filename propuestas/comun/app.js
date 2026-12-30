@@ -175,7 +175,8 @@ export function ritmo(ajustar, pedir) {
     pon(f); if (t < fijo || (d.push(x) < 16 && d.reduce((a, b) => a + b) < 500)) return;
     const m = d.sort((a, b) => a - b)[d.length >> 1]; d = [];
     // Si bajar no sirvió (por ejemplo, con el ahorro de batería a 30 imágenes por segundo), se deshace.
-    if (antes && m > antes * .87) { f = Math.min(1, f / .72); antes = 0; fijo = t + 20000; return pon(f); }
+    // Si va muy lento, eso no puede ser: se sigue bajando.
+    if (antes && m > antes * .87 && m < 45) { f = Math.min(1, f / .72); antes = 0; fijo = t + 20000; return pon(f); }
     if (m > 21 && f > .5) { antes = m; pon(f *= .72); } else antes = 0;
   };
 }
