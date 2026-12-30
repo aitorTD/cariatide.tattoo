@@ -19,7 +19,9 @@ describe('contraseña', () => {
   it('reconoce la buena y rechaza las demás', async () => {
     expect(hash).toMatch(/^[0-9a-f]{32}:[0-9a-f]{64}$/);
     expect(await coincide('roble taza nube faro', hash)).toBe(true);
+    expect(await coincide(' Roble  tazá nube FARO ', hash)).toBe(true);
     expect(await coincide('roble taza nube fara', hash)).toBe(false);
+    expect(await coincide('robletazanubefaro', hash)).toBe(false);
     expect(await coincide('', hash)).toBe(false);
     expect(await coincide('roble taza nube faro', '')).toBe(false);
   });

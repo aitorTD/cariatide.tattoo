@@ -17,7 +17,7 @@ export async function POST(peticion: Request) {
     const r = esquema.safeParse(await json(peticion));
     if (!r.success) throw new ErrorApi('datos_no_validos');
     // Se comprueban siempre las dos cosas, para que el tiempo no diga cuál falla.
-    const clave = await coincide(r.data.contrasena.trim(), panel.hash);
+    const clave = await coincide(r.data.contrasena, panel.hash);
     const usuario = timingSafeEqual(resumen(r.data.usuario), resumen(panel.usuario));
     if (!clave || !usuario || !panel.usuario) throw new ErrorApi('credenciales_incorrectas');
     return new Response(null, { status: 204, headers: { 'Set-Cookie': cabeceraCookie(creaSesion(panel), enVercel), 'Cache-Control': 'no-store' } });

@@ -39,7 +39,7 @@ h1{font:400 clamp(33px,9.4vw,46px)/1.05 var(--titulo);color:var(--ciruela)}h1:fo
 .grande{position:relative;width:100%;overflow:hidden;font-size:31px;line-height:1;padding:14px 20px 19px;text-align:center}
 .grande i{position:absolute;inset:0;background:#B0573F;transform:scaleX(0);transform-origin:0 0;transition:transform .35s linear}.grande span{position:relative}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.dos .papel{width:100%;min-height:52px;padding:9px 8px 13px;font-size:24px;text-align:center}
-.sube :is(.cuadro,.campos){pointer-events:none}.sube .quita,.sube .suma{visibility:hidden}
+.sube main :is(.cuadro,.campos){pointer-events:none}.sube .quita,.sube .suma{visibility:hidden}
 
 /* ---------- Publicado ---------- */
 #listo .marco{view-transition-name:foto}#listo #nombre{view-transition-name:papel}#ficha .marco{view-transition-name:foto;background:var(--tono)}#fotos>:first-child{view-transition-name:foto}

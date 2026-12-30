@@ -1,0 +1,40 @@
+name: Comprobaciones
+
+on: push
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  codigo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run tipos
+      - run: npm run pruebas
+
+  recorridos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      # Chromium es el motor de Android; WebKit, el del iPhone.
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run e2e:cerrada
+      - run: npm run e2e
+      - run: npm run peso
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: fallos, path: test-results/ }

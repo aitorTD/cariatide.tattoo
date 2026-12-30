@@ -177,7 +177,7 @@ a.papel:active{transform:scale(.97)}
 #lupa .mesa img{max-width:none;margin:auto}
 #lupa button{position:absolute;right:12px;top:calc(12px + env(safe-area-inset-top,0px));width:52px;height:52px;border-radius:50%;background:var(--crema);color:var(--oscuro);border:3px solid var(--hueso);display:flex;align-items:center;justify-content:center}
 
-@media (max-width:359px){.cambia span{display:none}#barra a{font-size:15px}.ella>div{width:51vw}}
+@media (max-width:359px){.cambia{min-width:48px;justify-content:center}.cambia span{display:none}#barra a{font-size:15px}.ella>div{width:51vw}}
 @media (max-aspect-ratio:5/4) and (min-width:700px){
   :root{--mx:40px;--linea:5px;--hz:calc(var(--suelo) + 9svh)}#sala{--pie:164px;--wf:min(100vw - 90px,(var(--ho) - var(--pie) - 8px - var(--b2))*.75 + var(--b2));--mw:calc(100vw - 90px)}body{font-size:21px}
   .templo{width:29vw;left:45%}

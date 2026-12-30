@@ -12,9 +12,11 @@
     "lint": "eslint .",
     "tipos": "next typegen && tsc --noEmit",
     "pruebas": "vitest run",
-    "e2e": "playwright test --trace off",
+    "e2e": "WEB_ABIERTA=si playwright test --trace off",
     "peso": "node scripts/medir-peso.ts",
-    "rendimiento": "lhci autorun"
+    "rendimiento": "lhci autorun",
+    "e2e:cerrada": "WEB_ABIERTA=no playwright test --trace off",
+    "ejemplos": "node pruebas/datos/siembra.ts .datos 60"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1",
