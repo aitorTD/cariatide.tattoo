@@ -93,13 +93,6 @@ forma, porque mira si alguien del proyecto gana dinero gracias a la web. Si la
 cierra, las salidas son su plan de pago o Netlify, cuyo plan gratuito
 [admite uso comercial](https://www.netlify.com/pricing/).
 
-### Antes de abrirla
-
-La web no se publica hasta tener resueltas estas dos cosas:
-
-*   Permiso de los clientes para cada foto, incluidas las de trabajos antiguos.
-*   Textos legales revisados con un gestor.
-
 ## Objetivos
 
 ### Que ella pueda usarlo
@@ -161,10 +154,12 @@ el panel de ella.
 
 ### Que proteja la intimidad
 
-*   La web no muestra dirección, teléfono ni apellidos.
+*   La web no muestra datos personales: ni nombre real, apellidos, NIF, dirección ni
+    teléfono. Solo el nombre artístico y el enlace a Instagram.
 *   Se borra la ubicación que los móviles guardan dentro de cada foto, antes de
     almacenarla.
-*   Solo se publican fotos de clientes que han dado permiso.
+*   Solo se publican fotos de clientes que han dado permiso. Las que ella ya ha
+    subido a Instagram lo tienen.
 
 ### Que no ate a nada
 
@@ -201,10 +196,6 @@ el panel de ella.
     transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan.
 *   **Móvil de ella.** iPhone o Android: cambia cómo se instala el panel en la
     pantalla de inicio.
-*   **Permisos de las fotos.** Falta saber si los clientes de los trabajos ya
-    publicados en Instagram aceptan aparecer también en una web.
-*   **Textos legales.** Qué aviso legal y qué información de privacidad necesita la
-    web.
 *   **Idiomas.** Se da por hecho que la web solo está en español.
 
 ## Recorridos principales
@@ -726,7 +717,6 @@ Los archivos aplican `docs/diseno/elegido.md`.
 | `src/app/page.tsx` | Modificar | Portada con los tatuajes más recientes |
 | `src/app/tatuajes/page.tsx` | Crear | Galería completa |
 | `src/app/tatuajes/[nombre]/page.tsx` | Crear | Un tatuaje. Responde 404 si está oculto o borrado |
-| `src/app/legal/page.tsx` | Crear | Aviso legal y privacidad, enlazado en todas las páginas |
 | `src/app/not-found.tsx` | Crear | Página de error con vuelta a la galería |
 | `src/app/manifest.ts`, `src/app/robots.ts`, `src/app/sitemap.ts` | Crear | Instalación, reglas y lista de páginas para buscadores |
 | `src/web/foto.tsx` | Crear | Elige la copia adecuada a cada pantalla y reserva su hueco para que la página no salte |
@@ -741,8 +731,7 @@ Los archivos aplican `docs/diseno/elegido.md`.
 | `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto en `/api/sesion`. Incluye cambiar la contraseña y la revisión mensual |
 | [`README.md`](../../README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
 
-La web se abre cuando están resueltos los dos puntos de
-[Antes de abrirla](#antes-de-abrirla).
+La web se abre cuando cumple los criterios de [Comprobaciones](#comprobaciones).
 
 ### Comprobaciones
 
