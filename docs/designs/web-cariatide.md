@@ -1,156 +1,138 @@
 # Web de cariatide.tattoo
 
 *   **Autor:** Aitor
-*   **Estado:** Propuesto, pendiente de revisión
-*   **Fecha:** 2026-12-29
+*   **Estado:** Propuesto, revisado y corregido
+*   **Fecha:** 2026-12-30
 
 --------------------------------------------------------------------------------
 
 ## Resumen
 
-Una web para mostrar los tatuajes de cariatide.tattoo. La web es la definitiva; lo
-provisional es dónde está alojada. Empieza en el plan gratuito de Vercel, un
-servicio que aloja webs, y más adelante se decide si se queda ahí. Tiene tres
-partes:
+Una web para mostrar los tatuajes de
+[cariatide.tattoo](https://www.instagram.com/cariatide.tattoo/), que es el nombre
+artístico de una tatuadora y el de su cuenta de Instagram, no un dominio comprado.
+Aitor encarga la web, elige el diseño y se ocupa del mantenimiento. Ella publica.
 
-1.  **La web pública**, donde cualquiera ve los trabajos.
-2.  **Un panel privado**, donde la tatuadora sube fotos con una descripción
-    desde el móvil.
-3.  **Una API** (una puerta de entrada para programas), con la que un agente
-    puede subir fotos y descripciones por ella.
+La web tiene tres partes:
 
-Este documento decide qué hace la web y cómo funciona por dentro. No decide su
-apariencia: esa parte se trabaja aparte y se elige entre tres propuestas (ver
+1.  **La web pública**, donde cualquiera ve los tatuajes.
+2.  **Un panel privado**, donde ella sube fotos con una descripción desde el móvil.
+3.  **Una API** (una puerta de entrada para programas), con la que un agente puede
+    publicar en su lugar. El **agente** es un programa externo, por ejemplo un
+    asistente de IA. No forma parte de este proyecto.
+
+La primera versión incluye todo lo que describe este documento. Solo el alojamiento
+es provisional: empieza en el plan gratuito de Vercel, un servicio que aloja webs.
+
+La apariencia se trabaja aparte y se elige entre tres propuestas (ver
 [Condición previa](#condición-previa-elegir-el-diseño)).
+
+Dos palabras se usan siempre igual: **tatuaje** es cada trabajo publicado, con su
+descripción y sus fotos, y **ficha** son los datos guardados de un tatuaje.
 
 ## El problema
 
-Todo su trabajo está solo en Instagram. Eso tiene tres consecuencias:
+Todo el trabajo de la tatuadora está solo en Instagram. Eso tiene tres consecuencias:
 
-*   Los trabajos se ven en la cuadrícula de Instagram, igual que los de cualquier
-    otra cuenta, y los antiguos quedan enterrados.
+*   Los tatuajes se ven en la misma cuadrícula que los de cualquier otra cuenta.
 *   Si la cuenta se bloquea o se pierde, se pierde el único escaparate.
-*   No hay una dirección propia que enseñar fuera de Instagram.
+*   No hay un sitio que enseñar fuera de Instagram.
 
-La dificultad principal no es técnica. La tatuadora no se lleva bien con la
-tecnología y abandona las herramientas que la agobian. Una web que dependa de que
-ella aprenda un panel nuevo puede quedarse sin actualizar en pocas semanas. El
-diseño se juzga primero por eso, y después por su aspecto.
+La dificultad principal no es técnica. La web solo sirve si se actualiza, así que el
+panel debe poder usarse sin formación previa. La solución se juzga primero por eso y
+después por su aspecto.
 
 ## Condición previa: elegir el diseño
 
 **No se construye nada hasta que Aitor elija un diseño de forma expresa.** Esto
-incluye la web pública, el panel, la API y la puesta en marcha en Vercel.
+incluye la web pública, el panel, la API y la puesta en marcha en Vercel. La única
+excepción es la maqueta del paso 3, que no guarda nada y se tira después.
 
 El orden es este:
 
 1.  **Analizar su marca personal en Instagram.** Se estudia cómo se presenta ella:
     el nombre "cariátide" y lo que evoca, la foto de perfil, la biografía, el tono
-    con el que escribe, los colores y el ambiente de la cuenta, las portadas de
-    las historias destacadas y lo que enseña de sí misma. El resultado es un
-    resumen corto de esa marca, que ella confirma o corrige antes de seguir.
-2.  **Presentar tres propuestas**, cada una justificada con ese resumen. Las tres
-    deben diferenciarse en la idea de fondo, no solo en colores o letras. Cada una
-    muestra la portada, la galería y la página de un tatuaje, en móvil y en
+    con el que escribe, los colores de la cuenta, las portadas de las historias
+    destacadas y lo que enseña de sí misma. El resultado es un resumen corto, que
+    ella confirma o corrige antes de seguir.
+2.  **Presentar tres propuestas**, cada una justificada con ese resumen. Cada una
+    parte de un rasgo distinto de la marca, no solo de otros colores o letras.
+    Muestra la portada, la galería y la página de un tatuaje, en móvil y en
     ordenador, con fotos reales de la cuenta.
-3.  **Aitor elige una.** Si ninguna convence, se hacen otras. Que pase el tiempo
-    o que se comente una propuesta no cuenta como elección.
+3.  **Probar el panel con ella.** Mientras se preparan las propuestas, ella usa en su
+    móvil una maqueta de la pantalla "Publicar" que se puede tocar. Si no consigue
+    publicar sola en menos de un minuto, se cambia la maqueta y se repite.
+4.  **Aitor elige una propuesta.** Si ninguna convence, se hacen otras. La propuesta
+    elegida se completa con el panel, el icono, la página de error y la galería
+    vacía.
 
 **El estilo de la web no sale de los tatuajes.** Los motivos, la técnica y los
-colores de los trabajos no se usan como fuente para el diseño: son el contenido
-que la web enseña. Así la web sigue siendo reconocible aunque ella cambie de
-estilo al tatuar, y no compite con las fotos.
+colores de los trabajos no se usan como fuente para el diseño: son el contenido que
+la web enseña. El objetivo es que la web siga siendo reconocible aunque ella cambie
+de estilo al tatuar.
 
-Las propuestas se hacen con otra herramienta de diseño, fuera de este documento.
-Todas deben cumplir los objetivos de rendimiento, adaptación a pantallas y
-sensación de aplicación que se fijan abajo. Una propuesta que no pueda cumplirlos
-no se presenta.
+Las propuestas se hacen con otra herramienta de diseño. Un dibujo no se puede medir
+con Lighthouse, así que cada propuesta debe caber en este presupuesto:
 
-## Alojamiento provisional en Vercel
+| Parte | Máximo por página |
+| :--- | :--- |
+| Tipografías | 2 archivos, 100 KB en total |
+| Imagen principal en móvil | 200 KB |
+| JavaScript propio, incluidas las animaciones | 40 KB comprimidos |
 
-La web se construye completa desde el principio. Lo que se prueba es el
-alojamiento y, sobre todo, si ella la usa por su cuenta. Que le parezca bonita no
-basta.
-
-*   **Dónde está.** En una dirección gratuita que termina en `.vercel.app`, sin
-    comprar dominio.
-*   **Quién la ve.** Cualquiera, desde el primer día. También puede aparecer en
-    buscadores.
-*   **Cuándo se da por superada.** Cuando ella publica tres tatuajes sin ayuda y
-    quiere seguir usándola.
-*   **Cuándo se revisa.** Un mes después de que ella empiece a usarla. Sin una
-    fecha, lo provisional se queda para siempre sin que nadie lo decida.
-
-En esa revisión se elige entre dejarla como está, comprar un dominio, cambiar de
-alojamiento o cerrarla. La única preparación para un cambio es que la web lee y
-guarda las fotos y los textos a través de una sola pieza, el
-[almacén](#el-almacén).
-
-**Riesgo aceptado.** El plan gratuito de Vercel es solo para
-[uso personal o no comercial](https://vercel.com/legal/terms). El autor considera
-que un escaparate que no vende nada no es comercial. Vercel puede verlo de otra
-forma, porque mira si alguien del proyecto gana dinero gracias a la web. Si la
-cierra, las salidas son su plan de pago o Netlify, cuyo plan gratuito
-[admite uso comercial](https://www.netlify.com/pricing/).
+La velocidad se mide de verdad en la elegida, al construirla.
 
 ## Objetivos
 
 ### Que ella pueda usarlo
 
-*   Publica un tatuaje desde su móvil en menos de un minuto: elegir foto, escribir
-    una frase y publicar, todo en una sola pantalla.
-*   Lo consigue la primera vez sin que nadie se lo explique. Se comprueba con ella
-    delante, antes de dar el panel por terminado.
+*   Publica un tatuaje de una foto en menos de un minuto, desde que abre el panel
+    hasta que ve "Publicado", con conexión 4G y en una sola pantalla.
+*   Lo consigue la primera vez sin que nadie se lo explique.
 *   Puede deshacer lo último que ha publicado con un toque.
-*   Escribe su usuario y su contraseña una vez, y el móvil la mantiene dentro
-    durante meses.
-*   La web puede seguir al día sin que ella abra el panel, si el agente publica por
-    ella.
+*   Escribe su usuario y su contraseña una vez. La sesión dura 180 días y se renueva
+    con el uso.
 
 ### Que un agente pueda publicar por ella
 
-*   Un agente sube una foto con su descripción a través de la API.
+*   Un agente publica fotos con su descripción a través de la API.
 *   Usa una clave propia, que se puede anular sin afectar al acceso de ella.
-*   Esa clave permite crear y corregir publicaciones, pero no borrarlas.
+*   Esa clave solo permite crear. No puede corregir ni borrar lo ya publicado.
 
 ### Que sea rápida
 
-"Rendimiento perfecto" se concreta en cifras que se pueden comprobar, medidas en
-la portada, la galería y la página de un tatuaje:
+Se mide en la portada, la galería y la página de un tatuaje:
 
 | Medida | Qué significa | Límite |
 | :--- | :--- | :--- |
-| Lighthouse, rendimiento en móvil | Nota de Google de 0 a 100 | 95 o más |
+| Lighthouse, rendimiento en móvil | Resultado de 0 a 100 de una herramienta de Google | 95 o más |
 | LCP | Tiempo hasta ver la imagen principal | 2,5 s o menos |
 | INP | Retraso al responder a un toque | 200 ms o menos |
 | CLS | Cuánto se mueve la página al cargar | 0,1 o menos |
 
 Los límites de LCP, INP y CLS son los que Google considera
 [buenos](https://web.dev/articles/defining-core-web-vitals-thresholds). Google los
-calcula con visitas reales, y esta web tendrá pocas al principio. Por eso el
-criterio de aceptación son las pruebas propias, con una conexión móvil simulada.
+calcula con visitas reales, y esta web tendrá pocas al principio. Por eso el criterio
+de aceptación son las pruebas propias (ver [Comprobaciones](#comprobaciones)).
 
 ### Que se adapte a cualquier pantalla
 
 *   Funciona desde 320 px de ancho (móvil pequeño) hasta 1920 px (monitor), sin
     desplazamiento horizontal ni textos cortados.
 *   Los botones miden al menos 44 × 44 px en pantallas táctiles.
-*   Respeta los bordes redondeados y la muesca de los móviles, en vertical y en
-    horizontal.
+*   Ningún texto ni botón queda tapado por la muesca o los bordes redondeados del
+    móvil, en vertical ni en horizontal.
 
 ### Que parezca una aplicación más que una web
 
 *   Pasar de la galería a un tatuaje y volver no deja la pantalla en blanco, y al
     volver la galería está en el mismo punto.
 *   Las fotos se pasan deslizando el dedo.
-*   Se puede instalar en la pantalla de inicio y se abre sin la barra del
-    navegador.
 *   Cada tatuaje conserva su propia dirección, para compartirlo y para que lo
     encuentren los buscadores.
-
-Casi ningún visitante instalará un portfolio. La sensación de aplicación tiene
-que notarse en el navegador normal; instalarla es un extra, útil sobre todo para
-el panel de ella.
+*   El panel se instala en la pantalla de inicio y se abre sin la barra del
+    navegador. La web pública consigue lo anterior en el navegador normal, sin
+    instalarla.
 
 ### Que proteja la intimidad
 
@@ -158,306 +140,355 @@ el panel de ella.
     teléfono. Solo el nombre artístico y el enlace a Instagram.
 *   Se borra la ubicación que los móviles guardan dentro de cada foto, antes de
     almacenarla.
-*   Solo se publican fotos de clientes que han dado permiso. Las que ella ya ha
-    subido a Instagram lo tienen.
+*   Ella solo sube fotos de clientes que ya han dado permiso, igual que en Instagram.
+    El panel no lo pregunta.
 
-### Que no ate a nada
+### Que se pueda trasladar
 
-*   El alojamiento cuesta 0 € mientras siga en el plan gratuito.
-*   Todas las fotos, con un máximo de 3000 px de lado, y todos los textos se pueden
-    descargar juntos, en formatos corrientes, en cualquier momento.
-*   Cerrar la web o cambiarla de alojamiento no hace perder ningún trabajo
-    publicado.
+*   El alojamiento cabe en el plan gratuito.
+*   Aitor puede descargar todas las fotos, con un máximo de 3000 px de lado, y todas
+    las fichas, en JPEG y JSON, y volver a montar la web con esa copia.
+*   Cerrar la web de forma voluntaria no pierde ningún tatuaje. Un cierre por parte
+    de Vercel puede perder lo publicado desde la última copia, un mes como máximo.
 
 ## Fuera de alcance
 
-*   **Decidir la apariencia.** Colores, letras, composición y animaciones salen de
-    la propuesta elegida.
-*   **Citas, precios, pagos y botón de WhatsApp.** No entran en la primera versión.
-    La web es un escaparate: enseña trabajos y no invita a contratar. El único
-    contacto es un enlace a Instagram.
-*   **Dominio propio, servidor propio y plan de mudanza.** Se valoran en la
-    revisión, si llega el caso.
-*   **Construir el agente.** La web ofrece la API y su documentación. Quién le da
-    las fotos al agente y cómo redacta los textos queda fuera.
-*   **Tienda, comentarios y cuentas de visitantes.**
-*   **Varios tatuadores.** La web es de una sola persona.
+*   **Decidir la apariencia.** Colores, letras, composición y animaciones salen de la
+    propuesta elegida.
+*   **Citas, precios, pagos y botón de WhatsApp.** La web es un escaparate: enseña
+    tatuajes y no invita a contratar. El único contacto es un enlace a Instagram.
+*   **Dominio y servidor propios.** Se valoran en la revisión.
+*   **Construir el agente.** La web ofrece la API y su documentación. De dónde saca el
+    agente las fotos y cómo redacta los textos queda fuera.
+*   **Cambiar las fotos de un tatuaje publicado.** Se borra y se publica otra vez.
 *   **Conexión automática con Instagram**, en cualquiera de los dos sentidos.
+*   **Funcionar sin internet.**
+*   **Otros idiomas.** La web está solo en español.
+*   **Tienda, comentarios, cuentas de visitantes y varios tatuadores.**
 
 ## Preguntas abiertas
 
-*   **Acceso a Instagram para el análisis.** La cuenta no se puede abrir desde el
-    entorno donde se prepara este documento. Para estudiar la marca bastan
-    capturas del perfil, la cuadrícula, las historias destacadas y varias
-    publicaciones con su texto. Para montar las propuestas hacen falta además
-    algunas fotos de trabajos. Sin las capturas no se puede empezar el análisis.
-*   **Cuánta marca hay definida.** Si la cuenta muestra sobre todo tatuajes y poco
-    de ella, Instagram no bastará. En ese caso hay que hablar con ella: qué quiere
-    transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan.
-*   **Móvil de ella.** iPhone o Android: cambia cómo se instala el panel en la
-    pantalla de inicio.
-*   **Idiomas.** Se da por hecho que la web solo está en español.
+| Pregunta | Quién la resuelve | Qué bloquea |
+| :--- | :--- | :--- |
+| Capturas de Instagram: perfil, cuadrícula, historias destacadas y varias publicaciones con su texto, más algunas fotos de tatuajes | Aitor | El análisis de la marca |
+| Si la cuenta enseña poco de ella, hay que preguntarle qué quiere transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan | Aitor y ella | Las propuestas |
+| Si su móvil es iPhone o Android | Aitor | Los pasos para instalar el panel |
+| Cuántos tatuajes antiguos hay y cuántas fotos suman | Aitor | La carga inicial: caben unas 500 fotos en total |
 
 ## Recorridos principales
 
 ### Recorrido 1: ella publica un tatuaje
 
-*   **Dado**: tiene el panel en la pantalla de inicio y ya entró una vez.
-*   **Cuando**: abre el panel, elige una o varias fotos, escribe una frase, confirma
-    que el cliente está de acuerdo y toca "Publicar".
-*   **Entonces**: ve "Publicado" con la miniatura y dos botones, "Ver" y
-    "Deshacer". El tatuaje ya aparece en la web pública.
+*   **Dado**: Aitor le ha dejado el panel instalado y con la sesión abierta.
+*   **Cuando**: abre el panel, elige una o varias fotos, escribe la descripción y toca
+    "Publicar".
+*   **Entonces**: ve "Publicado" con la miniatura y dos botones, "Ver" y "Deshacer".
+    El tatuaje ya aparece en la web pública.
 
 ### Recorrido 2: falla la conexión mientras publica
 
-*   **Dado**: ha elegido la foto y escrito el texto.
+*   **Dado**: ha elegido la foto y escrito la descripción.
 *   **Cuando**: se corta internet al tocar "Publicar".
 *   **Entonces**: la foto y el texto siguen en pantalla, junto a "No se ha podido
-    subir. Reintentar". Al reintentar no se crea un tatuaje repetido.
+    subir. Reintentar". Al reintentar se publica lo que hay en pantalla en ese
+    momento, sin crear un tatuaje repetido.
 
 ### Recorrido 3: un agente publica por ella
 
-*   **Dado**: el agente tiene su clave, las fotos y el texto.
-*   **Cuando**: envía la publicación a la API.
-*   **Entonces**: recibe la dirección del tatuaje publicado. En el panel, ella lo ve
-    marcado como "Subido por el agente" y puede corregirlo, ocultarlo o borrarlo.
+*   **Dado**: el agente tiene su clave, las fotos y la descripción.
+*   **Cuando**: envía el tatuaje a la API.
+*   **Entonces**: recibe la dirección del tatuaje, que ya está publicado. En el panel,
+    ella lo ve marcado como "Subido por el agente" y puede corregirlo o borrarlo.
 
-### Recorrido 4: un visitante mira los trabajos
+### Recorrido 4: un visitante mira los tatuajes
 
 *   **Dado**: ha recibido el enlace y lo abre en el móvil.
-*   **Cuando**: baja por la galería, toca un tatuaje, desliza entre sus fotos y
-    vuelve atrás.
+*   **Cuando**: baja por la galería, toca un tatuaje, desliza entre sus fotos y vuelve
+    atrás.
 *   **Entonces**: la galería sigue en el mismo punto y ninguna pantalla se queda en
     blanco por el camino.
 
-### Recorrido 5: un cliente retira su permiso
+### Recorrido 5: ella quita un tatuaje
 
 *   **Dado**: hay un tatuaje publicado con sus fotos.
-*   **Cuando**: ella toca "Borrar para siempre" y lo confirma.
-*   **Entonces**: desaparece de la web y se eliminan todas las copias de esas fotos
-    en el almacén.
+*   **Cuando**: ella toca "Borrar" y lo confirma.
+*   **Entonces**: desaparece de la web y se eliminan del almacén todos los archivos de
+    esas fotos. Si algo falla, el tatuaje deja de verse igualmente y sigue en su lista
+    como "Sin terminar de borrar", con un botón para reintentar.
 
 ## Plan técnico
 
 ### Vista general
 
-Todo vive en un solo proyecto de Vercel, hecho con Next.js. Los visitantes reciben páginas ya
-preparadas. Solo el panel y el agente ejecutan código en el servidor.
+Todo está en un solo proyecto de Vercel, hecho con Next.js. Los visitantes reciben
+páginas generadas por adelantado. Las peticiones del panel y del agente ejecutan
+código en el servidor.
 
 ```text
- Visitante ───────▶ Páginas ya generadas (red de Vercel)
-                         │ fotos
-                         ▼
-                    Almacén de fotos (público)
-
- Ella ── panel ──┐
-                 ├──▶ API ──▶ Preparar fotos ──▶ Almacén ──▶ Rehacer páginas
- Agente ─ clave ─┘                              ├─ fotos (público)
-                                                └─ textos (privado)
+ Visitante ──▶ Páginas generadas ◀── se rehacen ──┐
+     │                                            │
+     │ fotos                                      │
+     ▼                                            │
+ Almacén: espacio público    ◀── copias ──┐       │
+ Almacén: espacio privado    ◀── original ┤       │
+                             ◀── fichas ──┤       │
+                                          │       │
+ Ella ─── sesión ──┐                      │       │
+                   ├──▶ API ──────────────┴───────┘
+ Agente ── clave ──┘
 ```
 
 ### La web pública
 
-Tiene tres tipos de página: portada, galería y tatuaje. Se generan por adelantado
-y se sirven desde la red de Vercel, así que una visita no lee el almacén de
-textos. Al publicar, corregir u ocultar, se rehacen solo las páginas afectadas.
+Tiene tres tipos de página: portada, galería y tatuaje.
 
-*   **Sensación de aplicación.** Al tocar un tatuaje cambia el contenido sin
-    recargar la página entera. La galería recuerda en qué punto estaba.
-*   **Direcciones.** Cada tatuaje vive en `/tatuajes/<nombre-corto>`. El nombre se
-    crea al publicar y no cambia aunque se corrija el texto, para no romper enlaces
-    ya compartidos.
-*   **Sin conexión.** La web no funciona sin internet. No es un objetivo y añadirlo
-    complica las actualizaciones.
-*   **Buscadores.** Cada tatuaje tiene su propio título, descripción e imagen, y la
-    web ofrece una lista de sus páginas para que los buscadores las encuentren. El
-    panel y la API quedan fuera de los buscadores.
+*   **Cómo se rehacen.** Las tres leen la misma lista de fichas, guardada en la caché
+    de Next.js. Al crear, corregir o borrar, la API marca esa lista como caducada y
+    cada página se rehace en la visita siguiente, que ya recibe el cambio.
+*   **Direcciones.** Cada tatuaje está en `/tatuajes/<codigo>`, un código corto al azar
+    que no cambia nunca. No lleva palabras de la descripción, para que un nombre
+    escrito por error no quede fijado en la dirección.
+*   **Buscadores.** El título de cada página son las primeras palabras de la
+    descripción, y su imagen, la primera foto. Hay un `sitemap.xml`. El panel y la API
+    quedan fuera de los buscadores.
+*   **Cerrada hasta la apertura.** Mientras la variable `WEB_ABIERTA` no valga `si`,
+    solo quien tiene la sesión del panel ve la web. Los demás ven una página sencilla
+    con el nombre artístico y el enlace a Instagram, y se pide a los buscadores que no
+    la recojan.
 
 ### El panel
 
-Son dos pantallas, para que no haya nada que aprender:
+Tras entrar, tiene dos pantallas:
 
-1.  **Publicar.** Es la que se abre siempre. Fotos, frase, casilla "El cliente está
-    de acuerdo" y botón.
-2.  **Mis tatuajes.** Lista con miniaturas. Al tocar uno se puede corregir el
-    texto, ocultar, volver a mostrar o borrar para siempre.
+1.  **Publicar.** Es la que se abre siempre. Fotos, descripción y botón.
+2.  **Mis tatuajes.** Lista con miniaturas. Al tocar uno se puede corregir la
+    descripción o borrarlo, con una confirmación.
 
-"Deshacer" oculta el tatuaje, no lo borra. Así un toque por error siempre tiene
-arreglo.
+"Deshacer" borra lo recién publicado y devuelve el formulario con las fotos y la
+descripción puestas. No hay una opción de ocultar: así ella no tiene que saber que
+ocultar un tatuaje dejaría sus fotos accesibles.
 
 ### Acceso
 
 | Quién | Cómo entra | Qué puede hacer |
 | :--- | :--- | :--- |
-| Ella | Usuario y contraseña | Todo |
-| Agente | Clave secreta en cada petición | Crear, ver y corregir |
+| Ella | Usuario y contraseña | Crear, ver, corregir y borrar |
+| Agente | Clave secreta en cada petición | Crear, hasta 10 tatuajes al día |
+| Aitor | Claves del almacén, desde su ordenador | Cargar los antiguos, copiar y restaurar |
 
-*   **Una sola usuaria.** No hay registro ni pantalla de "he olvidado la
-    contraseña". Si la pierde, Aitor crea otra.
-*   **La contraseña** la genera Aitor: cuatro palabras al azar, sin usar en otro
-    sitio. Se guarda transformada con Argon2id, un método que impide recuperar la
-    original, con la
-    [configuración mínima de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
-    o superior.
-*   **La sesión** dura 180 días y se renueva con el uso. En iPhone, la web instalada
-    no comparte sesión con Safari, así que ella debe entrar desde el icono
-    instalado.
-*   **Los secretos** se guardan en la configuración de Vercel, nunca en el
-    repositorio. Cambiar la contraseña cierra las sesiones abiertas. Cambiar la
-    clave del agente no afecta a ella.
+*   **Una sola usuaria.** No hay registro ni pantalla de "he olvidado la contraseña".
+    Si la pierde, Aitor crea otra.
+*   **La contraseña** la genera Aitor: cuatro palabras al azar de una lista de 4.096,
+    unos 280 billones de combinaciones. Se guarda transformada con `scrypt`, que ya
+    viene con Node, con los valores que
+    [recomienda OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+    OWASP prefiere Argon2id, pero exige una dependencia más y aquí la contraseña ya es
+    larga, al azar y con intentos limitados.
+*   **Los secretos** se guardan en la configuración de Vercel, nunca en el repositorio.
+    Cambiar uno exige volver a desplegar y borrar los despliegues anteriores, que
+    podrían seguir aceptando el antiguo.
 
 ### La API
 
-El panel y el agente usan las mismas operaciones. No hay un camino especial para
-el agente.
-
 | Operación | Quién | Qué hace |
 | :--- | :--- | :--- |
-| `POST /api/fotos` | Ella, agente | Sube una foto y devuelve su nombre |
-| `POST /api/publicaciones` | Ella, agente | Crea un tatuaje con el texto y los nombres de sus fotos |
-| `GET /api/publicaciones` | Ella, agente | Lista todos, también los ocultos |
-| `PATCH /api/publicaciones/{id}` | Ella, agente | Corrige los textos |
-| `PUT /api/publicaciones/{id}/visible` | Ella | Oculta o vuelve a mostrar |
-| `DELETE /api/publicaciones/{id}` | Ella | Borra textos y fotos para siempre |
-| `GET /api/descarga` | Ella | Descarga todo en un archivo ZIP |
+| `POST /api/fotos` | Ella, agente | Sube una foto y devuelve su nombre y sus medidas |
+| `POST /api/tatuajes` | Ella, agente | Crea un tatuaje con la descripción y los nombres de sus fotos |
+| `GET /api/tatuajes` | Ella | Lista todos |
+| `PATCH /api/tatuajes/{id}` | Ella | Corrige la descripción |
+| `DELETE /api/tatuajes/{id}` | Ella | Borra la ficha y las fotos |
 | `POST /api/sesion`, `DELETE /api/sesion` | Ella | Entrar y salir |
 
-*   **Sin repetidos.** Quien publica inventa el `id` antes de enviar. Si repite el
-    envío con el mismo `id`, la API devuelve la publicación que ya existe.
-*   **Permiso del cliente.** Crear exige `permiso_cliente: true`. Sin ese dato, la
-    API rechaza la publicación, también al agente.
-*   **Errores.** Cada error lleva un código fijo para el agente y una frase en
-    español que el panel puede mostrar tal cual.
+*   **Sin repetidos.** Quien publica genera el `id` antes de enviar. Si ella repite el
+    envío con el mismo `id`, se guarda lo último que envía. Si lo repite el agente,
+    recibe el tatuaje que ya existe, sin cambios.
+*   **Errores.** Cada error de la API lleva un código fijo y una frase en español que
+    el panel puede mostrar tal cual.
 
 ### Qué ocurre al publicar
 
-1.  El móvil reduce cada foto a un máximo de 3000 px de lado y descarta los datos
-    ocultos, entre ellos la ubicación. Esto acorta la subida y evita el límite de
-    [4,5 MB por envío](https://vercel.com/docs/functions/limitations) de Vercel.
-2.  Cada foto se envía por separado a `/api/fotos`. La API comprueba que es
-    una imagen, vuelve a eliminar los datos ocultos, crea copias de 400, 800 y
-    1600 px en un formato ligero, otra de 1200 px para cuando se comparte el enlace,
-    y las guarda. Este paso protege también las fotos que envía el agente, que no
-    pasan por el móvil.
-3.  Con todas las fotos guardadas, se envía el texto a `/api/publicaciones`. El
-    tatuaje no existe hasta este paso, así que nunca aparece a medias. Las fotos
-    que quedaron sueltas por un envío fallido se borran en una publicación
-    posterior, pasadas 24 horas.
-4.  Se rehacen las páginas afectadas y se responde con la dirección del tatuaje.
+1.  El móvil reduce cada foto a 3000 px de lado como máximo y 4 MB, y descarta sus
+    metadatos (EXIF), entre ellos la ubicación. Vercel rechaza los envíos de más de
+    [4,5 MB](https://vercel.com/docs/functions/limitations).
+2.  Cada foto se envía por separado. La API comprueba que es una imagen, vuelve a
+    quitar los metadatos y guarda cinco archivos: el original reducido, en el espacio
+    privado, y cuatro copias para la web, en el público.
+3.  Con todas las fotos guardadas, se envía la descripción. El tatuaje no existe hasta
+    este paso, así que nunca aparece a medias.
+4.  La API marca las páginas como caducadas y responde con la dirección del tatuaje.
 
-Las copias se crean una vez, al publicar, y no en cada visita. Así las fotos no
-dependen del servicio de imágenes de Vercel.
+Las fotos sueltas de un envío fallido las borra Aitor en la revisión mensual.
 
 ### El almacén
 
-Es la única parte que conoce Vercel Blob. El resto de la web le pide guardar, leer,
-listar o borrar. Para cambiar de alojamiento se copian los archivos y se
-sustituye esta pieza.
+Es la única parte que conoce Vercel Blob, el servicio de archivos de Vercel. El resto
+de la web le pide guardar, leer o borrar.
 
 Usa dos espacios:
 
-*   **Fotos, público.** Los nombres son largos y al azar, y un archivo nunca se
-    sobrescribe. Vercel puede tardar
-    [hasta 60 segundos](https://vercel.com/docs/vercel-blob) en mostrar un archivo
-    sobrescrito; con nombres nuevos cada vez, eso no ocurre.
-*   **Textos, privado.** Un archivo por tatuaje. Si ella y el agente corrigen el
-    mismo a la vez, el segundo recibe un aviso en lugar de borrar el cambio del
-    primero.
+*   **Público.** Las copias de cada foto que usa la web. Los nombres son largos y al
+    azar, y un archivo nunca se sobrescribe.
+*   **Privado.** Los originales y las fichas. Así nadie puede deducir la dirección de
+    la foto grande a partir de la miniatura.
 
-Cada archivo de texto contiene:
+**Todas las fichas están en un solo archivo**, `tatuajes.json`. Rehacer la web cuesta
+una lectura, haya diez tatuajes o quinientos. Antes de cada cambio se guarda la versión
+anterior en `tatuajes-anterior.json`, por si el archivo se estropea. Si dos cambios
+coinciden, Vercel Blob rechaza el segundo, y el almacén vuelve a leer y lo repite sin
+que nadie lo note.
+
+Cada ficha contiene:
 
 ```json
 {
   "id": "identificador único creado por quien publica",
-  "nombre_corto": "parte final de la dirección; no cambia",
-  "descripcion": "frase que escribe ella o el agente",
+  "codigo": "k3v9x2m7qd",
+  "descripcion": "texto que escribe ella o el agente",
   "fotos": [
     {
-      "archivo": "nombre en el espacio de fotos",
+      "nombre": "8f3k…-2400x3000",
       "ancho": 2400,
-      "alto": 3000,
-      "texto_alternativo": "descripción para personas ciegas; opcional"
+      "alto": 3000
     }
   ],
-  "visible": true,
-  "permiso_cliente": true,
-  "origen": "panel | agente",
-  "creado": "fecha y hora",
-  "corregido": "fecha y hora"
+  "origen": "panel | agente | carga",
+  "fecha": "fecha del tatuaje; ordena la galería",
+  "subido": "fecha en que se subió a la web",
+  "borrando": false
 }
 ```
 
+`fecha` y `subido` coinciden, salvo en los tatuajes antiguos, que llevan la fecha de su
+publicación en Instagram.
+
+### Consumo del plan gratuito
+
+Límites de Vercel Blob
+[cada mes](https://vercel.com/docs/vercel-blob/usage-and-pricing): 2.000 escrituras,
+10.000 lecturas y 10 GB de descargas, con 1 GB de espacio. Listar archivos cuenta como
+escritura y borrarlos no gasta. **Al superar uno, Vercel corta el acceso a las fotos
+durante 30 días.**
+
+| Acción | Escrituras | Lecturas |
+| :--- | ---: | ---: |
+| Subir una foto | 5 | 1 |
+| Crear un tatuaje | 2 | 2, más 1 por foto |
+| Corregir | 2 | 2 |
+| Borrar | hasta 4 | 3 |
+| Visitar una página ya generada, o una dirección inventada | 0 | 0 |
+| Descargar una foto que no está en la caché de Vercel | 0 | 1 |
+
+*   **Tope de escrituras.** La API rechaza fotos nuevas al llegar a 250 en un mes. Aun
+    con un tatuaje por foto son 1.750 escrituras, y quedan 250 para lo demás.
+*   **Espacio.** Se estiman 2 MB por foto con sus copias, sin medir todavía: caben unas
+    500 fotos. El programa mensual avisa al llegar a 800 MB.
+*   **Descargas.** Las miniaturas se descargan según se acercan a la pantalla, no todas
+    a la vez. El peso real de una visita se mide en la fase 3, y con él se calcula
+    cuántas visitas caben al mes.
+
 ### Riesgos y límites
 
-*   **Espacio.** El plan gratuito incluye
-    [1 GB](https://vercel.com/docs/vercel-blob/usage-and-pricing). Con unos 2 MB por
-    foto y sus copias, caben unas 500 fotos. Aitor comprueba el espacio usado en la
-    revisión del primer mes.
-*   **Tráfico.** Incluye 10 GB de descargas al mes. A 1,5 MB por visita, son unas
-    6.500 visitas, y los programas que recorren internet también gastan. Al superar
-    un límite, Vercel corta el acceso a las fotos durante 30 días. Aitor revisa el
-    consumo cada mes.
-*   **Cierre por uso comercial.** Si Vercel cierra la web, las fotos y los textos
-    podrían quedar fuera de alcance. Por eso Aitor descarga el ZIP completo una vez
-    al mes, y la web se puede montar en otro sitio cambiando el almacén.
-*   **Subida inicial de trabajos antiguos.** El plan gratuito incluye 2.000
-    escrituras al mes y cada foto gasta cinco. Se suben como máximo 300 fotos al mes
-    para no provocar el corte de 30 días.
-*   **Adivinar la contraseña.** La contraseña larga y el cálculo lento de Argon2id
-    lo hacen inviable en la práctica. Además se limitan los intentos de entrada con
-    la única
+*   **Que ella abandone el panel.** Es el riesgo principal. Se prueba una maqueta antes
+    de construir, y la [revisión](#alojamiento-y-revisión) dice qué hacer si ocurre.
+*   **Publicar dos veces.** Tendrá que subir cada tatuaje a Instagram y a la web. Se
+    acepta; si en la revisión resulta ser el motivo de que no publique, se valora
+    recoger Instagram.
+*   **Uso comercial.** El plan gratuito de Vercel es solo para
+    [uso personal o no comercial](https://vercel.com/legal/terms), y Vercel llama
+    comercial a lo que busca un
+    [beneficio económico](https://vercel.com/docs/limits/fair-use-guidelines) de alguien
+    implicado en el proyecto. Aitor considera que un escaparate que no vende nada no lo
+    es, y acepta el riesgo. Si Vercel cierra la web, se monta en su plan de pago o en
+    Netlify con la última copia.
+*   **Cambiar de dirección rompe los enlaces.** La dirección `.vercel.app` se pierde si
+    se cambia de alojamiento, y con ella los enlaces compartidos y lo ganado en
+    buscadores. Se acepta al no comprar un dominio.
+*   **Piezas que dependen de Vercel.** Además del almacén, habría que rehacer el límite
+    de intentos, los secretos y el despliegue.
+*   **Picos de tráfico.** Una visita masiva o un programa que recorra la web puede
+    agotar los 10 GB antes de que nadie lo vea. No hay freno automático. Se comprueba en
+    la puesta en marcha si el plan gratuito envía avisos de consumo.
+*   **Clave del agente robada.** Quien la tenga puede publicar hasta el tope diario y
+    subir fotos sueltas hasta agotar el cupo. No puede cambiar ni borrar nada. Se anula
+    la clave.
+*   **Adivinar la contraseña.** Se limita a 5 intentos por minuto con la única
     [regla de límite](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)
-    que incluye el plan gratuito.
-*   **Ocultar no es borrar.** Quien guardó la dirección exacta de una foto puede
-    seguir viéndola aunque el tatuaje esté oculto. Si un cliente retira su permiso,
-    hay que usar "Borrar para siempre".
-*   **Pruebas que tocan datos reales.** Las versiones de prueba usan otros dos
-    espacios, separados de los de la web real.
-*   **Rendimiento y diseño.** Una propuesta con muchas animaciones puede no llegar a
-    95. Se mide cada propuesta antes de presentarla.
+    del plan gratuito.
+*   **Fotos borradas.** Vercel tarda hasta
+    [60 segundos](https://vercel.com/docs/vercel-blob) en retirarlas de su red. Quien ya
+    las vio puede conservarlas en su navegador o haberlas guardado.
+*   **Un solo contacto.** Si se pierde la cuenta de Instagram, la web sigue enseñando
+    los tatuajes, pero sin forma de contactar hasta que se cambie el enlace.
+*   **Una sola persona de mantenimiento.** Copias, claves y revisiones dependen de Aitor.
+    Los pasos quedan escritos para que pueda hacerlos otra persona.
+
+### Alojamiento y revisión
+
+La web está en una dirección gratuita que termina en `.vercel.app`, sin comprar dominio.
+Desde que se abre, la ve cualquiera y puede aparecer en buscadores.
+
+**Un mes después de abrirla** se revisa. Solo cuentan los tatuajes que publica ella
+desde el panel, no los del agente ni la carga inicial:
+
+| Resultado | Qué se decide |
+| :--- | :--- |
+| Tres o más sin ayuda, y dice que quiere seguir | La web se queda. Se decide si comprar dominio o cambiar de alojamiento |
+| Uno o dos | Se le pregunta qué la frena, se corrige y se revisa otra vez al mes |
+| Ninguno | Se elige entre que publique el agente, recoger Instagram o cerrarla |
 
 ## Alternativas consideradas
 
-Los motivos recogen las desventajas que se expusieron al tomar cada decisión.
-Cuando el autor eligió sin dar un motivo propio, se dice.
+### Herramienta: seguir solo con Instagram
 
-### No construir nada: un creador de webs ya hecho
+*   **A favor**: no cuesta nada y ella ya la usa.
+*   **En contra**: no resuelve ninguno de los tres problemas.
+*   **Motivo del descarte**: el escaparate seguiría dependiendo de una sola cuenta.
+
+### Herramienta: un creador de webs ya hecho
 
 Servicios como Squarespace o WordPress.com, con plantillas y panel incluidos.
 
-*   **A favor**: no hay que programar ni mantener nada, y el panel ya está probado.
-*   **En contra**: suele tener cuota mensual, la apariencia depende de plantillas y
-    el panel trae muchas más opciones de las que ella necesita.
-*   **Motivo del descarte**: no cumple varios objetivos aprobados a la vez: coste
-    de 0 €, publicar en una sola pantalla, sensación de aplicación y API propia
-    para el agente. Se deduce de los objetivos; no se debatió con el autor.
+*   **A favor**: menos mantenimiento y un panel ya probado.
+*   **En contra**: la apariencia depende de plantillas y el panel trae más opciones de las
+    que ella necesita.
+*   **Motivo del descarte**: no permiten un panel de una sola pantalla para publicar, que
+    es la respuesta al riesgo principal.
+
+### Herramienta: un gestor de contenidos con panel propio (Sanity)
+
+*   **A favor**: el plan gratuito incluye
+    [100 GB](https://www.sanity.io/pricing) para fotos y otros 100 GB de descargas.
+*   **En contra**: añade otra empresa y otra cuenta.
+*   **Motivo del descarte**: su red
+    [conserva sin plazo](https://www.sanity.io/docs/apis-and-sdks/asset-cdn) las fotos
+    borradas. Incumple el Recorrido 5.
 
 ### Alojamiento: servidor propio
 
-Un ordenador alquilado, con la web y las fotos dentro. Se valoró también separar
-las páginas públicas en una red de distribución y dejar en él solo el panel.
-
-*   **A favor**: sin límites de uso comercial, y mudarse es copiar un paquete.
-*   **En contra**: unos 120-130 € al año con dominio, y alguien tiene que
-    actualizarlo y vigilarlo.
-*   **Motivo del descarte**: Descartado por el autor: prefiere empezar en Vercel y
-    no pagar antes de saber si a ella le gusta la web.
+*   **A favor**: sin límites de uso comercial ni cupos.
+*   **En contra**: cuota anual, y alguien tiene que actualizarlo y vigilarlo.
+*   **Motivo del descarte**: Descartado por el autor: no quiere pagar antes de saber si a
+    ella le sirve la web.
 
 ### Alojamiento: Cloudflare
 
-*   **A favor**: muy barato y sin servidor que mantener.
-*   **En contra**: base de datos y fotos quedan ligadas a sus servicios, y mudarse
-    obliga a rehacer partes.
-*   **Motivo del descarte**: Descartado por el autor al elegir Vercel, sin otro
-    motivo.
+*   **A favor**: su almacén gratuito incluye
+    [10 GB, un millón de escrituras y descargas sin límite](https://developers.cloudflare.com/r2/pricing/).
+*   **En contra**: las direcciones públicas sin dominio propio
+    [no son para uso real](https://developers.cloudflare.com/r2/buckets/public-buckets/) y
+    tienen un límite variable.
+*   **Motivo del descarte**: necesita un dominio, que no se compra. Si algún día se compra,
+    es la primera opción que revisar.
 
 ### Alojamiento: Netlify gratis o Vercel de pago
 
-*   **A favor**: los dos admiten uso comercial. Netlify además cuesta 0 €.
-*   **En contra**: Vercel de pago ronda los 20 $ al mes, cifra sin confirmar.
-    Netlify pausa la web si se agota el cupo mensual y obliga a adaptar el almacén.
-*   **Motivo del descarte**: Descartados por el autor: considera que un escaparate
-    no es un uso comercial. Quedan como salida si Vercel cierra la web.
+*   **A favor**: los dos [admiten uso comercial](https://www.netlify.com/pricing/). Netlify
+    además cuesta 0 €.
+*   **En contra**: Netlify
+    [pausa todas las webs de la cuenta](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/billing-faq-for-credit-based-plans/)
+    al agotar el cupo del mes, no solo las fotos. Vercel de pago tiene cuota mensual.
+*   **Motivo del descarte**: el corte de Netlify es más grave que el de Vercel, y no se
+    quiere pagar. Quedan como salida si Vercel cierra la web.
 
 ### Almacén: Supabase
 
@@ -465,205 +496,161 @@ las páginas públicas en una red de distribución y dejar en él solo el panel.
 *   **En contra**: el plan gratuito
     [se pausa tras una semana sin actividad](https://supabase.com/pricing).
 *   **Motivo del descarte**: Descartado por el autor: una pausa dejaría la web sin
-    funcionar justo cuando ella vuelve a entrar. Volvería a tener sentido si se
-    añaden citas o fichas de clientes.
+    funcionar justo cuando ella vuelve a entrar.
 
 ### Almacén: archivos en el repositorio de GitHub
 
 *   **A favor**: historial completo y deshacer sencillo.
-*   **En contra**: lo publicado no se ve hasta que la web se vuelve a generar, y el
-    repositorio tendría que ser privado.
+*   **En contra**: lo publicado no se ve hasta que la web se vuelve a generar.
 *   **Motivo del descarte**: Descartado por el autor: ella publicaría y no vería el
     resultado, y podría pensar que lo ha hecho mal.
 
+### Almacén: una ficha por archivo
+
+*   **A favor**: dos cambios a tatuajes distintos nunca coinciden.
+*   **En contra**: cada cambio obliga a leer todas las fichas. En el peor caso, el cupo
+    de lecturas se agotaría al subir unos 70 tatuajes en un mes.
+*   **Motivo del descarte**: puede provocar el corte de 30 días.
+
+### Fotos: el servicio de imágenes de Next.js
+
+*   **A favor**: solo habría que guardar un archivo por foto.
+*   **En contra**: tiene su propio cupo, que depende de las visitas.
+*   **Motivo del descarte**: las copias tienen un coste fijo al publicar, que se puede
+    limitar. El de las visitas no.
+
 ### Publicación: recoger Instagram de forma automática
 
-Se valoró como vía añadida al panel y también como sustituto suyo.
-
 *   **A favor**: ella publica una sola vez y no aprende nada nuevo.
-*   **En contra**: exige cuenta profesional, una app registrada en Meta y un permiso
-    que [caduca a los 60 días](https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token/)
-    si no se renueva. Puede duplicar tatuajes o traer fotos que no lo son.
-*   **Motivo del descarte**: Descartada por el autor para la primera versión. Se
-    puede añadir después usando la misma API.
+*   **En contra**: exige cuenta profesional, una app registrada en Meta y un permiso que
+    [caduca a los 60 días](https://developers.facebook.com/docs/instagram-platform/reference/refresh_access_token/)
+    si no se renueva. Puede traer fotos que no son tatuajes.
+*   **Motivo del descarte**: Descartada por el autor para la primera versión. Si el
+    permiso caduca, la web deja de actualizarse sin que ella lo sepa.
 
 ### Acceso: enlace personal, cara o huella, o cuenta de Google
 
 *   **A favor**: ninguno obliga a recordar una contraseña nueva.
-*   **En contra**: el enlace depende de que Aitor esté disponible; la cara o la
-    huella necesitan un registro previo; Google exige configurar un proyecto en su
-    plataforma.
-*   **Motivo del descarte**: Descartados por el autor, que eligió usuario y
-    contraseña sin dar un motivo. El inconveniente se reduce con una sesión de 180
-    días.
+*   **En contra**: quien consiga el enlace entra; la cara o la huella necesitan un registro
+    previo en cada móvil; Google exige configurar un proyecto en su plataforma.
+*   **Motivo del descarte**: Descartados por el autor, que prefiere usuario y contraseña.
+    Con una sesión de 180 días, ella casi nunca la escribe.
 
-### Lanzamiento: versión recortada o compartida solo por enlace
+### Lanzamiento: compartida solo por enlace
 
-*   **A favor**: menos trabajo inicial y menos exposición mientras se prueba.
-*   **En contra**: no sirve como escaparate, que es el problema a resolver.
-*   **Motivo del descarte**: Descartado por el autor: la web es la definitiva y está
-    abierta desde el principio. Solo el alojamiento es provisional.
+*   **A favor**: menos exposición mientras se prueba.
+*   **En contra**: nadie la encuentra.
+*   **Motivo del descarte**: Descartado por el autor: un escaparate que no se encuentra no
+    resuelve el problema.
 
 ### Framework: SvelteKit o Astro
 
-*   **A favor**: envían menos código al móvil que Next.js, lo que ayuda a llegar a 95
-    en Lighthouse.
-*   **En contra**: SvelteKit tiene menos ejemplos y componentes hechos. Astro
-    necesita otra librería para el panel y los gestos.
-*   **Motivo del descarte**: Descartados por el autor al elegir Next.js, que lleva
-    integrado rehacer una sola página en Vercel y tiene más documentación. El peso
-    se controla con un límite automático (ver [Comprobaciones](#comprobaciones)).
+*   **A favor**: gastan menos JavaScript. Next.js ocupa unos 140 KB de los 180 permitidos
+    antes de empezar.
+*   **En contra**: Astro necesita otra librería para el panel, y SvelteKit tiene menos
+    componentes hechos.
+*   **Motivo del descarte**: Descartados por el autor al elegir Next.js, que trae hecho
+    rehacer solo las páginas que cambian. El coste en peso se acepta y se vigila.
 
 ## Mejoras futuras
 
-*   **Instagram.** Un programa podría recoger sus publicaciones y enviarlas por la
-    misma API, sin cambiar la web. Exige que su cuenta sea profesional.
-*   **Ayuda con los textos.** Que el panel proponga una descripción a partir de la
-    foto.
+*   **Instagram.** Un programa podría recoger sus publicaciones y enviarlas por la misma
+    API. Exige que su cuenta sea profesional.
+*   **Ayuda con los textos.** Que el panel proponga una descripción a partir de la foto.
+*   **Subir en segundo plano.** Empezar a subir las fotos mientras ella escribe.
 
 ## Detailed Implementation Plan
 
-Este plan se ejecuta por fases. Cada una termina con la web funcionando y todas las
-pruebas en verde. Las rutas son relativas a la raíz del repositorio, que hoy solo
-contiene este documento, [`README.md`](../../README.md) y `.claude/settings.json`.
+Las fases 1 a 4 terminan con la web funcionando y todas las pruebas escritas hasta ese
+momento en verde. Las rutas son relativas a la raíz del repositorio, que hoy solo contiene
+este documento, [`README.md`](../../README.md) y `.claude/settings.json`.
 
 ### Fase 0: elegir el diseño (bloquea todo lo demás)
 
-No se crea ningún archivo de las fases siguientes hasta que exista
-`docs/diseno/elegido.md` con la elección expresa de Aitor.
-
-| Archivo | Acción | Contenido y motivo |
+| Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
-| `docs/diseno/marca.md` | Crear | Resumen de la marca personal, confirmado por ella. Es la base de las tres propuestas. |
-| `docs/diseno/elegido.md` | Crear | Propuesta elegida, fecha y las palabras con las que Aitor la elige. Fija colores, letras, espacios, animaciones y composición de cada página, para que quien programe no tenga que decidirlos. |
+| `docs/diseno/marca.md` | Crear | Resumen de la marca personal, confirmado por la tatuadora. Sin datos personales |
+| `docs/diseno/maqueta.md` | Crear | Qué pasó al probar la maqueta del panel y qué se cambió |
+| `docs/diseno/elegido.md` | Crear | Propuesta elegida, fecha y las palabras con las que Aitor la elige. Fija colores, tipografías, espacios, animaciones y composición de la portada, la galería, el tatuaje, el panel, el icono, la página de error, la galería vacía y la página de web cerrada |
 
-Mientras el repositorio sea público, estos dos archivos también lo son.
+No se crea ningún archivo de las fases siguientes hasta que exista `elegido.md`. El
+repositorio debe pasar a privado antes de esta fase, porque estos archivos hablan de ella.
 
 ### Decisiones comunes
 
-*   **Versiones**: Node 22, Next.js 16.5, React 19.3 y TypeScript 6.0. TypeScript 7
-    no es compatible todavía con `eslint-config-next`.
-*   **Dependencias de la web**: `@vercel/blob`, `sharp` (procesar fotos),
-    `@node-rs/argon2` (contraseña), `zod` (comprobar datos) y `client-zip`
-    (descarga). No se añaden otras sin cambiar este documento.
-*   **Dependencias de desarrollo**: `eslint`, `eslint-config-next`, `vitest`,
-    `@playwright/test` y `@lhci/cli`.
-*   **Idioma**: textos, rutas y nombres propios del proyecto en español.
-*   **Orden**: portada y galería muestran primero lo más reciente. No hay filtros ni
-    categorías.
+*   **Versiones**: Node 24, Next.js 16.5, React 19.3 y TypeScript 6.0. Node 22 deja de
+    tener soporte el 2027-04-30. TypeScript 7 queda fuera del rango que admite
+    `eslint-config-next` 16.5.3 (comprobado el 2026-12-29).
+*   **Dependencias de la web**: `@vercel/blob` 3, `sharp` (procesar fotos) y `zod`
+    (comprobar datos). No se añaden otras sin cambiar este documento.
+*   **Dependencias de desarrollo**: `typescript`, `@types/node`, `@types/react`,
+    `@types/react-dom`, `eslint`, `eslint-config-next`, `vitest`, `@playwright/test` y
+    `@lhci/cli`.
+*   **Estilos**: CSS Modules, con las variables comunes en `src/estilos/base.css`.
+*   **Idioma**: los nombres que elige el proyecto van en español. Los que imponen las
+    herramientas se conservan.
+*   **Orden**: portada y galería ordenan por `fecha`, primero lo más reciente. La portada
+    muestra 12 tatuajes, salvo que el diseño elegido diga otra cosa. No hay filtros.
+*   **Programas**: los `.ts` de `scripts/` se ejecutan con `node`, sin compilar. Por eso
+    las importaciones que comparten con la web llevan la extensión `.ts`.
 
 Configuración, siempre fuera del repositorio:
 
 | Variable | Para qué sirve |
 | :--- | :--- |
 | `SITIO_URL` | Dirección pública, para enlaces y buscadores |
-| `ALMACEN` | `blob` en Vercel, `disco` en local y en las pruebas |
-| `FOTOS_READ_WRITE_TOKEN`, `TEXTOS_READ_WRITE_TOKEN` | Acceso a cada espacio de Vercel Blob |
-| `PANEL_USUARIO` | Usuario de ella |
-| `PANEL_CONTRASENA_HASH` | Contraseña transformada con Argon2id, codificada en base64 porque el símbolo `$` se altera en los archivos de configuración |
+| `WEB_ABIERTA` | `si` abre la web a todo el mundo. Con otro valor, está cerrada |
+| `ALMACEN` | `blob` o `disco`. La web no arranca si falta, ni en Vercel si vale `disco` |
+| `PUBLICO_READ_WRITE_TOKEN`, `PRIVADO_READ_WRITE_TOKEN` | Acceso a cada espacio de Vercel Blob |
+| `PUBLICO_URL` | Dirección base del espacio público |
+| `PANEL_USUARIO` | Usuario del panel |
+| `PANEL_CONTRASENA_HASH` | Sal y resultado de `scrypt`, en hexadecimal |
 | `SESION_SECRETO` | 32 bytes al azar para firmar la sesión |
 | `AGENTE_CLAVE_HASH` | SHA-256 de la clave del agente |
 
-### Fase 1: base, almacén y API
-
-#### Archivos de base
-
-| Archivo | Acción | Contenido y motivo |
-| :--- | :--- | :--- |
-| `package.json`, `package-lock.json` | Crear | Dependencias anteriores y los comandos `dev`, `build`, `start`, `lint`, `tipos`, `pruebas`, `e2e` y `rendimiento` |
-| `tsconfig.json`, `next.config.ts`, `eslint.config.mjs` | Crear | Configuración estricta. Cabeceras de seguridad. Orden de no indexar en `/panel` y `/api` |
-| `.gitignore`, `.env.example` | Crear | Excluir secretos y fotos locales. Lista de variables sin valores |
-| `src/app/layout.tsx`, `src/app/page.tsx` | Crear | Mínimo necesario para arrancar. Se completan en la fase 3 |
+### Contratos comunes
 
 #### Almacén
 
-| Archivo | Acción | Contenido y motivo |
-| :--- | :--- | :--- |
-| `src/almacen/tipos.ts` | Crear | Contrato que cumplen las dos versiones |
-| `src/almacen/blob.ts` | Crear | Versión para Vercel. Único archivo que usa `@vercel/blob` |
-| `src/almacen/disco.ts` | Crear | Versión que guarda en `.datos/`, para trabajar y probar sin internet ni gasto |
-| `src/almacen/index.ts` | Crear | Elige una según `ALMACEN` |
-| `src/app/fotos-locales/[...ruta]/route.ts` | Crear | Sirve las fotos de `.datos/`. Responde 404 si `ALMACEN` no es `disco` |
-
-El contrato es este:
-
 ```text
-guardarFoto(nombre, tamaño, contenido)
-urlFoto(nombre, tamaño)              -> dirección pública
-borrarFoto(nombre)                   -> borra sus cinco archivos
-listarFotos()                        -> nombre y fecha de cada una
-leerTexto(id)                        -> publicación y versión, o nada
-buscarTexto(inicioDelId)             -> publicación y versión, o nada
-listarTextos()                       -> todas las publicaciones
-crearTexto(publicación)              -> error si el id ya existe
-cambiarTexto(publicación, versión)   -> error si la versión ya no es la última
-borrarTexto(id)
+guardarFoto(nombre, archivos)    -> guarda los cinco archivos
+existeFoto(nombre)               -> sí o no
+leerOriginal(nombre)             -> contenido de original.jpg
+borrarFoto(nombre)               -> borra los cinco; no falla si ya no están
+urlFoto(nombre, copia)           -> PUBLICO_URL + ruta, sin consultar nada
+listarFotos()                    -> nombre y fecha de cada una; solo para scripts
+leerFichas()                     -> todas las fichas, sin caché
+cambiarFichas(cambio)            -> lee, aplica el cambio, guarda la anterior y escribe
+espacioUsado()                   -> bytes; solo para scripts
 ```
 
-*   Las fotos se guardan en `fotos/<nombre>/`, con un nombre al azar de 32
-    caracteres. Los archivos son `original.jpg`, `400.webp`, `800.webp`, `1600.webp`
-    y `compartir.jpg`.
-*   Los textos se guardan en `textos/<id>.json` y se leen siempre sin caché.
-*   La versión es la marca (ETag) que Vercel Blob da a cada archivo. En `disco.ts` es
-    un resumen del contenido.
+*   `cambiarFichas` escribe con `ifMatch`. Si otro cambio se ha adelantado, vuelve a leer y
+    aplica el cambio otra vez, hasta tres intentos.
+*   Las fichas se leen con `useCache: false`.
+*   El nombre de una foto son 32 caracteres al azar y sus medidas, por ejemplo
+    `8f3k…-2400x3000`. Así las medidas no se pueden falsear sin que la foto deje de existir.
 
-#### Reglas y seguridad
-
-| Archivo | Acción | Contenido y motivo |
+| Archivo | Espacio | Medidas y calidad |
 | :--- | :--- | :--- |
-| `src/publicaciones/esquema.ts` | Crear | Formato y límites de una publicación |
-| `src/publicaciones/servicio.ts` | Crear | Crear, corregir, ocultar, borrar y limpiar fotos sueltas. Lo usan todas las rutas |
-| `src/publicaciones/fotos.ts` | Crear | Comprobar, girar, quitar datos ocultos y crear las copias |
-| `src/acceso/sesion.ts` | Crear | Crear, comprobar y renovar la sesión |
-| `src/acceso/quien.ts` | Crear | Decide si una petición es de ella, del agente o de nadie |
-| `src/errores.ts` | Crear | Tabla única de errores |
+| `original.jpg` | Privado | Hasta 3000 px de lado, JPEG 85 |
+| `400.webp`, `800.webp`, `1600.webp` | Público | Ese **ancho**, sin ampliar fotos más pequeñas, WebP 80 |
+| `compartir.jpg` | Público | Hasta 1200 px de lado, sin recortar, JPEG 80 |
 
-Reglas que deben cumplir:
+#### API
 
-*   **Límites**: descripción de 1 a 2.000 caracteres, de 1 a 10 fotos y texto
-    alternativo de hasta 300. Si falta, se usan los primeros 120 caracteres de la
-    descripción.
-*   **`id`**: UUID versión 4 creado por quien publica.
-*   **`nombre_corto`**: las cinco primeras palabras de la descripción, sin tildes y
-    unidas con guiones, más los ocho primeros caracteres del `id`. Con ellos,
-    `buscarTexto` encuentra la publicación sin leerlas todas.
-*   **Fotos admitidas**: JPEG, PNG, WebP y AVIF. HEIC se rechaza con
-    `formato_no_admitido`, porque el servidor no puede abrirlo. El panel ya convierte
-    las fotos a JPEG.
-*   **Copias**: `original.jpg` con calidad 85 y 3000 px como máximo; WebP con calidad
-    80; `compartir.jpg` con calidad 80.
-*   **Borrar**: primero el texto y después las fotos. Si falla lo segundo, el tatuaje
-    ya no se ve y las fotos caen en la limpieza.
-*   **Limpieza**: tras crear una publicación, y sin hacer esperar a quien publica, se
-    borran las fotos sin publicación de más de 24 horas.
-*   **Sesión**: cookie firmada, inaccesible para el código de la página, con
-    `Secure` y `SameSite=Lax`. Caduca a los 180 días y se renueva si tiene más de
-    uno. La firma incluye el hash de la contraseña, así que cambiarla cierra todas
-    las sesiones.
-*   **Agente**: cabecera `Authorization: Bearer <clave>`, comparada en tiempo
-    constante.
-*   **Peticiones con cookie que modifican datos**: se rechazan si la cabecera
-    `Origin` no coincide con la web.
+Todas las respuestas son JSON. Las fechas usan ISO 8601 en UTC.
 
-#### Rutas de la API
-
-| Archivo | Acción | Operaciones |
+| Operación | Envía | Recibe |
 | :--- | :--- | :--- |
-| `src/app/api/sesion/route.ts` | Crear | `POST` entra, `DELETE` sale |
-| `src/app/api/fotos/route.ts` | Crear | `POST` sube una foto |
-| `src/app/api/publicaciones/route.ts` | Crear | `GET` lista, `POST` crea |
-| `src/app/api/publicaciones/[id]/route.ts` | Crear | `PATCH` corrige, `DELETE` borra |
-| `src/app/api/publicaciones/[id]/visible/route.ts` | Crear | `PUT` oculta o muestra |
-| `src/app/api/descarga/route.ts` | Crear | `GET` envía el ZIP con los textos y `original.jpg` de cada foto |
+| `POST /api/fotos` | La foto en el cuerpo, con su `Content-Type` | 201 `{ "nombre": "8f3k…-2400x3000", "ancho": 2400, "alto": 3000 }` |
+| `POST /api/tatuajes` | `{ "id": "…", "descripcion": "…", "fotos": ["8f3k…-2400x3000"] }` | 201 si es nuevo, 200 si el `id` ya existía: `{ "tatuaje": { … }, "url": "https://…" }` |
+| `GET /api/tatuajes` | Nada | 200 `{ "tatuajes": [ … ] }` |
+| `PATCH /api/tatuajes/{id}` | `{ "descripcion": "…" }` | 200 `{ "tatuaje": { … }, "url": "https://…" }` |
+| `DELETE /api/tatuajes/{id}` | Nada | 204. Si faltan fotos por borrar, 500 `borrado_incompleto` |
+| `POST /api/sesion` | `{ "usuario": "…", "contrasena": "…" }` | 204 y la cookie |
+| `DELETE /api/sesion` | Nada | 204 y borra la cookie |
 
-*   `POST /api/publicaciones` responde 201 al crear y 200 con la publicación existente
-    si el `id` se repite.
-*   `PATCH` recibe `version` junto a los cambios. Solo admite `descripcion` y
-    `texto_alternativo`.
-*   Todo cambio rehace la portada, la galería, la página del tatuaje y la lista para
-    buscadores.
-
-Errores, con el formato `{ "codigo": "...", "mensaje": "..." }`:
+El servidor rellena `codigo`, `origen`, `fecha`, `subido` y `borrando`.
 
 | Código | HTTP | Mensaje para ella |
 | :--- | :--- | :--- |
@@ -671,100 +658,184 @@ Errores, con el formato `{ "codigo": "...", "mensaje": "..." }`:
 | `credenciales_incorrectas` | 401 | El usuario o la contraseña no son correctos. |
 | `no_permitido` | 403 | No puedes hacer esto. |
 | `no_encontrado` | 404 | Este tatuaje ya no existe. |
-| `version_antigua` | 409 | Alguien lo ha cambiado hace un momento. Míralo otra vez. |
-| `foto_demasiado_grande` | 413 | La foto pesa demasiado. |
+| `foto_perdida` | 409 | Hay que volver a subir las fotos. Toca "Reintentar". |
+| `foto_demasiado_grande` | 413 | La foto pesa demasiado. Prueba con otra. |
 | `formato_no_admitido` | 415 | Esta foto no se puede usar. Prueba con otra. |
-| `datos_no_validos` | 422 | Falta algo por rellenar. |
-| `falta_permiso_cliente` | 422 | Confirma que el cliente está de acuerdo. |
+| `falta_descripcion` | 422 | Escribe algo sobre el tatuaje. |
+| `descripcion_larga` | 422 | El texto es demasiado largo. Acórtalo un poco. |
+| `numero_de_fotos` | 422 | Elige entre 1 y 10 fotos. |
+| `datos_no_validos` | 422 | Algo no está bien. Prueba otra vez. |
+| `limite_diario` | 429 | Hoy no se pueden subir más tatuajes. |
+| `limite_mensual` | 429 | Este mes no caben más fotos. Avisa a Aitor. |
+| `borrado_incompleto` | 500 | No se ha terminado de borrar. Toca "Reintentar". |
 | `error_interno` | 500 | Algo ha fallado. Prueba otra vez en un momento. |
 
-#### Herramientas y documentación
+Dos errores los da Vercel sin este formato, y el panel los reconoce por su número: 429 al
+entrar ("Demasiados intentos. Espera un minuto.") y 413 si el envío pasa de 4,5 MB, que se
+muestra como `foto_demasiado_grande`.
 
-| Archivo | Acción | Contenido y motivo |
+#### Reglas
+
+*   **Límites**: descripción de 1 a 2.000 caracteres, de 1 a 10 fotos, 4 MB por foto, 250
+    fotos al mes y 10 tatuajes del agente en 24 horas. Los dos últimos se calculan con las
+    fichas, al subir cada foto y al crear.
+*   **`id`**: UUID versión 4.
+*   **`codigo`**: 10 letras o números al azar. Se repite el sorteo si ya existe.
+*   **Título de la página**: los primeros 60 caracteres de la descripción, cortados en un
+    espacio. **Descripción para buscadores**: los primeros 160. **Texto alternativo de cada
+    foto**: los primeros 120 y "foto 2 de 3". Los tres se calculan al generar la página, así
+    que cambian al corregir.
+*   **Fotos admitidas**: JPEG, PNG, WebP y AVIF. `sharp` no abre HEIC, el formato de los
+    iPhone, así que el panel lo convierte antes. El fondo transparente pasa a blanco y la
+    foto se gira según indican sus metadatos.
+*   **Crear**: comprueba que cada foto existe y que no la usa otro tatuaje. Si falta alguna,
+    responde `foto_perdida`.
+*   **Mismo `id`**: si lo envía ella, se guardan la descripción y las fotos nuevas, y se
+    borran las que sobran. Si lo envía el agente, no cambia nada.
+*   **Borrar**: marca `borrando`, que lo quita de la web; borra las fotos, y al final la
+    ficha. Se puede repetir hasta que termine.
+*   **Caché**: las páginas y `sitemap.xml` leen las fichas a través de una sola función con
+    `unstable_cache` y la etiqueta `tatuajes`. Tras cada cambio, la ruta de la API llama a
+    `revalidateTag('tatuajes', { expire: 0 })`. No lo hace `servicio.ts`, porque los programas de
+    `scripts/` funcionan fuera de Next.js. La clave de la caché incluye `VERCEL_DEPLOYMENT_ID`: sin
+    ella, la lista vieja sobrevive a un nuevo despliegue. Comprobado con Next.js 16.5.3: un cambio
+    cuesta una lectura entre todas las páginas, y una dirección inventada, ninguna.
+*   **Sesión**: cookie `sesion` con `HttpOnly`, `Secure`, `SameSite=Lax` y `Path=/`. Contiene
+    la fecha de emisión y una firma HMAC-SHA256 de esa fecha y del hash de la contraseña, así
+    que cambiar la contraseña cierra las sesiones. Dura 180 días. La API la renueva en su
+    respuesta si tiene más de un día, porque Next.js no permite escribir cookies al pintar
+    una página.
+*   **Agente**: `Authorization: Bearer <clave>`. Se calcula el SHA-256 de la clave y se
+    compara con `AGENTE_CLAVE_HASH` en tiempo constante. Si llegan clave y cookie, cuenta la
+    clave.
+*   **Origen**: las peticiones con cookie que modifican datos se rechazan con `no_permitido`
+    si `Origin` falta o no coincide con la dirección en la que se reciben.
+*   **Contraseña**: `scrypt` con N = 2^17, r = 8 y p = 1.
+
+### Fase 1: un recorrido completo y mínimo
+
+Al terminar, ella puede entrar, publicar una foto, verla en su página y borrarla, en una web
+cerrada al público.
+
+| Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
-| `scripts/crear-contrasena.ts` | Crear | Genera cuatro palabras al azar y muestra la contraseña y su hash, sin guardarlos |
+| `package.json`, `package-lock.json` | Crear | Dependencias de "Decisiones comunes" y los comandos `dev`, `build`, `start`, `lint`, `tipos`, `pruebas`, `e2e`, `peso` y `rendimiento` |
+| `tsconfig.json`, `eslint.config.mjs` | Crear | `strict: true` y las reglas de Next.js |
+| `next.config.ts` | Crear | Cabeceras `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` y `Content-Security-Policy: frame-ancestors 'none'`. `X-Robots-Tag: noindex` en `/panel`, `/api` y, si está cerrada, en toda la web |
+| `.gitignore`, `.env.example` | Crear | Excluir secretos, `.datos/` y `copias/`. Lista de variables sin valores |
+| `src/configuracion.ts` | Crear | Lee y comprueba las variables al arrancar |
+| `src/sitio.ts` | Crear | Nombre artístico y dirección de Instagram |
+| `src/almacen/tipos.ts`, `src/almacen/index.ts` | Crear | Contrato del almacén y elección según `ALMACEN` |
+| `src/almacen/blob.ts` | Crear | Implementación para Vercel. Único archivo que usa `@vercel/blob` |
+| `src/almacen/disco.ts`, `src/app/fotos-locales/[...ruta]/route.ts` | Crear | Implementación en `.datos/`, para trabajar y probar sin gasto. La ruta responde 404 si `ALMACEN` no es `disco` |
+| `src/tatuajes/esquema.ts` | Crear | Formato y límites |
+| `src/tatuajes/servicio.ts` | Crear | Crear y borrar. Lo usan las rutas de tatuajes y los programas de Aitor |
+| `src/tatuajes/lectura.ts` | Crear | Lista de fichas con caché, para las páginas |
+| `src/tatuajes/fotos.ts` | Crear | Comprobar, girar, quitar metadatos y crear los cinco archivos |
+| `src/acceso/sesion.ts`, `src/acceso/contrasena.ts`, `src/acceso/quien.ts` | Crear | Sesión, `scrypt` y saber si una petición es de ella, del agente o de nadie |
+| `src/errores.ts` | Crear | Tabla de errores |
+| `src/app/api/sesion/route.ts`, `src/app/api/fotos/route.ts` | Crear | Operaciones de sesión y fotos |
+| `src/app/api/tatuajes/route.ts`, `src/app/api/tatuajes/[id]/route.ts` | Crear | `POST` y `DELETE` |
+| `src/estilos/base.css`, `src/estilos/fuentes/` | Crear | Colores, espacios y tipografías del diseño elegido |
+| `src/app/layout.tsx` | Crear | Estilos y tipografías, cargadas con `next/font/local` |
+| `src/web/cerrada.tsx` | Crear | Página de web cerrada, y la función que decide si se muestra |
+| `src/app/page.tsx`, `src/app/tatuajes/[codigo]/page.tsx` | Crear | Portada sencilla y página de un tatuaje. 404 si no existe o se está borrando |
+| `src/app/panel/layout.tsx` | Crear | Común a la entrada y al interior |
+| `src/app/panel/entrar/page.tsx` | Crear | Usuario y contraseña, con `autocomplete` para que el móvil los guarde |
+| `src/app/panel/(dentro)/layout.tsx`, `src/app/panel/(dentro)/page.tsx` | Crear | Exige sesión. Pantalla "Publicar" |
+| `src/panel/formulario-publicar.tsx`, `src/panel/publicado.tsx` | Crear | Formulario, estados de subida, "Ver" y "Deshacer" |
+| `src/panel/reducir-foto.ts` | Crear | Hasta 3000 px en JPEG 85. Si pasa de 4 MB, prueba con 75 y después con 2400 px y 75. Si el móvil no puede abrir la foto, muestra `formato_no_admitido` |
+| `scripts/crear-contrasena.ts`, `scripts/palabras.txt` | Crear | Lista de 4.096 palabras. Muestra la contraseña y su hash, sin guardarlos |
+| `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto y dirección IP en `POST /api/sesion` |
+| `.github/workflows/comprobaciones.yml` | Crear | En cada subida al repositorio: `lint`, `tipos`, `pruebas`, `e2e` y `peso`, con el almacén en disco |
+
+### Fase 2: panel completo y agente
+
+| Archivo | Acción | Contenido |
+| :--- | :--- | :--- |
+| `src/app/panel/(dentro)/tatuajes/page.tsx` | Crear | "Mis tatuajes", con la marca "Subido por el agente", los borrados sin terminar y el botón "Salir" |
+| `src/panel/ficha-editar.tsx` | Crear | Corregir la descripción y borrar con confirmación |
+| `src/panel/volver-a-entrar.tsx` | Crear | Si la sesión caduca, pide la contraseña encima de la pantalla, sin perder las fotos ni el texto |
+| `src/panel/formulario-publicar.tsx` | Modificar | Varias fotos, de una en una y con el avance a la vista. Reintentar con el mismo `id`, subiendo solo las que faltan |
+| `src/tatuajes/servicio.ts`, `src/app/api/tatuajes/route.ts`, `src/app/api/tatuajes/[id]/route.ts` | Modificar | `GET`, `PATCH` y límites del agente |
+| `src/app/panel/manifest.webmanifest/route.ts`, `public/panel/` | Crear | Manifiesto e iconos. `id`, `start_url` y `scope` son `/panel`, y `display`, `standalone` |
+| `src/app/panel/layout.tsx` | Modificar | Enlaza el manifiesto, también en la pantalla de entrar. La web pública no tiene manifiesto, para que no se instale por error |
 | `scripts/crear-clave-agente.ts` | Crear | Genera una clave de 32 bytes y su hash |
-| `docs/api-agente.md` | Crear | Cómo publicar con la API, con ejemplos y errores |
-
-### Fase 2: panel
-
-| Archivo | Acción | Contenido y motivo |
-| :--- | :--- | :--- |
-| `src/app/panel/entrar/page.tsx` | Crear | Usuario y contraseña, preparados para que el móvil los guarde |
-| `src/app/panel/(dentro)/layout.tsx` | Crear | Exige sesión y muestra la navegación entre las dos pantallas |
-| `src/app/panel/(dentro)/page.tsx` | Crear | Pantalla "Publicar" |
-| `src/app/panel/(dentro)/tatuajes/page.tsx` | Crear | Pantalla "Mis tatuajes" y enlace "Descargar todo" |
-| `src/app/panel/manifest.webmanifest/route.ts` | Crear | Instalar el panel con su icono y abrirlo en "Publicar" |
-| `src/panel/formulario-publicar.tsx` | Crear | Fotos, frase, casilla, botón y estados de subida |
-| `src/panel/publicado.tsx` | Crear | Confirmación con "Ver" y "Deshacer" |
-| `src/panel/ficha-editar.tsx` | Crear | Corregir, ocultar, mostrar y borrar para siempre |
-| `src/panel/reducir-foto.ts` | Crear | Reducir a 3000 px y convertir a JPEG en el móvil. Si supera 4 MB, repite con calidad 75 |
-
-*   El botón "Publicar" se activa cuando hay foto, texto y casilla marcada.
-*   Las fotos se suben de una en una, con el avance a la vista. Al reintentar solo se
-    suben las que faltan y se mantiene el mismo `id`.
-*   Si la sesión caduca, vuelve a la pantalla que estaba usando después de entrar.
-*   "Borrar para siempre" pide una segunda confirmación.
+| `docs/api-agente.md` | Crear | Cómo publicar, con ejemplos, errores y límites. Las fotos se convierten a JPEG de menos de 4 MB antes de enviarlas |
 
 ### Fase 3: web pública
 
 Los archivos aplican `docs/diseno/elegido.md`.
 
-| Archivo | Acción | Contenido y motivo |
+| Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
-| `src/estilos/base.css` | Crear | Colores, letras y espacios del diseño elegido |
-| `src/app/layout.tsx` | Modificar | Estilos, letras alojadas en la propia web y colores de la barra del móvil |
-| `src/app/page.tsx` | Modificar | Portada con los tatuajes más recientes |
+| `src/app/layout.tsx`, `src/app/page.tsx`, `src/app/tatuajes/[codigo]/page.tsx` | Modificar | Diseño completo, títulos, imagen para compartir y enlace a Instagram en todas las páginas |
 | `src/app/tatuajes/page.tsx` | Crear | Galería completa |
-| `src/app/tatuajes/[nombre]/page.tsx` | Crear | Un tatuaje. Responde 404 si está oculto o borrado |
 | `src/app/not-found.tsx` | Crear | Página de error con vuelta a la galería |
-| `src/app/manifest.ts`, `src/app/robots.ts`, `src/app/sitemap.ts` | Crear | Instalación, reglas y lista de páginas para buscadores |
-| `src/web/foto.tsx` | Crear | Elige la copia adecuada a cada pantalla y reserva su hueco para que la página no salte |
-| `src/web/galeria.tsx` | Crear | Cuadrícula que recuerda su posición al volver |
-| `src/web/visor.tsx` | Crear | Deslizar entre fotos con el dedo, el ratón o el teclado |
+| `src/app/robots.ts`, `src/app/sitemap.ts` | Crear | Reglas y páginas para buscadores. `robots.ts` no bloquea `/panel`, para que puedan leer la orden de no recogerlo |
+| `src/web/foto.tsx` | Crear | Elige la copia según el ancho de la pantalla, reserva su espacio y carga las que no se ven al acercarse a ellas |
+| `src/web/galeria.tsx` | Crear | Lista de tatuajes, con la composición del diseño elegido |
+| `src/web/visor.tsx` | Crear | Pasar fotos con el dedo, el ratón o el teclado |
 
-### Fase 4: puesta en marcha
+Galería y visor usan lo que ya trae el navegador: `scroll-snap` para deslizar, View Transitions
+para que no haya pantallas en blanco, y la vuelta a la posición anterior de Next.js. Donde el
+navegador no admite transiciones, el cambio es directo.
 
-| Archivo | Acción | Contenido y motivo |
+### Fase 4: carga inicial, copias y apertura
+
+| Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
-| `.github/workflows/comprobaciones.yml` | Crear | Ejecuta todas las comprobaciones en cada cambio |
-| `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto en `/api/sesion`. Incluye cambiar la contraseña y la revisión mensual |
+| `scripts/cargar-antiguos.ts` | Crear | Lee la copia de datos que Instagram permite descargar. Muestra lo que va a subir, deja quitar lo que no sean tatuajes y lo sube con la fecha de cada publicación. Respeta las 250 fotos al mes y continúa donde lo dejó |
+| `scripts/revision-mensual.ts` | Crear | Descarga a `copias/` las fichas y los originales nuevos, quita de la copia los tatuajes borrados, enseña el espacio usado y propone borrar fotos sueltas de más de 24 horas, siempre con confirmación |
+| `scripts/restaurar.ts` | Crear | Vuelve a montar un almacén vacío a partir de `copias/` |
+| `docs/puesta-en-marcha.md` | Modificar | Los apartados de la lista siguiente |
 | [`README.md`](../../README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
 
-La web se abre cuando cumple los criterios de [Comprobaciones](#comprobaciones).
+`docs/puesta-en-marcha.md` explica:
+
+*   **Preparar su móvil.** Aitor instala el panel con ella y entra la primera vez, con pasos para
+    iPhone y Android. En iPhone hay que entrar desde el icono instalado, porque no comparte sesión
+    con Safari.
+*   **Cada mes.** Ejecutar `revision-mensual.ts` y mirar en Vercel el consumo de lecturas,
+    escrituras y descargas. Abrir la lista de archivos en Vercel también gasta.
+*   **Cambiar la contraseña o anular la clave del agente.** Cambiar la variable, volver a desplegar
+    y borrar los despliegues anteriores.
+*   **Abrir la web.** Poner `WEB_ABIERTA` en `si` y volver a desplegar.
+
+Los programas que cambian fichas terminan pidiendo un nuevo despliegue, para que la web las muestre.
+La web se abre cuando cumple los criterios de [Comprobaciones](#comprobaciones), con los tatuajes
+antiguos que haya dado tiempo a cargar.
 
 ### Comprobaciones
 
-| Archivo | Qué comprueba |
-| :--- | :--- |
-| `vitest.config.ts`, `playwright.config.ts`, `lighthouserc.json` | Configuración de las pruebas |
-| `pruebas/unidad/fotos.test.ts` | La ubicación desaparece, los tamaños son los previstos, la foto queda derecha y HEIC se rechaza |
-| `pruebas/unidad/servicio.test.ts` | Un `id` repetido no duplica, dos correcciones a la vez dan `version_antigua`, borrar elimina los cinco archivos y la limpieza respeta las fotos recientes |
-| `pruebas/unidad/acceso.test.ts` | Sesión caducada, alterada o con contraseña cambiada. Origen ajeno. Clave del agente anulada |
-| `pruebas/unidad/almacen.test.ts` | Las mismas pruebas para `disco.ts` y, si hay acceso, para `blob.ts` en los espacios de prueba |
-| `pruebas/e2e/publicar.spec.ts` | Recorridos 1 y 2, con corte de conexión incluido |
-| `pruebas/e2e/agente.spec.ts` | Recorrido 3. El agente no puede ocultar, borrar ni descargar |
-| `pruebas/e2e/visitante.spec.ts` | Recorrido 4 a 320, 390, 768, 1280 y 1920 px, y en horizontal a 844 × 390. Sin desplazamiento lateral y con botones de 44 px |
-| `pruebas/e2e/retirar.spec.ts` | Recorrido 5. Tras borrar, el almacén no conserva ninguna copia |
+| Archivo | Acción y fase | Qué comprueba |
+| :--- | :--- | :--- |
+| `vitest.config.ts`, `playwright.config.ts` | Crear, 1 | Configuración. Playwright usa Chromium y WebKit |
+| `pruebas/datos/` | Crear, 1 | Fotos de muestra con ubicación, girada, transparente, pequeña y HEIC. Generador de 60 tatuajes. Usuario y clave de prueba |
+| `pruebas/unidad/fotos.test.ts` | Crear, 1 | Sin ubicación, derecha, con las medidas de la tabla, sin ampliar y con HEIC rechazado |
+| `pruebas/unidad/servicio.test.ts` | Crear, 1; ampliar, 2 | Mismo `id`, foto inexistente o de otro tatuaje, límites, dos cambios a la vez, y un borrado que falla y se repite |
+| `pruebas/unidad/acceso.test.ts` | Crear, 1; ampliar, 2 | Se rechazan la sesión caducada, alterada o con contraseña cambiada, el origen ajeno y la clave anulada. La sesión se renueva |
+| `pruebas/unidad/almacen.test.ts` | Crear, 1 | Las mismas pruebas para `disco.ts` y `blob.ts`. Las de `blob.ts` se ejecutan a mano antes de abrir, con `PRUEBAS_PUBLICO_TOKEN` y `PRUEBAS_PRIVADO_TOKEN`; nunca usan las claves reales |
+| `pruebas/e2e/publicar.spec.ts` | Crear, 1; ampliar, 2 | Fase 1: publicar, "Ver" y "Deshacer". Fase 2: corte de conexión y sesión caducada sin perder nada |
+| `pruebas/e2e/borrar.spec.ts` | Crear, 1; ampliar, 2 | Recorrido 5. Desaparece de la web y el almacén no conserva ningún archivo |
+| `pruebas/e2e/cerrada.spec.ts` | Crear, 1 | Con la web cerrada, un visitante no ve ningún tatuaje |
+| `pruebas/e2e/agente.spec.ts` | Crear, 2 | Recorrido 3. El agente no puede ver la lista, corregir ni borrar, y tiene tope diario |
+| `pruebas/e2e/visitante.spec.ts` | Crear, 3 | Recorrido 4 a 320, 390, 768, 1280 y 1920 px, y en horizontal a 844 × 390. Sin desplazamiento horizontal, con botones de al menos 44 × 44 px y sin datos personales |
+| `pruebas/e2e/respuesta.spec.ts` | Crear, 3 | Tiempo entre el toque y el siguiente cambio en pantalla, al abrir un tatuaje y al pasar de foto, con el procesador ralentizado cuatro veces |
+| `scripts/medir-peso.ts` | Crear, 1 | JavaScript de cada página pública, comprimido con gzip. Falla si pasa de 180 KB |
+| `lighthouserc.json` | Crear, 3 | Mediana de cinco pasadas en cada tipo de página, con los 60 tatuajes de ejemplo |
+| `pruebas/unidad/copia.test.ts` | Crear, 4 | Copiar, vaciar, restaurar y obtener la misma web. Un tatuaje borrado no vuelve |
 
-Las pruebas de `unidad` y `agente.spec.ts` se escriben en la fase 1; `publicar` y
-`retirar`, en la fase 2; `visitante` y las de Lighthouse, en la fase 3.
+Criterios para abrir la web:
 
-Criterios para dar el trabajo por terminado:
-
-*   **Rendimiento**: Lighthouse en móvil, mediana de cinco pasadas en cada tipo de
-    página, con 60 tatuajes de ejemplo. Nota de 95 o más, LCP hasta 2,5 s y CLS hasta
-    0,1.
-*   **Respuesta al toque**: Lighthouse no mide INP. Playwright mide el retraso al
-    abrir un tatuaje y al pasar de foto con el procesador ralentizado cuatro veces.
-    El límite es 200 ms.
-*   **Peso**: hasta 180 KB de código comprimido por página pública. Una web Next.js
-    vacía envía unos 140 KB, medidos el 2026-12-29 con la versión 16.5.3, así que
-    quedan 40 KB para el diseño.
-*   **Móvil real**: probar los cinco recorridos en un iPhone y en un Android,
-    instalado y en el navegador.
-*   **Prueba con ella**: publica un tatuaje en menos de un minuto, sin ayuda, la
-    primera vez que ve el panel. Si no lo consigue, se cambia el panel.
+*   **Rendimiento**: los límites de [Que sea rápida](#que-sea-rápida). Lighthouse se ejecuta antes de
+    abrir y cada vez que cambia el diseño. Como no mide INP, `respuesta.spec.ts` es la aproximación.
+*   **Peso**: hasta 180 KB de JavaScript por página pública. Una web Next.js vacía envía unos 140 KB,
+    medidos el 2026-12-29 con la versión 16.5.3, así que quedan unos 40 KB.
+*   **Móvil real**: los cinco recorridos en un iPhone y en un Android, con el panel instalado.
+*   **Prueba con ella**: publica un tatuaje en menos de un minuto, sin ayuda. Si no lo consigue, se
+    corrige lo que la frenó y se repite otro día.
+*   **Recuperación**: la web se ha restaurado una vez, entera, a partir de una copia.
 
 --------------------------------------------------------------------------------
 
