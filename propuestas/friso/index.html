@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A42466">
+<title>El friso · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/federo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/friso/friso.css">
+</head>
+<body>
+<main>
+  <div data-vista="portada">
+    <h1 class="hilada dintel" data-foco tabindex="-1"><span class="oculto">Cariatide Tattoo</span><i class="mascara m-cariatide"></i><i class="filete"></i><i class="mascara m-tattoo"></i><i class="filete dos"></i></h1>
+    <div class="hilada friso"><ol class="tira piedras" id="ultimos" aria-label="Últimos tatuajes"></ol></div>
+    <a class="hilada cornisa" id="cornisa" href="#/t/0"></a>
+    <div class="escena" aria-hidden="true">
+      <i class="sol"></i><img class="fronda" src="/comun/marca/fronda.svg" alt=""><img class="fronda der" src="/comun/marca/fronda.svg" alt="">
+      <i class="mascara m-figura"></i><i class="mascara m-figura"></i><i class="mascara m-figura"></i><i class="mascara m-figura"></i>
+    </div>
+    <div class="muro" id="gradas"></div>
+    <a class="hilada losa" href="#/galeria">Ver todos los tatuajes</a>
+    <p class="otras"><a href="/">Ver las otras propuestas</a></p>
+  </div>
+  <div data-vista="galeria" hidden>
+    <h1 class="hilada dintel fino" data-foco tabindex="-1">Todos los tatuajes</h1>
+    <div class="muro" id="muro"></div>
+    <p class="otras"><a href="/">Ver las otras propuestas</a></p>
+  </div>
+  <div data-vista="tatuaje" hidden></div>
+</main>
+<script type="module" src="/friso/friso.js"></script>
+</body>
+</html>

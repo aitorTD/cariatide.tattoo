@@ -1,0 +1,29 @@
+:root{--magenta:#A42466;--ciruela:#8C2055;--rosa:#D86088;--rosaclaro:#E89CB6;--lila:#F4D4E8;--crema:#FCF8D4;--coral:#E47C80;--oscuro:#4A0F2E;--noche:#2F081D;--suave:cubic-bezier(.2,.8,.2,1);--abajo:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scrollbar-width:thin}
+body{margin:0;min-width:320px;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,ul,figure{margin:0;padding:0}
+ol,ul{list-style:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}
+:focus{outline:none}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mascara{display:block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.m-cariatide{--m:url(/comun/marca/cariatide.svg);aspect-ratio:703.2/128.2}
+.m-tattoo{--m:url(/comun/marca/tattoo.svg);aspect-ratio:318.2/67.6}
+.m-figura{--m:url(/comun/marca/figura.svg);aspect-ratio:272/857}
+.icono{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tira{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tira::-webkit-scrollbar{display:none}
+.tira.arrastra{scroll-snap-type:none;cursor:grabbing;user-select:none}
+.tira img{-webkit-user-drag:none;user-select:none}
+.mandos{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.mandos button,.boton{min-width:48px;min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+.mandos button:disabled{opacity:.35;cursor:default}
+::view-transition-group(foto){animation-duration:.42s;animation-timing-function:var(--suave)}
+::view-transition-old(foto),::view-transition-new(foto){height:100%;width:100%;object-fit:cover}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}

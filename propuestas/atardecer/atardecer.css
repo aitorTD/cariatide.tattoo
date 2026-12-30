@@ -1,0 +1,77 @@
+@font-face{font-family:Viaoda;src:url(/comun/fuentes/viaoda-libre.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Ysabeau;src:url(/comun/fuentes/ysabeau-office.woff2) format("woff2");font-display:swap}
+:root{--nav:calc(62px + var(--abajo));--tinta:var(--oscuro);--linea:4px;--horizonte:calc(var(--nav) + 40px)}
+html{background:var(--crema);scrollbar-color:var(--magenta) var(--crema)}
+body{color:var(--tinta);font:400 19px/1.5 Ysabeau,sans-serif}
+::selection{background:var(--magenta);color:var(--crema)}
+.cielo{position:fixed;inset:0;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(var(--c1,#FCF8D4),var(--c2,#FCF8D4))}
+.sol{position:absolute;left:0;top:0;width:var(--s);height:var(--s);--s:min(62vw,52svh);border-radius:50%;background:var(--csol,#E47C80);border:var(--linea) solid #fff;transform:translate3d(calc(var(--sx,.12)*(100vw - var(--s))),calc(var(--sy,.2)*(100svh - var(--horizonte)) ),0)}
+.tierra{position:fixed;z-index:5;inset:auto 0 0;height:var(--nav);background:var(--ciruela);pointer-events:none}
+.tierra img{position:absolute;max-width:none;width:62vw;left:0;bottom:calc(100% - 40vw)}
+.tierra img:last-child{left:auto;right:0;width:46vw;bottom:calc(100% - 34vw);transform:scaleX(-1);z-index:-1}
+.tierra::after{content:"";position:absolute;inset:0;background:var(--ciruela)}
+.tierra img{transition:translate .5s var(--suave)}
+[data-pantalla=tatuaje] .tierra img{translate:0 13vw}
+.menu{position:fixed;z-index:6;inset:auto 0 0;height:var(--nav);padding:0 max(4vw,env(safe-area-inset-left)) var(--abajo);display:flex;color:var(--crema)}
+.menu a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;font-size:17px}
+.menu a[aria-current] .icono{fill:var(--coral)}
+.menu a[aria-current] span{border-bottom:2px solid var(--coral)}
+.menu .icono{width:21px;height:21px}
+.nombre{padding:calc(26px + env(safe-area-inset-top,0px)) 5vw 0;color:var(--magenta)}
+.nombre .m-cariatide{width:100%}.nombre .m-tattoo{width:34%;margin:8px 0 0 auto;color:var(--ciruela)}
+.camino{padding:0 0 12vh}.camino:empty{min-height:300vh}
+.camino li{position:relative;width:var(--a);margin:var(--y,-3vw) 0 0 var(--x)}
+.camino a{display:block}
+.marco{display:block;overflow:hidden;border:var(--linea) solid #fff;background:var(--lila)}
+.marco img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;transition:transform .7s var(--suave)}
+/* El texto es otro recorte de papel, pisando la foto. */
+.papel{position:relative;z-index:1;display:block;width:fit-content;max-width:88%;margin:-26px 0 0 var(--p,-12px);padding:10px 16px 12px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid #fff;font:400 23px/1.14 Viaoda,serif;text-wrap:balance}
+@media (hover:hover){.camino a:hover img,.rejilla a:hover img{transform:scale(1.04)}}
+.ocaso{position:relative;height:100svh;overflow:hidden;color:var(--crema)}
+.ocaso .m-figura{position:absolute;right:5vw;bottom:calc(var(--nav) - 6px);height:calc(100svh - var(--nav) - 6vh);max-width:52vw;-webkit-mask-position:bottom;mask-position:bottom;color:var(--noche)}
+.ocaso p{position:absolute;left:6vw;top:16svh;width:42vw;display:grid;gap:18px;justify-items:start}
+.enlace{font:400 clamp(34px,10vw,72px)/1.02 Viaoda,serif;padding:6px 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.otras{display:inline-block;padding:11px 0;text-decoration:underline;text-underline-offset:4px}
+.titulo{font:400 clamp(38px,11vw,88px)/1 Viaoda,serif;color:var(--magenta);padding:calc(28px + env(safe-area-inset-top,0px)) 5vw 18px}
+.rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--linea);padding-block:var(--linea)}
+.rejilla li{box-shadow:0 0 0 var(--linea) #fff}
+.rejilla a{display:block;overflow:hidden;aspect-ratio:3/4}
+.rejilla img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--suave)}
+.rejilla a:focus-visible{outline-offset:-6px;outline-color:var(--crema)}
+.fin{padding:26px 6vw calc(var(--nav) + 30vw);text-align:center;color:var(--tinta)}
+/* Tatuaje */
+.hoja{padding:calc(12px + env(safe-area-inset-top,0px)) 0 calc(var(--nav) + 34vw)}
+.volver{position:fixed;z-index:4;left:12px;top:calc(12px + env(safe-area-inset-top,0px));width:50px;height:50px;border-radius:50%;background:var(--crema);color:var(--oscuro);display:grid;place-items:center;border:3px solid #fff}
+.fotos .tira{gap:10px;padding:0 6vw}
+.fotos li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;justify-items:center}
+.fotos li .marco{width:min(100%,calc(62svh*.75))}
+.lamina{position:relative;z-index:2;margin:-30px 6vw 0;padding:20px 22px 26px;background:var(--crema);color:var(--oscuro);border:var(--linea) solid #fff}
+.lamina h1{font:400 clamp(32px,9vw,40px)/1.06 Viaoda,serif;color:var(--magenta);text-wrap:balance}
+.lamina p{margin-top:12px}
+.lamina .mandos{margin:12px 0 -14px -14px}
+@media (min-width:760px){
+  :root{--nav:64px;--linea:6px}
+  body{font-size:20px}
+  .sol{--s:min(34vw,64svh)}
+  .tierra img{width:25vw;bottom:calc(100% - 15vw)}.tierra img:last-child{width:19vw;bottom:calc(100% - 13vw)}
+  .menu{justify-content:center;gap:26px}.menu a{flex:none;padding:0 18px;font-size:19px}
+  .nombre{padding:34px 4vw 0;display:flex;align-items:flex-end;justify-content:space-between}
+  .nombre .m-cariatide{width:62vw}.nombre .m-tattoo{width:17vw;margin:0 0 .9vw}
+  .camino{display:block;padding-bottom:10vh}
+  .camino li{width:var(--A);margin:var(--Y) 0 0 var(--X)}
+  .papel{font-size:clamp(26px,2.3vw,38px);margin-top:-44px;padding:14px 24px 18px;margin-left:var(--P,-2.4vw)}
+  .ocaso .m-figura{right:16vw;max-width:none}
+  .ocaso p{left:8vw;top:26svh;width:34vw}
+  .rejilla{grid-template-columns:repeat(5,1fr)}
+  .titulo{padding:44px 4vw 28px}
+  .fin{padding-bottom:calc(var(--nav) + 12vw)}
+  .hoja{display:grid;grid-template-columns:minmax(0,56vw) minmax(0,1fr);align-items:center;min-height:100svh;padding:24px 6vw calc(var(--nav) + 24px) 0}
+  .fotos .tira{padding:0;gap:6vw}
+  [data-pantalla=tatuaje] .tierra img{translate:0 0}
+  .fotos li .marco{width:min(82%,calc((100svh - var(--nav) - 60px)*.75))}
+  .lamina{margin:0 0 0 -9vw;padding:32px 38px 38px}
+  .lamina h1{font-size:clamp(44px,4.2vw,68px)}
+  .volver{left:24px;top:24px}
+}
+@media (min-width:760px) and (max-width:1050px){.camino li{width:calc(var(--a)*.72);margin:calc(var(--y)*.6) 0 0 calc(var(--x)*1.1)}.papel{margin-left:var(--p)}}
+@media (max-height:480px) and (orientation:landscape){.tierra img{width:24vw;bottom:calc(100% - 17vw)}.tierra img:last-child{width:18vw;bottom:calc(100% - 14vw)}.nombre .m-cariatide{width:44vw}}
