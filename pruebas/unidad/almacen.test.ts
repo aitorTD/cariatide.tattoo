@@ -13,7 +13,7 @@ import { pequena } from '../datos/muestras.ts';
  * Las mismas pruebas para los dos almacenes. Las de Vercel gastan cupo y solo se ejecutan a mano, con dos
  * espacios de prueba vacíos. Nunca con los de verdad: borran las fichas.
  */
-const { PRUEBAS_PUBLICO_TOKEN: publico, PRUEBAS_PRIVADO_TOKEN: privado } = process.env;
+const { PRUEBAS_PUBLICO_READ_WRITE_TOKEN: publico, PRUEBAS_PRIVADO_READ_WRITE_TOKEN: privado } = process.env;
 const carpeta = mkdtemp(join(tmpdir(), 'cariatide-'));
 afterAll(async () => rm(await carpeta, { recursive: true }));
 

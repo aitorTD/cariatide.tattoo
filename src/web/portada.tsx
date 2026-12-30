@@ -23,14 +23,16 @@ export function Portada({ fichas, oculta }: { fichas: readonly Ficha[]; oculta: 
   if (!primera) return null;
   const ultimos = resto.slice(0, SITIOS.length);
   const zonas = cuentaZonas(fichas);
-  // Las siete con más tatuajes, y cada una con una foto que no haya salido ya.
   const vistas = new Set([primera, ...ultimos]);
+  // La historia: un texto largo, mejor con varias fotos y mejor si no ha salido ya.
+  const conTexto = fichas.filter((f) => partes(f.descripcion).parrafos.join('').length > 40);
+  const historia = conTexto.find((f) => f.fotos.length > 1 && !vistas.has(f)) ?? conTexto.find((f) => !vistas.has(f)) ?? conTexto.find((f) => f !== primera) ?? conTexto[0];
+  if (historia) vistas.add(historia);
+  // Las siete con más tatuajes, y cada una con una foto que no haya salido ya.
   const columnas = zonas.length < 3 ? [] : [...zonas].sort((a, b) => b.n - a.n).slice(0, 7).map((z) => {
     const suyos = fichas.filter((f) => f.zona === z.id);
     return { ...z, ficha: suyos.find((f) => !vistas.has(f)) ?? suyos[0]! };
   }).sort((a, b) => zonas.findIndex((z) => z.id === a.id) - zonas.findIndex((z) => z.id === b.id));
-  const conTexto = fichas.filter((f) => partes(f.descripcion).parrafos.join('').length > 40);
-  const historia = conTexto.find((f) => f.fotos.length > 1 && f !== primera) ?? conTexto.find((f) => f !== primera) ?? conTexto[0];
   const nombres = new Map<string, Ficha>();
   for (const f of fichas) {
     const n = nombreDe(f.descripcion);

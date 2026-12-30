@@ -291,8 +291,8 @@ ocultar un tatuaje dejaría sus fotos accesibles.
 
 *   **Una sola usuaria.** No hay registro ni pantalla de "he olvidado la contraseña".
     Si la pierde, Aitor crea otra.
-*   **La contraseña** la genera Aitor: cuatro palabras al azar de una lista de 4.096,
-    unos 280 billones de combinaciones. Se guarda transformada con `scrypt`, que ya
+*   **La contraseña** la genera Aitor: cinco palabras al azar de una lista de 2.048,
+    unos 36.000 billones de combinaciones. Se puede escribir sin tildes ni mayúsculas. Se guarda transformada con `scrypt`, que ya
     viene con Node, con los valores que
     [recomienda OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
     OWASP prefiere Argon2id, pero exige una dependencia más y aquí la contraseña ya es
@@ -757,7 +757,7 @@ cerrada al público.
 | `src/almacen/tipos.ts`, `src/almacen/index.ts` | Crear | Contrato del almacén y elección según `ALMACEN` |
 | `src/almacen/blob.ts` | Crear | Implementación para Vercel. Único archivo que usa `@vercel/blob` |
 | `src/almacen/disco.ts`, `src/app/fotos-locales/[...ruta]/route.ts` | Crear | Implementación en `.datos/`, para trabajar y probar sin gasto. La ruta responde 404 si `ALMACEN` no es `disco` |
-| `src/tatuajes/esquema.ts` | Crear | Formato y límites |
+| `src/tatuajes/esquema.ts`, `src/tatuajes/limites.ts` | Crear | Formato y límites. Los límites van aparte para que el panel los use sin descargar `zod` |
 | `src/tatuajes/servicio.ts` | Crear | Crear y borrar. Lo usan las rutas de tatuajes y los programas de Aitor |
 | `src/tatuajes/lectura.ts` | Crear | Lista de fichas con caché, para las páginas |
 | `src/tatuajes/fotos.ts` | Crear | Comprobar, girar, quitar metadatos, calcular el color medio y crear los seis archivos |
@@ -774,7 +774,7 @@ cerrada al público.
 | `src/app/panel/(dentro)/layout.tsx`, `src/app/panel/(dentro)/page.tsx` | Crear | Exige sesión. Pantalla "Publicar" |
 | `src/panel/formulario-publicar.tsx`, `src/panel/publicado.tsx` | Crear | Formulario, estados de subida, "Ver" y "Deshacer" |
 | `src/panel/reducir-foto.ts` | Crear | Hasta 3000 px en JPEG 85. Si pasa de 4 MB, prueba con 75 y después con 2400 px y 75. Si el móvil no puede abrir la foto, muestra `formato_no_admitido` |
-| `scripts/crear-contrasena.ts`, `scripts/palabras.txt` | Crear | Lista de 4.096 palabras. Muestra la contraseña y su hash, sin guardarlos |
+| `scripts/crear-contrasena.ts`, `scripts/palabras.txt` | Crear | Lista española de BIP39, de 2.048 palabras. Muestra la contraseña, su hash y el secreto de las sesiones, sin guardarlos |
 | `docs/puesta-en-marcha.md` | Crear | Pasos en Vercel: proyecto, cuatro espacios (dos reales y dos de prueba), variables y límite de 5 intentos por minuto y dirección IP en `POST /api/sesion` |
 | `.github/workflows/comprobaciones.yml` | Crear | En cada subida al repositorio: `lint`, `tipos`, `pruebas`, `e2e` y `peso`, con el almacén en disco |
 
@@ -783,11 +783,12 @@ cerrada al público.
 | Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
 | `src/app/panel/(dentro)/tatuajes/page.tsx` | Crear | "Mis tatuajes", con la marca "Subido por el agente", los borrados sin terminar y el botón "Salir" |
+| `src/panel/panel.tsx` | Crear | Las pantallas del panel en una sola pieza: ir a "Mis tatuajes" y volver no pierde las fotos ni el texto sin publicar |
 | `src/panel/ficha-editar.tsx` | Crear | Corregir la descripción y borrar con confirmación |
-| `src/panel/volver-a-entrar.tsx` | Crear | Si la sesión caduca, pide la contraseña encima de la pantalla, sin perder las fotos ni el texto |
+| `src/panel/ventanas.tsx` | Crear | Si la sesión caduca, pide la contraseña encima de la pantalla, sin perder las fotos ni el texto |
 | `src/panel/formulario-publicar.tsx` | Modificar | Varias fotos, de una en una y con el avance a la vista. Reintentar con el mismo `id`, subiendo solo las que faltan |
 | `src/tatuajes/servicio.ts`, `src/app/api/tatuajes/route.ts`, `src/app/api/tatuajes/[id]/route.ts` | Modificar | `GET`, `PATCH` y límites del agente |
-| `src/app/panel/manifest.webmanifest/route.ts`, `public/panel/` | Crear | Manifiesto e iconos. `id`, `start_url` y `scope` son `/panel`, y `display`, `standalone` |
+| `src/app/panel/manifest.webmanifest/route.ts`, `public/panel/` | Crear | Manifiesto e iconos. `id` y `start_url` son `/panel`; `display`, `standalone`; y `scope`, `/`, para que "Ver en la web" se abra dentro del panel instalado, con su sesión y con vuelta al panel |
 | `src/app/panel/layout.tsx` | Modificar | Enlaza el manifiesto, también en la pantalla de entrar. La web pública no tiene manifiesto, para que no se instale por error |
 | `scripts/crear-clave-agente.ts` | Crear | Genera una clave de 32 bytes y su hash |
 | `docs/api-agente.md` | Crear | Cómo publicar, con ejemplos, errores y límites. Las fotos se convierten a JPEG de menos de 4 MB antes de enviarlas |
@@ -805,7 +806,7 @@ Los archivos aplican `docs/diseno/elegido.md`.
 | `src/web/mirador.tsx` | Crear | Lo que comparten las tres páginas: cielo, portada, sala, suelo y barra |
 | `src/web/cielo.tsx`, `src/web/portada.tsx`, `src/web/sala.tsx`, `src/web/iconos.tsx` | Crear | Cada parte, escrita en el servidor |
 | `src/web/foto.tsx` | Crear | Elige la copia según el ancho de la pantalla, reserva su espacio y carga las que no se ven al acercarse a ellas |
-| `src/web/textos.ts`, `src/web/zonas.ts` | Crear | Nombre, título y texto alternativo de cada tatuaje. Lista de zonas |
+| `src/tatuajes/textos.ts`, `src/tatuajes/zonas.ts` | Crear | Nombre, título y texto alternativo de cada tatuaje. Lista de zonas |
 | `src/app/lista/route.ts` | Crear | La lista completa para el móvil. Su dirección lleva una huella del contenido, así que se guarda en caché para siempre |
 | `src/motor/motor.tsx` | Crear | Arranca lo siguiente cuando la página ya se ve |
 | `src/motor/hora.ts` | Crear | El cielo: pinta la hora que se le pide |
@@ -823,6 +824,7 @@ directo. El código de `src/motor/` no usa React: mueve elementos que el servido
 | `scripts/cargar-antiguos.ts` | Crear | Lee la copia de datos que Instagram permite descargar. Muestra lo que va a subir, deja quitar lo que no sean tatuajes y lo sube con la fecha de cada publicación. Respeta las 220 fotos al mes y continúa donde lo dejó |
 | `scripts/revision-mensual.ts` | Crear | Descarga a `copias/` las fichas y los originales nuevos, quita de la copia los tatuajes borrados, enseña el espacio usado y propone borrar fotos sueltas de más de 24 horas, siempre con confirmación |
 | `scripts/restaurar.ts` | Crear | Vuelve a montar un almacén vacío a partir de `copias/` |
+| `scripts/copia.ts`, `scripts/instagram.ts` | Crear | Lo que usan los tres programas y prueba `copia.test.ts` |
 | `docs/puesta-en-marcha.md` | Modificar | Los apartados de la lista siguiente |
 | [`README.md`](../../README.md) | Modificar | Qué es el proyecto, cómo arrancarlo y enlaces a los documentos |
 
@@ -850,7 +852,7 @@ antiguos que haya dado tiempo a cargar.
 | `pruebas/unidad/fotos.test.ts` | Crear, 1 | Sin ubicación, derecha, con las medidas de la tabla, sin ampliar y con HEIC rechazado |
 | `pruebas/unidad/servicio.test.ts` | Crear, 1; ampliar, 2 | Mismo `id`, foto inexistente o de otro tatuaje, límites, dos cambios a la vez, y un borrado que falla y se repite |
 | `pruebas/unidad/acceso.test.ts` | Crear, 1; ampliar, 2 | Se rechazan la sesión caducada, alterada o con contraseña cambiada, el origen ajeno y la clave anulada. La sesión se renueva |
-| `pruebas/unidad/almacen.test.ts` | Crear, 1 | Las mismas pruebas para `disco.ts` y `blob.ts`. Las de `blob.ts` se ejecutan a mano antes de abrir, con `PRUEBAS_PUBLICO_TOKEN` y `PRUEBAS_PRIVADO_TOKEN`; nunca usan las claves reales |
+| `pruebas/unidad/almacen.test.ts` | Crear, 1 | Las mismas pruebas para `disco.ts` y `blob.ts`. Las de `blob.ts` se ejecutan a mano antes de abrir, con `PRUEBAS_PUBLICO_READ_WRITE_TOKEN` y `PRUEBAS_PRIVADO_READ_WRITE_TOKEN`; nunca usan las claves reales |
 | `pruebas/e2e/publicar.spec.ts` | Crear, 1; ampliar, 2 | Fase 1: publicar, "Ver" y "Deshacer". Fase 2: corte de conexión y sesión caducada sin perder nada |
 | `pruebas/e2e/borrar.spec.ts` | Crear, 1; ampliar, 2 | Recorrido 5. Desaparece de la web y el almacén no conserva ningún archivo |
 | `pruebas/e2e/cerrada.spec.ts` | Crear, 1 | Con la web cerrada, un visitante no ve ningún tatuaje |
