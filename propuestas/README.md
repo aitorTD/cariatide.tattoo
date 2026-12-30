@@ -1,9 +1,12 @@
 # Propuestas de diseño
 
-Seis propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
+Nueve propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
 
 | Carpeta | Propuesta | De qué rasgo de la marca parte |
 | :--- | :--- | :--- |
+| `jardin/` | El jardín | Las frondas del logotipo, convertidas en el acanto del capitel corintio, que sale del cesto que lleva la cariátide |
+| `teatro/` | El teatro | La silueta calada de la cariátide, como marioneta de cuero del teatro de sombras griego |
+| `correo/` | El correo | El arco del logotipo como viñeta de un sello, con marcos de greca, palmetas, olas y laurel |
 | `vasija/` | La vasija | La figura de la marca como dibujo de cerámica: una ánfora en 3D con palmetas, lengüetas y greca, y los tatuajes en los paneles |
 | `laberinto/` | El laberinto | La línea continua con la que está dibujada la cariátide, convertida en el hilo de Ariadna |
 | `mosaico/` | El mosaico | La escena del logotipo (cariátide, sol y fronda) hecha con teselas |
@@ -17,7 +20,7 @@ Seis propuestas para elegir la apariencia de la web, con portada, galería y pá
 python3 -m http.server 4600
 ```
 
-Las tipografías son GFS Neohellenic, Poiret One, Tenor Sans, Commissioner, Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
+Las tipografías son Amarante, Rosarivo, Macondo, Bellota Text, Sofia Sans Extra Condensed, Handlee, GFS Neohellenic, Poiret One, Tenor Sans, Commissioner, Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
 
 ## Paleta suavizada
 
@@ -35,4 +38,4 @@ Los colores de la lámina de marca resultaban estridentes en pantalla. Las propu
 
 Cada propuesta tiene una animación de entrada y otra ligada al gesto de pasar de un tatuaje a otro. Con «reducir movimiento» activado en el dispositivo, todo aparece ya en su sitio.
 
-La vasija y el mosaico se dibujan con WebGL2, y el laberinto, con un lienzo 2D, sin librerías. Si el dispositivo no llega a mover la imagen con fluidez, baja la resolución mientras se mueve y vuelve a dibujarla nítida al parar (`ritmo` en `comun/app.js`). Sin WebGL2, las dos primeras muestran las fotos como páginas normales.
+La vasija, el mosaico y el teatro se dibujan con WebGL2, y el laberinto, con un lienzo 2D, sin librerías. El jardín es SVG y el correo son imágenes que solo se mueven y giran. Si el dispositivo no llega a mover la imagen con fluidez, baja la resolución mientras se mueve y vuelve a dibujarla nítida al parar (`ritmo` en `comun/app.js`). Sin WebGL2, las tres primeras muestran las fotos como páginas normales.

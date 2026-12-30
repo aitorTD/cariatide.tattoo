@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#21101B">
+<title>El teatro · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/macondo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/teatro/teatro.css">
+</head>
+<body>
+<main>
+  <div data-vista="portada">
+    <canvas id="tela" aria-hidden="true"></canvas>
+    <ol class="tira" id="actos" aria-label="Tatuajes"></ol>
+    <div class="paso"><button type="button" data-ir-a="-1" aria-label="Tatuaje anterior"></button><button type="button" data-ir-a="1" aria-label="Tatuaje siguiente"></button></div>
+  </div>
+  <div data-vista="galeria" hidden>
+    <h1 class="titulo" data-foco tabindex="-1">Todos los tatuajes</h1>
+    <ol class="bastidores" id="bastidores"></ol>
+    <p class="fin"><a href="/">Ver las otras propuestas</a></p>
+  </div>
+  <div data-vista="tatuaje" hidden></div>
+</main>
+<nav class="tablas" aria-label="Principal">
+  <a href="#/" data-ir="portada">Teatro</a><a href="#/galeria" data-ir="galeria">Todos</a><a href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener">Instagram</a>
+</nav>
+<script type="module" src="/teatro/teatro.js"></script>
+</body>
+</html>
