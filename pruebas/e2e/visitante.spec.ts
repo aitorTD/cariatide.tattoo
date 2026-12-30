@@ -102,7 +102,8 @@ test('busca por palabra y por zona', async ({ page }) => {
 });
 
 test('en el ordenador, con teclado y ratón', async ({ browser }) => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }), fallos = vigila(page);
+  // Sin esto hereda el modo móvil, que en WebKit no tiene rueda.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, isMobile: false, hasTouch: false }), fallos = vigila(page);
   await page.goto('/tatuajes/ejemplo001', { waitUntil: 'networkidle' });
   await page.keyboard.press('ArrowRight');
   await expect(page).toHaveURL(/ejemplo002$/);
@@ -143,7 +144,10 @@ test('las direcciones, los títulos y lo que leen los buscadores', async ({ page
 test('sin JavaScript se puede ver todo', async ({ browser }) => {
   const c = await browser.newContext({ javaScriptEnabled: false }), page = await c.newPage();
   await page.goto('/');
-  await page.locator('#primera').click();
+  await expect(page.locator('#primera')).toBeVisible();
+  // Con force: sin JavaScript, Playwright no puede medir en WebKit si el enlace se ha quedado quieto, y espera para siempre.
+  await page.waitForTimeout(1500);
+  await page.locator('#primera').click({ force: true });
   await expect(page).toHaveURL(/\/tatuajes\/ejemplo001$/);
   await expect(page.locator('#escena img')).toBeVisible();
   await page.goto('/tatuajes');
