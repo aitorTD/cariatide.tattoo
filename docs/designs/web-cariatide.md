@@ -170,7 +170,8 @@ de aceptación son las pruebas propias (ver [Comprobaciones](#comprobaciones)).
 
 | Pregunta | Quién la resuelve | Qué bloquea |
 | :--- | :--- | :--- |
-| Capturas de Instagram: perfil, cuadrícula, historias destacadas y varias publicaciones con su texto, más algunas fotos de tatuajes | Aitor | El análisis de la marca |
+| Qué propuesta se elige, de las tres que hay en [`propuestas/`](../../propuestas/README.md) | Aitor | Toda la construcción |
+| Fotos reales de tatuajes, para sustituir las de ejemplo | Aitor | Comprobar el diseño elegido con trabajos suyos |
 | Si la cuenta enseña poco de ella, hay que preguntarle qué quiere transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan | Aitor y ella | Las propuestas |
 | Si su móvil es iPhone o Android | Aitor | Los pasos para instalar el panel |
 | Cuántos tatuajes antiguos hay y cuántas fotos suman | Aitor | La carga inicial: caben unas 500 fotos en total |
@@ -574,7 +575,7 @@ este documento, [`README.md`](../../README.md) y `.claude/settings.json`.
 | `docs/diseno/elegido.md` | Crear | Propuesta elegida, fecha y las palabras con las que Aitor la elige. Fija colores, tipografías, espacios, animaciones y composición de la portada, la galería, el tatuaje, el panel, el icono, la página de error, la galería vacía y la página de web cerrada |
 
 No se crea ningún archivo de las fases siguientes hasta que exista `elegido.md`. El
-repositorio debe pasar a privado antes de esta fase, porque estos archivos hablan de ella.
+repositorio es público por decisión de Aitor, así que estos archivos hablan de la marca y no de ella.
 
 ### Decisiones comunes
 
