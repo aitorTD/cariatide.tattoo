@@ -24,6 +24,7 @@ Cada tatuaje tiene de 1 a 10 fotos, casi todas verticales y hechas con el móvil
 
 ## Capabilities and Constraints
 - Tres tipos de página pública: portada, galería y tatuaje. Panel con dos pantallas: Publicar y Mis tatuajes.
+- Los tatuajes se buscan por palabra y por zona del cuerpo. La portada mide lo mismo haya los que haya.
 - Sin citas, precios, pagos, WhatsApp ni datos personales. Solo el nombre artístico y el enlace a Instagram.
 - No invita a contratar: enseña.
 - Debe parecer una aplicación nativa: sin pantallas en blanco, fotos que se deslizan, vuelta al mismo punto.
@@ -38,15 +39,17 @@ Identidad ya existente, entregada por el autor el 2026-12-30 (dos láminas):
 - **Letras**: romana modernista de trazo fino con remates curvos para el nombre; romana estrecha y contrastada para "TATTOO", entre dos filetes.
 - **Recursos**: estampado de curvas superpuestas y un degradado de ciruela a crema.
 - **El estilo de la web sale de esta marca, no de los tatuajes que hace.**
+- **Diseño elegido**: El mirador, el 2026-12-30. Colores, letras, animaciones y pantallas en `docs/diseno/elegido.md`.
 
 ## Evidence on Hand
 - Las dos láminas de identidad.
-- No hay todavía fotos de tatuajes ni textos suyos. En las propuestas se usan huecos marcados como ejemplo.
+- No hay todavía fotos de tatuajes ni textos suyos. En las propuestas y en las pruebas se usan fotos marcadas como ejemplo.
 - No inventar: precios, opiniones, premios, estilos ni biografía.
 
 ## Open Decisions
 - El significado del nombre y el tono de los textos.
-- Confirmar este resumen de la marca.
+- Confirmar el resumen de la marca, en `docs/diseno/marca.md`.
+- Cómo le va con la maqueta del panel, en `docs/diseno/maqueta.md`.
 
 ## Product Principles
 1. El tatuaje manda; la marca lo enmarca.

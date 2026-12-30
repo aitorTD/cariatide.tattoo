@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#D9BDC2">
+<meta name="apple-mobile-web-app-title" content="Cariatide">
+<title>Publicar · Prueba del panel de Cariatide Tattoo</title>
+<link rel="icon" href="/mirador/iconos/48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/mirador/iconos/180.png">
+<link rel="manifest" href="/mirador/panel/manifest.webmanifest">
+<link rel="preload" href="/comun/fuentes/viaoda-libre.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/comun/fuentes/ysabeau-office.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/mirador/mirador.css">
+<link rel="stylesheet" href="/mirador/panel/panel.css">
+<script type="module" src="/mirador/panel/panel.js"></script>
+</head>
+<body data-v="publicar">
+<div class="cielo" aria-hidden="true">
+  <div class="horas"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <i class="estrellas"></i>
+  <i class="sol"></i>
+  <div class="mar"><div class="horas"><i></i><i></i><i></i><i></i><i></i><i></i></div><i class="brillo"></i></div>
+  <i class="cabo"><i class="templo"></i></i>
+</div>
+<div class="hojas" aria-hidden="true"><div class="frondas"><img src="/comun/marca/fronda.svg" alt="" width="470" height="513"><img src="/comun/marca/fronda.svg" alt="" width="470" height="513"></div><div class="frondas de-noche"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"><img src="/comun/marca/fronda-noche.svg" alt="" width="470" height="513"></div></div>
+
+<main>
+  <section id="publicar">
+    <h1 tabindex="-1">Nuevo tatuaje</h1>
+    <p class="prueba">Prueba: las fotos no salen de aquí.</p>
+    <form novalidate>
+      <div class="cuadro">
+        <label class="marco hueco" id="hueco"><input class="oculto" id="elige" type="file" accept="image/*" multiple><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h13v13h-13zM3.5 15l4-4 3.2 3.2 2.3-2.3 3.5 3.5M20.5 8v13.5H7"/><circle cx="12.8" cy="9.2" r="1.2"/></svg><span>Elegir fotos</span></label>
+        <div id="fotos" hidden></div>
+        <p class="nota" id="ayuda" hidden>Toca otra foto para ponerla la primera.</p>
+        <p class="falta" id="falta-foto" role="alert"></p>
+      </div>
+      <div class="hoja campos">
+        <label for="texto">Descripción</label>
+        <textarea id="texto" rows="3" aria-describedby="pista falta-texto"></textarea>
+        <p class="nota" id="pista">La primera frase será el título.</p>
+        <p class="falta" id="falta-texto" role="alert"></p>
+        <div class="fila"><label for="zona">Zona del cuerpo</label><span class="elige"><select id="zona"></select><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div>
+      </div>
+      <div class="pie">
+        <p class="falta" id="falta-red" role="alert"></p>
+        <button type="submit" class="papel vino grande" id="publica"><i></i><span aria-live="polite">Publicar</span></button>
+      </div>
+    </form>
+  </section>
+
+  <section id="listo" hidden>
+    <div class="dicho"><h1 tabindex="-1">Publicado</h1><p class="prueba" id="tiempo"></p></div>
+    <div class="cuadro"><div class="marco" id="nueva"></div><p class="papel" id="nombre"></p></div>
+    <div class="pie">
+      <a class="papel vino grande" id="ver" href="/mirador/#/ver/0">Ver en la web</a>
+      <p class="dos"><button type="button" class="papel" id="deshacer">Deshacer</button><button type="button" class="papel" id="otro">Publicar otro</button></p>
+    </div>
+  </section>
+
+  <section id="mis" hidden>
+    <div class="cabeza"><h1 tabindex="-1">Mis tatuajes</h1><button type="button" class="enlace" id="salir">Salir</button></div>
+    <form id="busca" role="search"><label class="oculto" for="q">Buscar por palabra</label><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><input id="q" type="search" placeholder="Luna, rosa, pez..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
+    <p id="nada" role="status"></p>
+    <div class="cinta" id="pared"></div>
+  </section>
+
+  <section id="ficha" hidden>
+    <div class="cabeza"><button type="button" id="volver" aria-label="Volver a mis tatuajes"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 tabindex="-1"></h1></div>
+    <form novalidate>
+      <div class="cuadro"><div class="marco" id="suya"></div><p class="nota" id="origen"></p></div>
+      <div class="hoja campos">
+        <label for="texto2">Descripción</label>
+        <textarea id="texto2" rows="4" aria-describedby="falta-texto2"></textarea>
+        <p class="falta" id="falta-texto2" role="alert"></p>
+        <div class="fila"><label for="zona2">Zona del cuerpo</label><span class="elige"><select id="zona2"></select><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span></div>
+      </div>
+      <div class="pie"><button type="submit" class="papel vino grande" id="guarda">Guardar</button><p class="dos"><button type="button" class="papel" id="borrar">Borrar</button><a class="papel" id="ver2" href="/mirador/">Ver en la web</a></p></div>
+    </form>
+  </section>
+
+  <section id="entrar" hidden>
+    <div class="nombre"><i class="mascara m-cariatide"></i><i class="mascara m-tattoo"></i></div>
+    <h1 class="oculto" tabindex="-1">Entrar en el panel</h1>
+    <form class="hoja campos" novalidate>
+      <label for="usuario">Usuario</label><input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label for="clave">Contraseña</label><span class="clave"><input id="clave" type="password" autocomplete="current-password"><button type="button" id="muestra" aria-pressed="false">Mostrar</button></span>
+      <p class="falta" id="falta-clave" role="alert"></p>
+      <button type="submit" class="papel vino grande">Entrar</button>
+      <p class="nota">Es una prueba: vale cualquier usuario y contraseña.</p>
+    </form>
+  </section>
+</main>
+
+<div class="tierra" aria-hidden="true"><i class="greca"></i></div>
+<nav id="barra" aria-label="Panel">
+  <a href="#/"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11a7 7 0 0 1 14 0v9z"/><path class="mas" d="M12 10v7M8.5 13.5h7"/></svg><span>Publicar</span></a>
+  <a href="#/mis"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg><span>Mis tatuajes</span></a>
+  <a href="/mirador/"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Ver la web</span></a>
+</nav>
+<p id="aviso" role="status"></p>
+<dialog id="pregunta"><h2></h2><p></p><div><button type="button" class="papel vino" value="si"></button><button type="button" class="papel" value="no"></button></div></dialog>
+<noscript><p class="sin">El panel necesita JavaScript para funcionar.</p></noscript>
+</body>
+</html>

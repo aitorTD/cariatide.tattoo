@@ -3,11 +3,13 @@ import { tatuajes, zonas } from '/comun/zonas.js';
 import { cinta, reparte } from '/comun/cinta.js';
 import { hora, ahora, mideCielo, sombra } from './hora.js';
 
+// Los tatuajes publicados en la prueba del panel, si los hay. Solo existen en este navegador.
+try { if (localStorage.getItem('mirador-prueba')) await (await import('./mios.js')).suma(tatuajes, zonas); } catch { /* sin almacén, solo salen los de ejemplo */ }
+
 const raiz = document.documentElement, cuerpo = document.body, inicio = $('#inicio'), sala = $('#sala'), escena = $('#escena'), dice = $('#dice'), hoja = $('#hoja'), otras = $('#otras'), caja = $('#cinta'), q = $('#q'), elige = $('#zona');
 const ancha = matchMedia('(min-aspect-ratio:5/4)'), raton = matchMedia('(pointer:fine)');
 const limpio = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const zona = (id) => zonas.find((z) => z.id === id);
-const EN = { hombro: 'el hombro', espalda: 'la espalda', brazo: 'el brazo', antebrazo: 'el antebrazo', muslo: 'el muslo', gemelo: 'el gemelo', tobillo: 'el tobillo' };
 
 /* ---------- Dirección de cada pantalla ---------- */
 const leer = (h = location.hash) => {
@@ -25,9 +27,11 @@ const filtra = (z, busca) => { const k = limpio(busca).split(/\s+/).filter(Boole
 let E = { v: '', id: null, z: '', q: '' }, L = tatuajes, i = 0;
 
 /* ---------- Fotos ---------- */
-const src = (f, g) => `/comun/piel/${g ? 'g' : 'p'}/${f}.webp`, tono = (t) => `--tono:rgb(${t.tono})`;
-const img = (t, sizes, pronto, f = t.fotos[0]) => `<img src="${src(f, 1)}" srcset="${src(f)} 480w, ${src(f, 1)} 900w" sizes="${sizes}" width="900" height="1200" alt="${t.nombre}. Foto de ejemplo." draggable="false" decoding="async" ${pronto ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-const EJ = '<span class="ej">Foto de ejemplo</span>', marco = (t, sizes, f) => `<span class="marco" style="${tono(t)}">${img(t, sizes, 0, f)}${EJ}</span>`;
+const src = (f, g) => f.startsWith('blob:') ? f : `/comun/piel/${g ? 'g' : 'p'}/${f}.webp`, tono = (t) => `--tono:rgb(${t.tono})`;
+const img = (t, sizes, pronto, f = t.fotos[0]) => `<img src="${src(f, 1)}" srcset="${src(f)} 480w, ${src(f, 1)} 900w" sizes="${sizes}" width="900" height="1200" alt="${t.nombre}${t.mio ? '' : '. Foto de ejemplo.'}" draggable="false" decoding="async" ${pronto ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+const EJ = (t) => t.mio ? '' : '<span class="ej">Foto de ejemplo</span>', marco = (t, sizes, f) => `<span class="marco" style="${tono(t)}">${img(t, sizes, 0, f)}${EJ(t)}</span>`;
+/** La primera frase es el título. Si es demasiado larga, todo se lee como texto. */
+const lee = (t) => { const { uno, resto } = partes(t); return uno.length > 90 || uno.includes('\n') ? { uno: '', resto: t.texto.split(/\n+/).filter(Boolean).map((p) => `<p>${p}</p>`).join('') } : { uno: uno.replace(/\.$/, ''), resto }; };
 
 /* ---------- Portada: mide lo mismo con 14 tatuajes que con 2000 ---------- */
 // Sitio de cada foto en el camino: ancho, margen y salto, en vertical y en apaisado (mayúsculas).
@@ -37,13 +41,13 @@ const sitios = [
   '--a:72vw;--x:0vw;--y:12vw;--p:32vw;--A:26vw;--X:35.5vw;--Y:-11vw;--P:15vw',
 ];
 {
-  const uno = tatuajes.find((t) => t.fotos[0] === '17') || tatuajes[0], p = $('#primera'); p.href = $('.primera .papel').href = ruta({ v: 'cerca', id: uno.id }); p.dataset.id = uno.id;
-  if (uno.fotos[0] !== '17') { const m = $('img', p); m.src = src(uno.fotos[0], 1); m.srcset = `${src(uno.fotos[0])} 480w, ${src(uno.fotos[0], 1)} 900w`; m.alt = `${uno.nombre}. Foto de ejemplo.`; }
+  const uno = tatuajes.find((t) => t.mio) || tatuajes.find((t) => t.fotos[0] === '17') || tatuajes[0], p = $('#primera'); p.href = $('.primera .papel').href = ruta({ v: 'cerca', id: uno.id }); p.dataset.id = uno.id;
+  if (uno.fotos[0] !== '17') { const m = $('img', p); m.src = src(uno.fotos[0], 1); m.srcset = `${src(uno.fotos[0])} 480w, ${src(uno.fotos[0], 1)} 900w`; m.alt = `${uno.nombre}${uno.mio ? '' : '. Foto de ejemplo.'}`; if (uno.mio) $('.ej', p).remove(); }
   $('#camino').innerHTML = tatuajes.filter((t) => t !== uno).slice(0, 5).map((t, k) => `<li style="${sitios[k]}"><a href="${ruta({ v: 'cerca', id: t.id })}" data-id="${t.id}">${marco(t, '(min-aspect-ratio:5/4) 34vw, 78vw')}<span class="papel">${t.nombre}</span></a></li>`).join('') + `<li class="fin-c"><a class="papel vino" href="#/todos">Ver los ${tatuajes.length}</a></li>`;
-  const usadas = new Set(); $('#columnas').innerHTML = zonas.map((z) => { const T = tatuajes.filter((t) => t.zona === z.id), t = T.find((x) => !usadas.has(x.dibujo)) || T[0]; usadas.add(t.dibujo); return `<li><a href="${ruta({ v: 'cerca', z: z.id, id: t.id })}" data-id="${t.id}"><span class="marco" style="${tono(t)}">${img(t, '(min-aspect-ratio:5/4) 38vh, 240px')}</span><b>${z.nombre}</b><small>${z.n}</small></a></li>`; }).join('');
+  const usadas = new Set(); $('#columnas').innerHTML = [...zonas].sort((a, b) => b.n - a.n).slice(0, 7).sort((a, b) => zonas.indexOf(a) - zonas.indexOf(b)).map((z) => { const T = tatuajes.filter((t) => t.zona === z.id), t = T.find((x) => !usadas.has(x.dibujo)) || T[0]; usadas.add(t.dibujo); return `<li><a href="${ruta({ v: 'cerca', z: z.id, id: t.id })}" data-id="${t.id}"><span class="marco" style="${tono(t)}">${img(t, '(min-aspect-ratio:5/4) 38vh, 240px')}</span><b>${z.nombre}</b><small>${z.n}</small></a></li>`; }).join('');
   arrastrar($('#porche'));
-  const h = tatuajes.find((t) => t.fotos.length > 1 && t.texto.includes('\n') && t !== uno) || tatuajes.find((t) => t.texto.includes('\n')) || tatuajes[0], { uno: a, resto } = partes(h), d = ruta({ v: 'cerca', id: h.id });
-  $('#historia').innerHTML = `<div class="fotos">${h.fotos.slice(0, 2).map((f, k) => `<a href="${d}" ${k ? 'tabindex="-1" aria-hidden="true"' : `data-id="${h.id}"`}>${marco(h, k ? '30vw' : '(min-aspect-ratio:5/4) 36vw, 62vw', f)}</a>`).join('')}</div><div class="hoja"><i class="greca" aria-hidden="true"></i><h2>${a.replace(/\.$/, '')}</h2>${resto}<p><a class="enlace" href="${d}" data-de="historia">Ver este tatuaje</a></p></div>`;
+  const h = tatuajes.find((t) => t.fotos.length > 1 && t.texto.includes('\n') && t !== uno) || tatuajes.find((t) => t.texto.includes('\n')) || tatuajes[0], { uno: a, resto } = lee(h), d = ruta({ v: 'cerca', id: h.id });
+  $('#historia').innerHTML = `<div class="fotos">${h.fotos.slice(0, 2).map((f, k) => `<a href="${d}" ${k ? 'tabindex="-1" aria-hidden="true"' : `data-id="${h.id}"`}>${marco(h, k ? '30vw' : '(min-aspect-ratio:5/4) 36vw, 62vw', f)}</a>`).join('')}</div><div class="hoja"><i class="greca" aria-hidden="true"></i><h2>${a || h.nombre}</h2>${resto}<p><a class="enlace" href="${d}" data-de="historia">Ver este tatuaje</a></p></div>`;
   if (h.fotos.length > 1) $$('#historia .ej')[1]?.remove();
   // Los dibujos que más se repiten; el resto se encuentra escribiendo.
   const cuenta = new Map(); for (const t of tatuajes) cuenta.set(t.nombre, (cuenta.get(t.nombre) || 0) + 1);
@@ -87,15 +91,15 @@ function mide() {
   wf = Math.floor(A ? Math.min(W * .5, (H - 2 * m - 2 * b) * .75 + 2 * b) : Math.min(W - (innerWidth < 700 ? 32 : 90), (H - 8 - 2 * b) * .75 + 2 * b));
   sala.style.setProperty('--wf', `${wf}px`); sala.style.setProperty('--he', `${Math.round((wf - 2 * b) / .75 + 2 * b + 6)}px`); sala.style.setProperty('--ancho', `${Math.round(wf + 14 + Math.max(16, (W - wf) * .1))}px`);
 }
-const lamina = (k) => `<button type="button" class="pieza" data-id="${L[k].id}" aria-label="Ver ${L[k].nombre} a pantalla completa"${k === i ? '' : ' tabindex="-1"'}><span class="marco" style="${tono(L[k])}">${img(L[k], `${wf}px`, k === i)}${EJ}</span></button>`;
+const lamina = (k) => `<button type="button" class="pieza" data-id="${L[k].id}" aria-label="Ver ${L[k].nombre} a pantalla completa"${k === i ? '' : ' tabindex="-1"'}><span class="marco" style="${tono(L[k])}">${img(L[k], `${wf}px`, k === i)}${EJ(L[k])}</span></button>`;
 function llena() {
   for (let k = Math.max(0, i - 1); k <= Math.min(L.length - 1, i + 1); k++) if (!llenas.has(k)) { laminas()[k].innerHTML = lamina(k); llenas.add(k); }
   for (const k of llenas) if (Math.abs(k - i) > 3) { laminas()[k].textContent = ''; llenas.delete(k); } else { const b = laminas()[k].firstChild; if (b) b.tabIndex = k === i ? 0 : -1; }
 }
 const cuentaDe = () => `${i + 1} de ${L.length}`, flecha = (d, n, x) => `<button type="button" data-paso="${d}" aria-label="${n}"${x ? ' disabled' : ''}><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="${d < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>`;
 function pintaDice(anima) {
-  const t = L[i], { uno, resto } = partes(t), z = zona(t.zona), foco = document.activeElement?.dataset?.paso;
-  hoja.innerHTML = `<div class="titulo"><h2>${uno.replace(/\.$/, '')}</h2><span class="cuenta" aria-hidden="true">${cuentaDe()}</span></div>${resto ? `<div class="texto">${resto}</div>` : ''}${E.z !== t.zona && z.n > 1 ? `<a class="enlace" href="${ruta({ v: 'cerca', z: t.zona, id: t.id })}">Ver más en ${EN[t.zona]}</a>` : ''}<div class="pasa" role="group" aria-label="Pasar">${flecha(-1, 'Tatuaje anterior', i === 0)}<output>${cuentaDe()}</output>${flecha(1, 'Tatuaje siguiente', i === L.length - 1)}</div>`;
+  const t = L[i], { uno, resto } = lee(t), z = zona(t.zona), foco = document.activeElement?.dataset?.paso;
+  hoja.innerHTML = `<div class="titulo"><h2${uno ? '' : ' class="oculto"'}>${uno || t.nombre}</h2><span class="cuenta" aria-hidden="true">${cuentaDe()}</span></div>${resto ? `<div class="texto">${resto}</div>` : ''}${z && E.z !== t.zona && z.n > 1 ? `<a class="enlace" href="${ruta({ v: 'cerca', z: t.zona, id: t.id })}">Ver más en ${z.en}</a>` : ''}<div class="pasa" role="group" aria-label="Pasar">${flecha(-1, 'Tatuaje anterior', i === 0)}<output>${cuentaDe()}</output>${flecha(1, 'Tatuaje siguiente', i === L.length - 1)}</div>`;
   otras.innerHTML = t.fotos.length > 1 ? t.fotos.map((f, k) => `<button type="button" data-f="${f}" aria-label="Foto ${k + 1} de ${t.fotos.length}"${k ? '' : ' aria-current="true"'}><img src="${src(f)}" alt="" width="480" height="640"></button>`).join('') : '';
   if (foco) ($(`[data-paso="${foco}"]:not(:disabled)`, hoja) || $('[data-paso]:not(:disabled)', hoja))?.focus({ preventScroll: true });
   // El papel se despliega. Si se pasa muy deprisa, solo cambia.

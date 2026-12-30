@@ -2,6 +2,8 @@
 
 Trece propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
 
+**La elegida es El mirador** (2026-12-30). El detalle está en [`docs/diseno/elegido.md`](../docs/diseno/elegido.md). En `mirador/panel/` está la maqueta del panel para subir tatuajes, y en `mirador/iconos/`, el icono.
+
 | Carpeta | Propuesta | De qué rasgo de la marca parte |
 | :--- | :--- | :--- |
 | `mirador/` | El mirador | Mezcla de dos: el mar, el templo y los papeles recortados de El atardecer, con la forma de ver las fotos de La sala |

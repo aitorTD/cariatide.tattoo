@@ -44,6 +44,11 @@ después por su aspecto.
 
 ## Condición previa: elegir el diseño
 
+**Resuelta el 2026-12-30: Aitor eligió El mirador.** El diseño está en
+[`docs/diseno/elegido.md`](../diseno/elegido.md). Queda pendiente que ella pruebe la
+[maqueta del panel](../diseno/maqueta.md); si algo la frena, se cambia también en el
+panel definitivo.
+
 **No se construye nada hasta que Aitor elija un diseño de forma expresa.** Esto
 incluye la web pública, el panel, la API y la puesta en marcha en Vercel. La única
 excepción es la maqueta del paso 3, que no guarda nada y se tira después.
@@ -170,9 +175,9 @@ de aceptación son las pruebas propias (ver [Comprobaciones](#comprobaciones)).
 
 | Pregunta | Quién la resuelve | Qué bloquea |
 | :--- | :--- | :--- |
-| Qué propuesta se elige, de las tres que hay en [`propuestas/`](../../propuestas/README.md) | Aitor | Toda la construcción |
 | Fotos reales de tatuajes, para sustituir las de ejemplo | Aitor | Comprobar el diseño elegido con trabajos suyos |
-| Si la cuenta enseña poco de ella, hay que preguntarle qué quiere transmitir, por qué eligió ese nombre y qué cuentas o webs le gustan | Aitor y ella | Las propuestas |
+| Si el [resumen de la marca](../diseno/marca.md) es correcto y por qué eligió ese nombre | Ella | Los textos de la portada |
+| Cómo le va con la [maqueta del panel](../diseno/maqueta.md) | Aitor y ella | Dar por bueno el panel |
 | Si su móvil es iPhone o Android | Aitor | Los pasos para instalar el panel |
 | Cuántos tatuajes antiguos hay y cuántas fotos suman | Aitor | La carga inicial: caben unas 500 fotos en total |
 
@@ -249,6 +254,12 @@ Tiene tres tipos de página: portada, galería y tatuaje.
 *   **Direcciones.** Cada tatuaje está en `/tatuajes/<codigo>`, un código corto al azar
     que no cambia nunca. No lleva palabras de la descripción, para que un nombre
     escrito por error no quede fijado en la dirección.
+*   **Encontrar un tatuaje.** Se filtra por zona del cuerpo o se busca una palabra de la
+    descripción. Lo hace el móvil con la lista completa, que se descarga una vez, sin
+    gastar lecturas del almacén.
+*   **Pasar de una pantalla a otra.** Portada, galería y tatuaje llegan ya escritas desde
+    el servidor. A partir de ahí la web cambia de pantalla sin pedir otra página, para que
+    el cielo y las fotos no se corten.
 *   **Buscadores.** El título de cada página son las primeras palabras de la
     descripción, y su imagen, la primera foto. Hay un `sitemap.xml`. El panel y la API
     quedan fuera de los buscadores.
@@ -261,9 +272,10 @@ Tiene tres tipos de página: portada, galería y tatuaje.
 
 Tras entrar, tiene dos pantallas:
 
-1.  **Publicar.** Es la que se abre siempre. Fotos, descripción y botón.
+1.  **Publicar.** Es la que se abre siempre. Fotos, descripción, zona del cuerpo y botón.
+    La zona se puede dejar sin elegir.
 2.  **Mis tatuajes.** Lista con miniaturas. Al tocar uno se puede corregir la
-    descripción o borrarlo, con una confirmación.
+    descripción y la zona, o borrarlo, con una confirmación.
 
 "Deshacer" borra lo recién publicado y devuelve el formulario con las fotos y la
 descripción puestas. No hay una opción de ocultar: así ella no tiene que saber que
@@ -296,7 +308,7 @@ ocultar un tatuaje dejaría sus fotos accesibles.
 | `POST /api/fotos` | Ella, agente | Sube una foto y devuelve su nombre y sus medidas |
 | `POST /api/tatuajes` | Ella, agente | Crea un tatuaje con la descripción y los nombres de sus fotos |
 | `GET /api/tatuajes` | Ella | Lista todos |
-| `PATCH /api/tatuajes/{id}` | Ella | Corrige la descripción |
+| `PATCH /api/tatuajes/{id}` | Ella | Corrige la descripción y la zona |
 | `DELETE /api/tatuajes/{id}` | Ella | Borra la ficha y las fotos |
 | `POST /api/sesion`, `DELETE /api/sesion` | Ella | Entrar y salir |
 
@@ -312,8 +324,8 @@ ocultar un tatuaje dejaría sus fotos accesibles.
     metadatos (EXIF), entre ellos la ubicación. Vercel rechaza los envíos de más de
     [4,5 MB](https://vercel.com/docs/functions/limitations).
 2.  Cada foto se envía por separado. La API comprueba que es una imagen, vuelve a
-    quitar los metadatos y guarda cinco archivos: el original reducido, en el espacio
-    privado, y cuatro copias para la web, en el público.
+    quitar los metadatos y guarda seis archivos: el original reducido, en el espacio
+    privado, y cinco copias para la web, en el público.
 3.  Con todas las fotos guardadas, se envía la descripción. El tatuaje no existe hasta
     este paso, así que nunca aparece a medias.
 4.  La API marca las páginas como caducadas y responde con la dirección del tatuaje.
@@ -345,11 +357,13 @@ Cada ficha contiene:
   "id": "identificador único creado por quien publica",
   "codigo": "k3v9x2m7qd",
   "descripcion": "texto que escribe ella o el agente",
+  "zona": "hombro",
   "fotos": [
     {
-      "nombre": "8f3k…-2400x3000",
+      "nombre": "8f3k…-2400x3000-d4a198",
       "ancho": 2400,
-      "alto": 3000
+      "alto": 3000,
+      "tono": "d4a198"
     }
   ],
   "origen": "panel | agente | carga",
@@ -359,6 +373,7 @@ Cada ficha contiene:
 }
 ```
 
+`zona` puede estar vacía. `tono` es el color medio de la foto y pinta su hueco mientras llega.
 `fecha` y `subido` coinciden, salvo en los tatuajes antiguos, que llevan la fecha de su
 publicación en Instagram.
 
@@ -372,15 +387,15 @@ durante 30 días.**
 
 | Acción | Escrituras | Lecturas |
 | :--- | ---: | ---: |
-| Subir una foto | 5 | 1 |
+| Subir una foto | 6 | 1 |
 | Crear un tatuaje | 2 | 2, más 1 por foto |
 | Corregir | 2 | 2 |
 | Borrar | hasta 4 | 3 |
 | Visitar una página ya generada, o una dirección inventada | 0 | 0 |
 | Descargar una foto que no está en la caché de Vercel | 0 | 1 |
 
-*   **Tope de escrituras.** La API rechaza fotos nuevas al llegar a 250 en un mes. Aun
-    con un tatuaje por foto son 1.750 escrituras, y quedan 250 para lo demás.
+*   **Tope de escrituras.** La API rechaza fotos nuevas al llegar a 220 en un mes. Aun
+    con un tatuaje por foto son 1.760 escrituras, y quedan 240 para lo demás.
 *   **Espacio.** Se estiman 2 MB por foto con sus copias, sin medir todavía: caben unas
     500 fotos. El programa mensual avisa al llegar a 800 MB.
 *   **Descargas.** Las miniaturas se descargan según se acercan a la pantalla, no todas
@@ -513,6 +528,13 @@ Servicios como Squarespace o WordPress.com, con plantillas y panel incluidos.
     de lecturas se agotaría al subir unos 70 tatuajes en un mes.
 *   **Motivo del descarte**: puede provocar el corte de 30 días.
 
+### Fotos: sin miniatura propia
+
+*   **A favor**: una escritura menos por foto y un tope mensual de 250 en vez de 220.
+*   **En contra**: la tira de miniaturas y la pared enseñan hasta cuarenta a la vez. Con la
+    copia de 480 px pesan unas cinco veces más.
+*   **Motivo del descarte**: la velocidad pesa más que 30 fotos al mes que no se van a usar.
+
 ### Fotos: el servicio de imágenes de Next.js
 
 *   **A favor**: solo habría que guardar un archivo por foto.
@@ -587,11 +609,14 @@ repositorio es público por decisión de Aitor, así que estos archivos hablan d
 *   **Dependencias de desarrollo**: `typescript`, `@types/node`, `@types/react`,
     `@types/react-dom`, `eslint`, `eslint-config-next`, `vitest`, `@playwright/test` y
     `@lhci/cli`.
-*   **Estilos**: CSS Modules, con las variables comunes en `src/estilos/base.css`.
+*   **Estilos**: tres hojas en `src/estilos/`: `base.css` (colores, letras y piezas comunes),
+    `mirador.css` (la web) y `panel.css`. Sin CSS Modules, porque el código que mueve el cielo y
+    las fotos busca los elementos por su nombre.
 *   **Idioma**: los nombres que elige el proyecto van en español. Los que imponen las
     herramientas se conservan.
 *   **Orden**: portada y galería ordenan por `fecha`, primero lo más reciente. La portada
-    muestra 12 tatuajes, salvo que el diseño elegido diga otra cosa. No hay filtros.
+    muestra los seis últimos. Se filtra por zona y se busca por el principio de cada palabra, sin
+    distinguir tildes ni mayúsculas.
 *   **Programas**: los `.ts` de `scripts/` se ejecutan con `node`, sin compilar. Por eso
     las importaciones que comparten con la web llevan la extensión `.ts`.
 
@@ -614,10 +639,10 @@ Configuración, siempre fuera del repositorio:
 #### Almacén
 
 ```text
-guardarFoto(nombre, archivos)    -> guarda los cinco archivos
+guardarFoto(nombre, archivos)    -> guarda los seis archivos
 existeFoto(nombre)               -> sí o no
 leerOriginal(nombre)             -> contenido de original.jpg
-borrarFoto(nombre)               -> borra los cinco; no falla si ya no están
+borrarFoto(nombre)               -> borra los seis; no falla si ya no están
 urlFoto(nombre, copia)           -> PUBLICO_URL + ruta, sin consultar nada
 listarFotos()                    -> nombre y fecha de cada una; solo para scripts
 leerFichas()                     -> todas las fichas, sin caché
@@ -628,13 +653,13 @@ espacioUsado()                   -> bytes; solo para scripts
 *   `cambiarFichas` escribe con `ifMatch`. Si otro cambio se ha adelantado, vuelve a leer y
     aplica el cambio otra vez, hasta tres intentos.
 *   Las fichas se leen con `useCache: false`.
-*   El nombre de una foto son 32 caracteres al azar y sus medidas, por ejemplo
-    `8f3k…-2400x3000`. Así las medidas no se pueden falsear sin que la foto deje de existir.
+*   El nombre de una foto son 32 caracteres al azar, sus medidas y su color medio, por ejemplo
+    `8f3k…-2400x3000-d4a198`. Así no se pueden falsear sin que la foto deje de existir.
 
 | Archivo | Espacio | Medidas y calidad |
 | :--- | :--- | :--- |
 | `original.jpg` | Privado | Hasta 3000 px de lado, JPEG 85 |
-| `400.webp`, `800.webp`, `1600.webp` | Público | Ese **ancho**, sin ampliar fotos más pequeñas, WebP 80 |
+| `200.webp`, `480.webp`, `960.webp`, `1600.webp` | Público | Ese **ancho**, sin ampliar fotos más pequeñas, WebP 80. La de 200, WebP 70 |
 | `compartir.jpg` | Público | Hasta 1200 px de lado, sin recortar, JPEG 80 |
 
 #### API
@@ -643,10 +668,10 @@ Todas las respuestas son JSON. Las fechas usan ISO 8601 en UTC.
 
 | Operación | Envía | Recibe |
 | :--- | :--- | :--- |
-| `POST /api/fotos` | La foto en el cuerpo, con su `Content-Type` | 201 `{ "nombre": "8f3k…-2400x3000", "ancho": 2400, "alto": 3000 }` |
-| `POST /api/tatuajes` | `{ "id": "…", "descripcion": "…", "fotos": ["8f3k…-2400x3000"] }` | 201 si es nuevo, 200 si el `id` ya existía: `{ "tatuaje": { … }, "url": "https://…" }` |
+| `POST /api/fotos` | La foto en el cuerpo, con su `Content-Type` | 201 `{ "nombre": "8f3k…-2400x3000-d4a198", "ancho": 2400, "alto": 3000, "tono": "d4a198" }` |
+| `POST /api/tatuajes` | `{ "id": "…", "descripcion": "…", "zona": "hombro", "fotos": ["8f3k…-2400x3000-d4a198"] }`. `zona` se puede omitir | 201 si es nuevo, 200 si el `id` ya existía: `{ "tatuaje": { … }, "url": "https://…" }` |
 | `GET /api/tatuajes` | Nada | 200 `{ "tatuajes": [ … ] }` |
-| `PATCH /api/tatuajes/{id}` | `{ "descripcion": "…" }` | 200 `{ "tatuaje": { … }, "url": "https://…" }` |
+| `PATCH /api/tatuajes/{id}` | `{ "descripcion": "…", "zona": "hombro" }`, los dos o uno | 200 `{ "tatuaje": { … }, "url": "https://…" }` |
 | `DELETE /api/tatuajes/{id}` | Nada | 204. Si faltan fotos por borrar, 500 `borrado_incompleto` |
 | `POST /api/sesion` | `{ "usuario": "…", "contrasena": "…" }` | 204 y la cookie |
 | `DELETE /api/sesion` | Nada | 204 y borra la cookie |
@@ -677,13 +702,16 @@ muestra como `foto_demasiado_grande`.
 
 #### Reglas
 
-*   **Límites**: descripción de 1 a 2.000 caracteres, de 1 a 10 fotos, 4 MB por foto, 250
+*   **Límites**: descripción de 1 a 2.000 caracteres, de 1 a 10 fotos, 4 MB por foto, 220
     fotos al mes y 10 tatuajes del agente en 24 horas. Los dos últimos se calculan con las
     fichas, al subir cada foto y al crear.
 *   **`id`**: UUID versión 4.
+*   **`zona`**: `cuello`, `hombro`, `pecho`, `espalda`, `costado`, `brazo`, `antebrazo`, `mano`,
+    `cadera`, `muslo`, `gemelo`, `tobillo`, `pie` o vacía.
 *   **`codigo`**: 10 letras o números al azar. Se repite el sorteo si ya existe.
-*   **Título de la página**: los primeros 60 caracteres de la descripción, cortados en un
-    espacio. **Descripción para buscadores**: los primeros 160. **Texto alternativo de cada
+*   **Nombre del tatuaje**: la primera frase de la descripción, si no pasa de 90 caracteres. Se lee
+    en grande; el resto, como texto. **Título de la página**: los primeros 60 caracteres de ese
+    nombre o de la descripción, cortados en un espacio. **Descripción para buscadores**: los primeros 160. **Texto alternativo de cada
     foto**: los primeros 120 y "foto 2 de 3". Los tres se calculan al generar la página, así
     que cambian al corregir.
 *   **Fotos admitidas**: JPEG, PNG, WebP y AVIF. `sharp` no abre HEIC, el formato de los
@@ -732,12 +760,12 @@ cerrada al público.
 | `src/tatuajes/esquema.ts` | Crear | Formato y límites |
 | `src/tatuajes/servicio.ts` | Crear | Crear y borrar. Lo usan las rutas de tatuajes y los programas de Aitor |
 | `src/tatuajes/lectura.ts` | Crear | Lista de fichas con caché, para las páginas |
-| `src/tatuajes/fotos.ts` | Crear | Comprobar, girar, quitar metadatos y crear los cinco archivos |
+| `src/tatuajes/fotos.ts` | Crear | Comprobar, girar, quitar metadatos, calcular el color medio y crear los seis archivos |
 | `src/acceso/sesion.ts`, `src/acceso/contrasena.ts`, `src/acceso/quien.ts` | Crear | Sesión, `scrypt` y saber si una petición es de ella, del agente o de nadie |
 | `src/errores.ts` | Crear | Tabla de errores |
 | `src/app/api/sesion/route.ts`, `src/app/api/fotos/route.ts` | Crear | Operaciones de sesión y fotos |
 | `src/app/api/tatuajes/route.ts`, `src/app/api/tatuajes/[id]/route.ts` | Crear | `POST` y `DELETE` |
-| `src/estilos/base.css`, `src/estilos/fuentes/` | Crear | Colores, espacios y tipografías del diseño elegido |
+| `src/estilos/`, `src/estilos/fuentes/`, `src/estilos/marca/` | Crear | Colores, espacios, tipografías y dibujos del diseño elegido |
 | `src/app/layout.tsx` | Crear | Estilos y tipografías, cargadas con `next/font/local` |
 | `src/web/cerrada.tsx` | Crear | Página de web cerrada, y la función que decide si se muestra |
 | `src/app/page.tsx`, `src/app/tatuajes/[codigo]/page.tsx` | Crear | Portada sencilla y página de un tatuaje. 404 si no existe o se está borrando |
@@ -774,19 +802,25 @@ Los archivos aplican `docs/diseno/elegido.md`.
 | `src/app/tatuajes/page.tsx` | Crear | Galería completa |
 | `src/app/not-found.tsx` | Crear | Página de error con vuelta a la galería |
 | `src/app/robots.ts`, `src/app/sitemap.ts` | Crear | Reglas y páginas para buscadores. `robots.ts` no bloquea `/panel`, para que puedan leer la orden de no recogerlo |
+| `src/web/mirador.tsx` | Crear | Lo que comparten las tres páginas: cielo, portada, sala, suelo y barra |
+| `src/web/cielo.tsx`, `src/web/portada.tsx`, `src/web/sala.tsx`, `src/web/iconos.tsx` | Crear | Cada parte, escrita en el servidor |
 | `src/web/foto.tsx` | Crear | Elige la copia según el ancho de la pantalla, reserva su espacio y carga las que no se ven al acercarse a ellas |
-| `src/web/galeria.tsx` | Crear | Lista de tatuajes, con la composición del diseño elegido |
-| `src/web/visor.tsx` | Crear | Pasar fotos con el dedo, el ratón o el teclado |
+| `src/web/textos.ts`, `src/web/zonas.ts` | Crear | Nombre, título y texto alternativo de cada tatuaje. Lista de zonas |
+| `src/app/lista/route.ts` | Crear | La lista completa para el móvil. Su dirección lleva una huella del contenido, así que se guarda en caché para siempre |
+| `src/motor/motor.tsx` | Crear | Arranca lo siguiente cuando la página ya se ve |
+| `src/motor/hora.ts` | Crear | El cielo: pinta la hora que se le pide |
+| `src/motor/cinta.ts` | Crear | Tira y pared de miniaturas. Solo existen las que están cerca |
+| `src/motor/visor.ts` | Crear | Pasar fotos con el dedo, el ratón, la rueda o el teclado; cambiar de pantalla; buscar y ampliar |
 
-Galería y visor usan lo que ya trae el navegador: `scroll-snap` para deslizar, View Transitions
-para que no haya pantallas en blanco, y la vuelta a la posición anterior de Next.js. Donde el
-navegador no admite transiciones, el cambio es directo.
+Galería y visor usan lo que ya trae el navegador: `scroll-snap` para deslizar y View Transitions
+para que no haya pantallas en blanco. Donde el navegador no admite transiciones, el cambio es
+directo. El código de `src/motor/` no usa React: mueve elementos que el servidor ya ha escrito.
 
 ### Fase 4: carga inicial, copias y apertura
 
 | Archivo | Acción | Contenido |
 | :--- | :--- | :--- |
-| `scripts/cargar-antiguos.ts` | Crear | Lee la copia de datos que Instagram permite descargar. Muestra lo que va a subir, deja quitar lo que no sean tatuajes y lo sube con la fecha de cada publicación. Respeta las 250 fotos al mes y continúa donde lo dejó |
+| `scripts/cargar-antiguos.ts` | Crear | Lee la copia de datos que Instagram permite descargar. Muestra lo que va a subir, deja quitar lo que no sean tatuajes y lo sube con la fecha de cada publicación. Respeta las 220 fotos al mes y continúa donde lo dejó |
 | `scripts/revision-mensual.ts` | Crear | Descarga a `copias/` las fichas y los originales nuevos, quita de la copia los tatuajes borrados, enseña el espacio usado y propone borrar fotos sueltas de más de 24 horas, siempre con confirmación |
 | `scripts/restaurar.ts` | Crear | Vuelve a montar un almacén vacío a partir de `copias/` |
 | `docs/puesta-en-marcha.md` | Modificar | Los apartados de la lista siguiente |

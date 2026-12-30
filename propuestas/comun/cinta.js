@@ -1,5 +1,6 @@
 // Las miniaturas: una tira de una fila o una pared entera. Avanza de lado y solo existen las que están cerca.
-export function cinta(caja, { enlace, alMover }) {
+const dir = (f, k) => f.startsWith('blob:') ? f : `/comun/piel/${k}/${f}.webp`;
+export function cinta(caja, { enlace, alMover, rotulo }) {
   const dentro = document.createElement('div'); caja.append(dentro);
   let T = [], P = { filas: 1, w: 42, h: 56, g: 4, mg: 0 }, hay = new Map(), activo = -1, dedo = false, marca = 0, para = 0;
   const paso = () => P.w + P.g, columnas = () => Math.ceil(T.length / P.filas);
@@ -9,7 +10,7 @@ export function cinta(caja, { enlace, alMover }) {
     for (const [i, e] of hay) if (!quiero.has(i)) { e.remove(); hay.delete(i); }
     for (const i of quiero) if (!hay.has(i)) {
       const t = T[i], e = document.createElement('a'); e.className = 'mini'; e.href = enlace(t); e.dataset.id = t.id; e.dataset.i = i; e.style.cssText = `left:${P.mg + Math.floor(i / P.filas) * paso()}px;top:${(i % P.filas) * (P.h + P.g)}px;width:${P.w}px;height:${P.h}px;--tono:rgb(${t.tono})`;
-      const m = new Image(168, 224); m.decoding = 'async'; m.draggable = false; m.alt = t.nombre; m.src = P.w > 170 ? `/comun/piel/p/${t.fotos[0]}.webp` : `/comun/piel/m/${t.fotos[0]}.webp`; e.append(m);
+      const m = new Image(168, 224); m.decoding = 'async'; m.draggable = false; m.alt = t.nombre; m.src = dir(t.fotos[0], P.w > 170 ? 'p' : 'm'); e.append(m); const r = rotulo?.(t); if (r) { const s = document.createElement('span'); s.textContent = r; e.append(s); }
       if (P.filas === 1 && P.tira) e.tabIndex = -1; if (i === activo) e.setAttribute('aria-current', 'true'); hay.set(i, e); dentro.append(e);
     }
   }
