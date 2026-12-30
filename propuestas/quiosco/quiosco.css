@@ -205,7 +205,8 @@ main::before{content:"";position:absolute;z-index:-1;inset:-4px 0 auto;height:ca
   .pieza{display:grid;grid-template-columns:auto minmax(0,1fr)}.colgada{position:static;padding-left:var(--mx)}.dice{padding-top:calc(var(--pt) + 14px);padding-left:28px}
 }
 
-@media (max-width:359px){.cuerda .griego{display:none}}
+@media (max-width:389px){.cuerda .griego{display:none}}
+@media (max-width:519px){.flechas{display:none}}
 
 /* ---------- Movimiento ---------- */
 ::view-transition-group(*){animation-duration:.42s;animation-timing-function:var(--suave)}
