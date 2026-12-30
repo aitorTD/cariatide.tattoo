@@ -32,7 +32,7 @@ const filtra = (z, busca) => conPalabra(busca).filter((t) => !z || t.zona === z)
 let E = { id: null, z: '', q: '', p: 0 }, L = tatuajes, plan, chico = false;
 
 /* ---------- Fotos ---------- */
-const src = (f, g) => `/columna/fotos/${g ? 'g' : 'p'}/${f}.webp`;
+const src = (f, g) => `/comun/piel/${g ? 'g' : 'p'}/${f}.webp`;
 const imagen = (t, px, pronto, f = t.fotos[0]) => `<img ${px > 250 ? `src="${src(f, 1)}" srcset="${src(f)} 480w, ${src(f, 1)} 900w" sizes="${Math.round(px)}px"` : `src="${src(f)}"`} width="900" height="1200" alt="${t.nombre}, ${zona(t.zona).nombre.toLowerCase()}. Foto de ejemplo." draggable="false" decoding="async"${pronto ? ' fetchpriority="high"' : ''}>`;
 const celda = (t, px, i = 0, pronto) => `<a class="foto" href="${ruta({ ...E, id: t.id })}" data-id="${t.id}" style="--i:${i}">${imagen(t, px, pronto)}<span class="ej">Foto de ejemplo</span></a>`;
 

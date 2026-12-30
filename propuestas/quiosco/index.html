@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7A2E50">
+<title>El quiosco · Propuesta para Cariatide Tattoo</title>
+<link rel="icon" href="/comun/marca/icono.svg">
+<link rel="preload" href="/comun/fuentes/piazzolla-negrita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/comun/app.js">
+<link rel="modulepreload" href="/comun/muchos.js">
+<link rel="modulepreload" href="/quiosco/temas.js">
+<link rel="stylesheet" href="/comun/base.css">
+<link rel="stylesheet" href="/quiosco/quiosco.css">
+<script type="module" src="/quiosco/quiosco.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="toldo">
+    <div class="lona">
+      <div class="rotulo"><i class="mascara m-figura" aria-hidden="true"></i><div><i class="mascara m-cariatide" aria-hidden="true"></i><i class="mascara m-tattoo" aria-hidden="true"></i></div></div>
+      <div class="banda">
+        <button type="button" id="volver" aria-label="Volver"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h1 id="titulo" tabindex="-1">Cariatide Tattoo</h1>
+        <a class="marca" href="#/" aria-label="Cariatide Tattoo, inicio"><i class="mascara m-cariatide"></i></a>
+        <nav id="indice" aria-label="Temas"></nav>
+        <button type="button" class="tamano" data-tamano><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/><path class="b" d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z"/></svg></button>
+        <a class="lupa" href="#/buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><span>Buscar</span></a>
+        <a class="insta" href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg><span>Instagram</span></a>
+      </div>
+      <i class="greca" aria-hidden="true"></i>
+    </div>
+    <i class="faldon" aria-hidden="true"></i>
+  </header>
+  <main>
+    <section id="inicio"></section>
+    <section id="pared" hidden><div class="paso" id="paginas"></div></section>
+    <section id="ficha" hidden><div class="paso" id="piezas"></div></section>
+    <section id="buscar" hidden>
+      <form role="search"><label for="q" class="oculto">Buscar por dibujo o palabra</label><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><input id="q" type="search" placeholder="Luna, rosa, pez..." autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></form>
+      <div id="resulta" aria-live="polite"></div>
+      <ul id="lista-temas"></ul>
+    </section>
+  </main>
+</div>
+<div id="mostrador">
+  <nav class="pestanas" aria-label="Principal">
+    <a href="#/" data-v="inicio"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16l1.5 5.2a2.4 2.4 0 0 1-4.75.3 2.4 2.4 0 0 1-4.75 0 2.4 2.4 0 0 1-4.75 0 2.4 2.4 0 0 1-4.75-.3zM5 12.6V20h14v-7.4"/></svg><span>Quiosco</span></a>
+    <a href="#/buscar" data-v="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L21 21"/></svg><span>Buscar</span></a>
+    <a href="https://www.instagram.com/cariatide.tattoo/" target="_blank" rel="noopener"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg><span>Instagram</span></a>
+  </nav>
+  <div class="pasa" role="group" aria-label="Pasar">
+    <p class="donde" aria-hidden="true"></p>
+    <button type="button" data-paso="-1"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="numeros"></div><output></output>
+    <button type="button" data-paso="1"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" class="tamano" data-tamano></button>
+  </div>
+</div>
+<dialog id="lupa" aria-label="Foto ampliada"><div class="mesa"></div><button type="button" aria-label="Cerrar la foto ampliada"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></dialog>
+<noscript><p class="sin">Para ver los tatuajes hace falta activar JavaScript. También están en <a href="https://www.instagram.com/cariatide.tattoo/">Instagram</a>.</p></noscript>
+</body>
+</html>
