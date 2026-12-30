@@ -1,9 +1,10 @@
 # Propuestas de diseño
 
-Once propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
+Doce propuestas para elegir la apariencia de la web, con portada, galería y página de un tatuaje. Son páginas de prueba: las fotos y los textos son de ejemplo, y ninguna es todavía la web definitiva.
 
 | Carpeta | Propuesta | De qué rasgo de la marca parte |
 | :--- | :--- | :--- |
+| `sala/` | La sala | La cariátide como lo que es hoy, una escultura de museo: su sombra cae en la pared y las paredes llevan los colores de la marca |
 | `quiosco/` | El quiosco | La columna que lleva dentro la palabra: en griego, quiosco se dice «períptero», igual que un templo rodeado de columnas |
 | `columna/` | La columna | La cariátide como lo que es, una columna: sostiene la página y sirve de buscador por zonas del cuerpo |
 | `jardin/` | El jardín | Las frondas del logotipo, convertidas en el acanto del capitel corintio, que sale del cesto que lleva la cariátide |
@@ -24,7 +25,7 @@ python3 -m http.server 4600
 
 Las fotos de ejemplo (`comun/fotos/`) están hechas por ordenador, con dibujos inventados: no son de ninguna persona ni de ningún tatuaje real. Llevan la etiqueta «Foto de ejemplo» dentro de la imagen.
 
-Las tipografías son Piazzolla, Proza Libre, Amarante, Rosarivo, Macondo, Bellota Text, Sofia Sans Extra Condensed, Handlee, GFS Neohellenic, Poiret One, Tenor Sans, Commissioner, Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
+Las tipografías son Instrument Sans, Piazzolla, Proza Libre, Amarante, Rosarivo, Macondo, Bellota Text, Sofia Sans Extra Condensed, Handlee, GFS Neohellenic, Poiret One, Tenor Sans, Commissioner, Federo, Afacad, Oranienbaum, Hanken Grotesk, Viaoda Libre e Ysabeau Office, todas con licencia SIL Open Font License.
 
 ## Paleta suavizada
 
@@ -46,7 +47,15 @@ La vasija, el mosaico y el teatro se dibujan con WebGL2, y el laberinto, con un 
 
 ## Muchos tatuajes
 
-El quiosco y la columna están pensados para crecer sin scroll infinito.
+La sala, el quiosco y la columna están pensados para crecer sin scroll infinito.
+
+En la sala:
+
+- La portada tiene ocho partes fijas. Mide casi lo mismo con 14 tatuajes que con 2000.
+- Los tatuajes se ven de uno en uno, lo más grandes que permite la pantalla. Se pasan con el dedo o con la tira de miniaturas de abajo.
+- «Ver todos», o juntar dos dedos, aleja la vista hasta una pared con todas las fotos. Avanza de lado y ajusta el tamaño para que quepan si es posible.
+- El color de la pared sale de cada foto (`sala/datos.js`). En la web de verdad se calcularía solo al subirla.
+- Cada tatuaje necesita un dato más: la zona del cuerpo.
 
 En el quiosco:
 
@@ -63,6 +72,6 @@ En la columna:
 - Solo existen en la página las fotos cercanas, así que pesa lo mismo con 14 tatuajes que con 2000.
 - Cada tatuaje necesita un dato más: la zona del cuerpo.
 
-Las dos se prueban con `?n=`, por ejemplo `/quiosco/?n=400`.
+Las tres se prueban con `?n=`, por ejemplo `/sala/?n=400`.
 
-Comparten 58 fotos de ejemplo (`comun/piel/`), hechas igual que las de `comun/fotos/`; aquí la etiqueta la pone la página. El toldo, las pinzas, el cordel y la pared del quiosco (`quiosco/material/`) también están hechos por ordenador.
+Comparten 58 fotos de ejemplo (`comun/piel/`), hechas igual que las de `comun/fotos/`; aquí la etiqueta la pone la página. La luz con la sombra de la sala (`sala/luz.webp`), el toldo, las pinzas, el cordel y la pared del quiosco (`quiosco/material/`) también están hechos por ordenador.
