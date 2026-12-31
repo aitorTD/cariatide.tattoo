@@ -25,13 +25,13 @@ jobs:
   recorridos:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Trae Chromium, el motor de Android, y WebKit, el del iPhone. Su versión es la de @playwright/test en package-lock.json.
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
-      # Chromium es el motor de Android; WebKit, el del iPhone.
-      - run: npx playwright install --with-deps chromium webkit
       - run: npm run e2e:cerrada
       - run: npm run e2e
       - run: npm run peso
